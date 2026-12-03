@@ -110,8 +110,63 @@ static bool is_bt_ready(int fd) {
     return false;
 }
 
+// ===== GENERIC GAMEPAD DETECTION (WinDoesNot extension) =====
+// Any evdev gamepad that DSTX does not drive natively through hidraw. Sony and
+// Nintendo pads are excluded because they are handled by their own drivers, and
+// virtual devices (including our own emulated pad) are skipped.
+static bool generic_probe(const char *path, uint16_t *bustype_out) {
+    const char *base = strrchr(path, '/');
+    base = base ? base + 1 : path;
+
+    char link[PATH_MAX], real[PATH_MAX];
+    snprintf(link, sizeof(link), "/sys/class/input/%s", base);
+#ifndef DSTX_TEST_ALLOW_VIRTUAL
+    if (realpath(link, real) && strstr(real, "/virtual/")) return false;
+#else
+    (void)real;
+#endif
+
+    int fd = open(path, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
+    if (fd < 0) return false;
+
+    // Never treat our own emulated pads as sources, whatever sysfs says
+    char dev_name[128] = "";
+    ioctl(fd, EVIOCGNAME(sizeof(dev_name)), dev_name);
+    if (strncmp(dev_name, "DSTX Virtual", 12) == 0) {
+        close(fd);
+        return false;
+    }
+
+    bool ok = false;
+    struct input_id id;
+    unsigned long abs_bits[(ABS_CNT + 8 * sizeof(unsigned long) - 1) / (8 * sizeof(unsigned long))];
+    unsigned long key_bits[(KEY_CNT + 8 * sizeof(unsigned long) - 1) / (8 * sizeof(unsigned long))];
+    memset(abs_bits, 0, sizeof(abs_bits));
+    memset(key_bits, 0, sizeof(key_bits));
+
+    if (ioctl(fd, EVIOCGID, &id) == 0 && id.vendor != 0x054c && id.vendor != 0x057e &&
+        ioctl(fd, EVIOCGBIT(EV_ABS, sizeof(abs_bits)), abs_bits) >= 0 &&
+        ioctl(fd, EVIOCGBIT(EV_KEY, sizeof(key_bits)), key_bits) >= 0) {
+        #define GBIT(bits, n) (((bits)[(n) / (8 * sizeof(unsigned long))] >> ((n) % (8 * sizeof(unsigned long)))) & 1UL)
+        if (GBIT(abs_bits, ABS_X) && GBIT(abs_bits, ABS_Y) && GBIT(key_bits, BTN_SOUTH)) {
+            ok = true;
+            if (bustype_out) *bustype_out = id.bustype;
+        }
+        #undef GBIT
+    }
+    close(fd);
+    return ok;
+}
+
 // --- HELPER FUNCTIONS ---
 static void try_register_control(const char *path, pthread_t *threads) {
+    int type = -1;
+    uint16_t bustype = 0;
+
+    if (strncmp(path, "/dev/input/event", 16) == 0) {
+        if (!generic_probe(path, &bustype)) return;
+        type = TYPE_GENERIC;
+    } else {
     int fd_check = open(path, O_RDWR | O_NONBLOCK);
     if (fd_check < 0) return;
 
@@ -121,13 +176,14 @@ static void try_register_control(const char *path, pthread_t *threads) {
         return;
     }
     close(fd_check);
+    bustype = (uint16_t)info.bustype;
 
-    int type = -1;
     if (info.vendor == 0x054c) { 
         if (info.product == 0x09cc || info.product == 0x05c4) type = TYPE_DS4;
         else if (info.product == 0x0ce6) type = TYPE_DUALSENSE;
     } else if (info.vendor == 0x057e && info.product == 0x2009) { 
         type = TYPE_NSW_PRO;
+    }
     }
     
     if (type == -1) return;
@@ -187,7 +243,7 @@ static void try_register_control(const char *path, pthread_t *threads) {
         // ===== NON-PERSISTENT FIELDS (MUST BE FILLED ON EACH CONNECTION) =====
         snprintf(shm_ptr->slots[free_slot].dev_path, 128, "%s", path);
         shm_ptr->slots[free_slot].type = type;
-        shm_ptr->slots[free_slot].is_bluetooth = (info.bustype == 0x05);
+        shm_ptr->slots[free_slot].is_bluetooth = (bustype == 0x05);
         atomic_store(&shm_ptr->slots[free_slot].connected, true);
 
         // ===== RESTORE ALL PERSISTENT CONFIGURATION =====
@@ -225,7 +281,7 @@ static void try_register_control(const char *path, pthread_t *threads) {
         atomic_init(&shm_ptr->slots[free_slot].worker_stop, false);
 
         // Mark led_dirty only if not NSW Pro
-        if (type != TYPE_NSW_PRO) {
+        if (!IS_EVDEV_TYPE(type)) {
             atomic_store(&shm_ptr->slots[free_slot].led_dirty, true);
         } else {
             atomic_store(&shm_ptr->slots[free_slot].led_dirty, false);
@@ -266,6 +322,18 @@ static void scan_existing_devices(pthread_t *threads) {
         if (strncmp(dir->d_name, "hidraw", 6) == 0) {
             char path[PATH_MAX];
             snprintf(path, sizeof(path), "/dev/%s", dir->d_name);
+            try_register_control(path, threads);
+        }
+    }
+    closedir(d);
+
+    // Generic evdev gamepads
+    d = opendir("/dev/input");
+    if (!d) return;
+    while ((dir = readdir(d)) != NULL) {
+        if (strncmp(dir->d_name, "event", 5) == 0) {
+            char path[PATH_MAX];
+            snprintf(path, sizeof(path), "/dev/input/%s", dir->d_name);
             try_register_control(path, threads);
         }
     }
@@ -329,6 +397,84 @@ static bool discover_input_nodes_with_retry(controller_t *slot, const char *hidr
     return true;
 }
 
+// ===== GENERIC GAMEPAD SETUP =====
+// Reads identity data, starts the evdev context and returns a pollable fd, or -1
+// (in which case the slot has already been released).
+static int generic_setup(int idx, controller_t *slot, const char *path) {
+    int fd = open(path, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
+    if (fd >= 0) {
+        char name[128] = "", uniq[64] = "";
+        ioctl(fd, EVIOCGNAME(sizeof(name)), name);
+        ioctl(fd, EVIOCGUNIQ(sizeof(uniq)), uniq);
+
+        // Prefer the USB descriptor strings: clone pads often reuse other vendors' IDs
+        // and the kernel then reports a misleading name.
+        const char *base = strrchr(path, '/');
+        base = base ? base + 1 : path;
+        char link[PATH_MAX], real[PATH_MAX], file[PATH_MAX + 32];
+        char label[128] = "";
+        snprintf(link, sizeof(link), "/sys/class/input/%s/device", base);
+        if (realpath(link, real)) {
+            for (int depth = 0; depth < 7 && real[0] && strcmp(real, "/sys") != 0; depth++) {
+                snprintf(file, sizeof(file), "%s/product", real);
+                FILE *pf = fopen(file, "r");
+                if (pf) {
+                    char product[96] = "", manufacturer[96] = "";
+                    if (fgets(product, sizeof(product), pf)) product[strcspn(product, "\n")] = 0;
+                    fclose(pf);
+                    snprintf(file, sizeof(file), "%s/manufacturer", real);
+                    FILE *mf = fopen(file, "r");
+                    if (mf) {
+                        if (fgets(manufacturer, sizeof(manufacturer), mf)) manufacturer[strcspn(manufacturer, "\n")] = 0;
+                        fclose(mf);
+                    }
+                    if (product[0]) {
+                        if (manufacturer[0] && !strcasestr(product, manufacturer))
+                            snprintf(label, sizeof(label), "%s %s", manufacturer, product);
+                        else
+                            snprintf(label, sizeof(label), "%s", product);
+                    }
+                    break;
+                }
+                char *slash = strrchr(real, '/');
+                if (!slash) break;
+                *slash = '\0';
+            }
+        }
+
+        char driver[64] = "";
+        snprintf(link, sizeof(link), "/sys/class/input/%s/device/device/driver", base);
+        ssize_t n = readlink(link, real, sizeof(real) - 1);
+        if (n > 0) {
+            real[n] = '\0';
+            const char *d = strrchr(real, '/');
+            snprintf(driver, sizeof(driver), "%s", d ? d + 1 : real);
+        }
+
+        safe_shm_lock(&shm_ptr->proc_mutex);
+        snprintf(slot->product_name, sizeof(slot->product_name), "%s", label[0] ? label : name);
+        snprintf(slot->uniq, sizeof(slot->uniq), "%s", uniq);
+        snprintf(slot->driver, sizeof(slot->driver), "%s", driver);
+        pthread_mutex_unlock(&shm_ptr->proc_mutex);
+        close(fd);
+        syslog(LOG_INFO, "GENERIC: Gamepad %s - %s (kernel name: %s)", path, slot->product_name, name);
+    }
+
+    int event_fd = -1;
+    if (nsw_init(-1, slot)) event_fd = nsw_dup_event_fd(slot);
+    if (event_fd < 0) {
+        syslog(LOG_ERR, "GENERIC: Initialization failed for %s", path);
+        nsw_cleanup(slot);
+        safe_shm_lock(&shm_ptr->proc_mutex);
+        atomic_store(&shm_ptr->slots[idx].connected, false);
+        mark_slot_free(shm_ptr, idx);
+        pthread_mutex_unlock(&shm_ptr->proc_mutex);
+        return -1;
+    }
+    syslog(LOG_INFO, "GENERIC: Slot %d ready (fd=%d)", idx, event_fd);
+    return event_fd;
+}
+
 // ===== CONTROLLER WORKER =====
 void *controller_worker(void *arg) {
     thread_args_t *args = (thread_args_t *)arg;
@@ -337,8 +483,19 @@ void *controller_worker(void *arg) {
     snprintf(path, sizeof(path), "%s", args->path);
     free(args);
 
+    controller_t *slot = &shm_ptr->slots[idx];
+    int fd = -1;
+
+    // ===== GENERIC EVDEV GAMEPAD: dedicated setup, then join the common loop =====
+    if (slot->type == TYPE_GENERIC) {
+        slot->is_bluetooth = (slot->is_bluetooth != 0);
+        fd = generic_setup(idx, slot, path);
+        if (fd < 0) return NULL;
+        goto worker_ready;
+    }
+
     // ===== 1. OPEN HIDRAW DEVICE =====
-    int fd = open(path, O_RDWR | O_NONBLOCK | O_CLOEXEC);
+    fd = open(path, O_RDWR | O_NONBLOCK | O_CLOEXEC);
     if (fd < 0) {
         syslog(LOG_ERR, "DSTX: Failed to open %s: %s", path, strerror(errno));
         safe_shm_lock(&shm_ptr->proc_mutex);
@@ -356,8 +513,6 @@ void *controller_worker(void *arg) {
                path, shm_ptr->slots[idx].is_bluetooth ? "Bluetooth" : "USB");
     }
 
-    controller_t *slot = &shm_ptr->slots[idx];
-    
     syslog(LOG_DEBUG, "WORKER_START_SLOT %d: emulate=%d is_uhid=%d debounce=%d "
            "led_reapply=%d rumble_active=%d invert_ly=%d invert_ry=%d "
            "sensitivity_left=%d sensitivity_right=%d led_effect=%d led_speed=%d player_leds=%d",
@@ -457,7 +612,7 @@ void *controller_worker(void *arg) {
     }
     
     // ===== 4. FOR NSW PRO: INITIALIZE AND SWITCH TO EVDEV =====
-    if (slot->type == TYPE_NSW_PRO) {
+    if (IS_EVDEV_TYPE(slot->type)) {
         // Discover input nodes
         if (!discover_input_nodes_with_retry(slot, path, 20)) {
             syslog(LOG_ERR, "NSW: Input node discovery failed");
@@ -582,6 +737,7 @@ void *controller_worker(void *arg) {
         }
     }
 
+worker_ready:;
     int inotify_fd = -1;
     int inotify_wd = -1;
     
@@ -617,10 +773,10 @@ void *controller_worker(void *arg) {
     fds[2].events = POLLIN;
 
     syslog(LOG_INFO, "DSTX: Thread started for %s (Slot %d)", 
-           (slot->type == TYPE_NSW_PRO) ? slot->dev_path : path, idx);
+           (IS_EVDEV_TYPE(slot->type)) ? slot->dev_path : path, idx);
 
     // --- Initial output with retry (only for non-NSW) ---
-    if (slot->type != TYPE_NSW_PRO) {
+    if (!IS_EVDEV_TYPE(slot->type)) {
         atomic_store(&slot->writing_output, true);
         send_output_report(fd, slot);
         atomic_store(&slot->writing_output, false);
@@ -639,7 +795,7 @@ void *controller_worker(void *arg) {
     gettimeofday(&last_rumble_out, NULL);
     gettimeofday(&last_led_out, NULL);
     
-    if (slot->type != TYPE_NSW_PRO) {
+    if (!IS_EVDEV_TYPE(slot->type)) {
         uint8_t r = atomic_load(&slot->led_r);
         uint8_t g = atomic_load(&slot->led_g);
         uint8_t b = atomic_load(&slot->led_b);
@@ -652,7 +808,7 @@ void *controller_worker(void *arg) {
     gettimeofday(&last_effects_update, NULL);
     
     static pthread_mutex_t requests_mutex = PTHREAD_MUTEX_INITIALIZER;
-    bool has_led = (slot->type != TYPE_NSW_PRO);
+    bool has_led = (!IS_EVDEV_TYPE(slot->type));
 
     // ===== MAIN THREAD LOOP =====
     while (keep_running) {
@@ -715,7 +871,7 @@ void *controller_worker(void *arg) {
         pthread_mutex_unlock(&shm_ptr->proc_mutex);
 
         // ===== NSW PRO MONITORING - TERMINATE THREAD IF DISCONNECTED =====
-        if (slot->type == TYPE_NSW_PRO) {
+        if (IS_EVDEV_TYPE(slot->type)) {
             if (!nsw_monitor(slot, fd)) {
                 syslog(LOG_WARNING, "DSTX: NSW Pro slot %d disconnected, terminating thread", idx);
                 break;
@@ -744,7 +900,7 @@ void *controller_worker(void *arg) {
                         syslog(LOG_INFO, "DSTX: UHID created for slot %d (fd=%d)", idx, uhid_fd);
                         
                         // ===== UHID SUPPORT FOR NSW PRO =====
-                        if (slot->type == TYPE_NSW_PRO) {
+                        if (IS_EVDEV_TYPE(slot->type)) {
                             nsw_set_uhid_fd(slot, uhid_fd);
                         }
                     }
@@ -752,7 +908,7 @@ void *controller_worker(void *arg) {
             } else {
                 if (uhid_fd >= 0) {
                     // ===== UHID SUPPORT FOR NSW PRO (BEFORE DESTROY) =====
-                    if (slot->type == TYPE_NSW_PRO) {
+                    if (IS_EVDEV_TYPE(slot->type)) {
                         nsw_set_uhid_fd(slot, -1);
                     }
                     
@@ -787,7 +943,7 @@ void *controller_worker(void *arg) {
             }
             if (uhid_fd >= 0) {
                 // ===== UHID SUPPORT FOR NSW PRO (BEFORE DESTROY) =====
-                if (slot->type == TYPE_NSW_PRO) {
+                if (IS_EVDEV_TYPE(slot->type)) {
                     nsw_set_uhid_fd(slot, -1);
                 }
                 
@@ -799,6 +955,11 @@ void *controller_worker(void *arg) {
                 slot->uhid_fd = -1;
                 pthread_mutex_unlock(&shm_ptr->proc_mutex);
             }
+        }
+
+        // Generic pads: hide the physical device from games while the virtual pad is active
+        if (slot->type == TYPE_GENERIC) {
+            nsw_set_grab(slot, emu_req && (ufd >= 0 || uhid_fd >= 0));
         }
 
         // ===== EFFECTS PROCESSING =====
@@ -820,7 +981,7 @@ void *controller_worker(void *arg) {
         // ===== MAIN POLL =====
         int poll_ret;
         
-        if (slot->type == TYPE_NSW_PRO) {
+        if (IS_EVDEV_TYPE(slot->type)) {
             // NSW Pro: monitor both evdev and uinput/UHID
             int nfds = 1;
             if (ufd >= 0 || uhid_fd >= 0) nfds = 2;
@@ -935,7 +1096,7 @@ void *controller_worker(void *arg) {
             }
 
             if (fds[0].revents & (POLLIN | POLLHUP | POLLERR)) {
-                if (slot->type == TYPE_NSW_PRO) {
+                if (IS_EVDEV_TYPE(slot->type)) {
                     // Already handled above
                 } else {
                     int n = read(fd, buf, sizeof(buf));
@@ -998,7 +1159,7 @@ after_poll_processing:
     // ===== CLEANUP - THREAD WILL BE TERMINATED =====
     syslog(LOG_INFO, "DSTX: Terminating thread for slot %d", idx);
     
-    if (slot->type == TYPE_NSW_PRO) {
+    if (IS_EVDEV_TYPE(slot->type)) {
         nsw_cleanup(slot);
     }
     
@@ -1060,7 +1221,7 @@ void run_daemon_loop(void) {
         // Initialize watchdog heartbeat and stop flag
         atomic_init(&shm_ptr->slots[i].worker_heartbeat, 0ULL);
         atomic_init(&shm_ptr->slots[i].worker_stop, false);
-        if (shm_ptr->slots[i].type != TYPE_NSW_PRO) {
+        if (!IS_EVDEV_TYPE(shm_ptr->slots[i].type)) {
             atomic_store(&shm_ptr->slots[i].led_dirty, true);
         } else {
             atomic_store(&shm_ptr->slots[i].led_dirty, false);
@@ -1076,6 +1237,9 @@ void run_daemon_loop(void) {
     
     if (inotify_add_watch(inotify_fd, "/dev", IN_CREATE) < 0) {
         syslog(LOG_WARNING, "DSTX: Hotplug disabled (inotify error on /dev)");
+    }
+    if (inotify_add_watch(inotify_fd, "/dev/input", IN_CREATE) < 0) {
+        syslog(LOG_WARNING, "DSTX: Generic gamepad hotplug disabled (inotify error on /dev/input)");
     }
 
     scan_existing_devices(threads); 
@@ -1136,7 +1300,14 @@ void run_daemon_loop(void) {
             if (len > 0) {
                 for (char *ptr = buffer; ptr < buffer + len; ) {
                     struct inotify_event *event = (struct inotify_event *)ptr;
-                    if (event->len && strstr(event->name, "hidraw")) {
+                    if (event->len && strncmp(event->name, "event", 5) == 0) {
+                        // Generic gamepad: give udev a moment to set permissions and the kernel
+                        // to publish the capabilities before probing.
+                        usleep(300000);
+                        char gpath[PATH_MAX];
+                        snprintf(gpath, sizeof(gpath), "/dev/input/%s", event->name);
+                        try_register_control(gpath, threads);
+                    } else if (event->len && strstr(event->name, "hidraw")) {
                         int retry_count = 0;
                         bool registered = false;
                         

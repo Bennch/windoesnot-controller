@@ -245,7 +245,7 @@ namespace Dstx.Widgets {
                 case ControllerType.DS4: icon_name = "ds4-symbolic"; break;
                 case ControllerType.DUALSENSE: icon_name = "dualsense-symbolic"; break;
                 case ControllerType.NSW_PRO: icon_name = "nsw-pro-symbolic"; break;
-                default: icon_name = "gamepad-symbolic"; break;
+                default: icon_name = "input-gaming-symbolic"; break;
             }
             type_icon.set_from_icon_name(icon_name);
             name_label.label = _controller.controller_type.to_string();

@@ -29,13 +29,15 @@ namespace Dstx.Models {
     public enum ControllerType {
         DS4 = 0,
         DUALSENSE = 1,
-        NSW_PRO = 2;
+        NSW_PRO = 2,
+        GENERIC = 3;
 
         public string to_string() {
             switch (this) {
                 case DS4: return "DualShock 4";
                 case DUALSENSE: return "DualSense";
                 case NSW_PRO: return "Nintendo Switch Pro";
+                case GENERIC: return "Gamepad";
                 default: return "Unknown";
             }
         }

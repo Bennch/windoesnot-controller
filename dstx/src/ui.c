@@ -513,7 +513,7 @@ void run_ui_loop(void) {
                             
                             // ----- Layout (Nintendo Switch Pro) -----
                             else if (strcmp(cmd_line, "layout switch") == 0) {
-                                if (shm_ptr->slots[current_idx].type == TYPE_NSW_PRO) {
+                                if (IS_EVDEV_TYPE(shm_ptr->slots[current_idx].type)) {
                                     atomic_store(&shm_ptr->slots[current_idx].request_switch_layout, true);
                                     show_notification("✓ Switch layout request sent for slot %d", current_idx);
                                 } else {
@@ -521,7 +521,7 @@ void run_ui_loop(void) {
                                 }
                             }
                             else if (strcmp(cmd_line, "layout xbox") == 0) {
-                                if (shm_ptr->slots[current_idx].type == TYPE_NSW_PRO) {
+                                if (IS_EVDEV_TYPE(shm_ptr->slots[current_idx].type)) {
                                     atomic_store(&shm_ptr->slots[current_idx].request_xbox_layout, true);
                                     show_notification("✓ Xbox layout (face) request sent for slot %d", current_idx);
                                 } else {

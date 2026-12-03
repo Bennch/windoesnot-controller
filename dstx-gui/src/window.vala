@@ -78,6 +78,13 @@ namespace Dstx {
         private Gtk.Box generic_cards;
         private bool showing_generic = false;
         private Adw.ActionRow? generic_connection;
+        private Gtk.ScrolledWindow? generic_scrolled;
+        private Adw.ActionRow? generic_details;
+        private Adw.ActionRow? generic_battery;
+        private Adw.ActionRow? generic_rumble;
+        private Adw.ActionRow? generic_disconnect;
+        private Gtk.Widget? profiles_button;
+        private Gtk.Widget? keybinds_button;
 
         private Widget? current_controller_widget = null;
         private ControllerViewModel? current_view_model = null; // Reference to current widget's ViewModel
@@ -110,6 +117,7 @@ namespace Dstx {
             }
 
             var settings_scrolled = find_settings_scrolled();
+            generic_scrolled = settings_scrolled;
 
             this.state_manager = new AppStateManager(main_stack, splash_status_label, dbus_client);
             this.controller_manager = new ControllerManager(dbus_client, keybinds_manager, cards_container, null);
@@ -139,6 +147,7 @@ namespace Dstx {
             generic_view.selected_device_changed.connect((name, transport, accessible) => {
                 if (showing_generic && generic_connection != null) {
                     generic_connection.subtitle = transport == "bluetooth" ? "Bluetooth" : transport == "usb" ? "USB" : _("Connected");
+                    update_generic_actions();
                 }
             });
             state_manager.transition_complete.connect((state) => {
@@ -204,7 +213,7 @@ namespace Dstx {
             // Keybinds button
             var keybinds_btn = new Gtk.Button();
             var keybinds_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
-            var keybinds_icon = new Gtk.Image.from_icon_name("applications-symbolic");
+            var keybinds_icon = new Gtk.Image.from_icon_name("input-keyboard-symbolic");
             keybinds_icon.set_pixel_size(16);
             var keybinds_label = new Gtk.Label(_("Keybinds"));
             keybinds_box.append(keybinds_icon);
@@ -237,11 +246,14 @@ namespace Dstx {
 
             profiles_btn.set_sensitive(false);
             keybinds_btn.set_sensitive(false);
+            profiles_button = profiles_btn;
+            keybinds_button = keybinds_btn;
 
             controller_manager.controller_selected.connect((controller) => {
                 bool enabled = (controller != null);
                 profiles_btn.set_sensitive(enabled);
                 keybinds_btn.set_sensitive(enabled);
+                profiles_btn.visible = keybinds_btn.visible = true;
             });
 
             message("MainWindow: Profiles and Keybinds buttons configured with icons on center toolbar");
@@ -614,35 +626,82 @@ namespace Dstx {
             updating_from_selection = false;
         }
 
+        private void update_generic_actions() {
+            if (generic_details == null) return;
+            generic_details.subtitle = generic_view.describe_selected();
+            int battery = generic_view.selected_battery();
+            generic_battery.visible = battery >= 0;
+            if (battery >= 0) generic_battery.subtitle = "%d %%".printf(battery);
+            generic_rumble.visible = generic_view.selected_rumble();
+            generic_disconnect.visible = generic_view.selected_transport() == "bluetooth";
+        }
+
+        private async void run_generic_action(string action) {
+            string? error = yield generic_view.run_action(action);
+            if (error != null) show_toast(error);
+            else if (action == "disconnect") show_toast(_("Disconnected"));
+        }
+
         private void show_generic_controller() {
             if (!showing_generic) {
                 clear_controller_widget();
                 controller_center_container.set_center_widget(generic_view);
                 showing_generic = true;
             }
+            if (profiles_button != null) profiles_button.visible = false;
+            if (keybinds_button != null) keybinds_button.visible = false;
             settings_ui_builder.clear();
+            // clear() destroys the old page, so attach a fresh one for the generic panel.
+            var page = new Adw.PreferencesPage();
+            if (generic_scrolled != null) generic_scrolled.set_child(page);
             var group = new Adw.PreferencesGroup();
             group.title = _("Controller");
             generic_connection = new Adw.ActionRow();
             generic_connection.title = _("Connection");
             generic_connection.subtitle = _("Connected");
             group.add(generic_connection);
-            var support = new Adw.ActionRow();
-            support.title = _("Input monitoring");
-            support.subtitle = _("Live buttons, sticks, triggers and directional pad");
-            group.add(support);
-            var features = new Adw.ActionRow();
-            features.title = _("Device features");
-            features.subtitle = _("LED, remapping and emulation settings depend on DSTX device support.");
-            group.add(features);
+            generic_details = new Adw.ActionRow();
+            generic_details.title = _("Inputs");
+            group.add(generic_details);
+            generic_battery = new Adw.ActionRow();
+            generic_battery.title = _("Battery");
+            group.add(generic_battery);
+            page.add(group);
+
+            var actions = new Adw.PreferencesGroup();
+            actions.title = _("Actions");
+            generic_rumble = new Adw.ActionRow();
+            generic_rumble.title = _("Rumble test");
+            generic_rumble.subtitle = _("Vibrates the controller briefly");
+            var rumble_button = new Gtk.Button.with_label(_("Test"));
+            rumble_button.valign = Gtk.Align.CENTER;
+            rumble_button.clicked.connect(() => run_generic_action.begin("rumble"));
+            generic_rumble.add_suffix(rumble_button);
+            actions.add(generic_rumble);
+            generic_disconnect = new Adw.ActionRow();
+            generic_disconnect.title = _("Disconnect");
+            generic_disconnect.subtitle = _("Disconnects the Bluetooth connection");
+            var disconnect_button = new Gtk.Button.with_label(_("Disconnect"));
+            disconnect_button.valign = Gtk.Align.CENTER;
+            disconnect_button.clicked.connect(() => run_generic_action.begin("disconnect"));
+            generic_disconnect.add_suffix(disconnect_button);
+            actions.add(generic_disconnect);
+            var note = new Adw.ActionRow();
+            note.title = _("Remapping and emulation");
+            note.subtitle = _("Only available for DualShock 4, DualSense and Switch Pro controllers.");
+            actions.add(note);
+            page.add(actions);
+            update_generic_actions();
+            var app_group = new Adw.PreferencesGroup();
+            app_group.title = _("Application");
             var appearance = new Adw.ActionRow();
             appearance.title = _("Appearance");
             var button = new Gtk.Button.with_label(_("Preferences"));
             button.valign = Gtk.Align.CENTER;
             button.clicked.connect(show_preferences_dialog);
             appearance.add_suffix(button);
-            group.add(appearance);
-            settings_page.add(group);
+            app_group.add(appearance);
+            page.add(app_group);
             left_split_view.show_sidebar = true;
             right_split_view.show_sidebar = true;
             main_stack.set_visible_child_name("main");
@@ -815,6 +874,11 @@ namespace Dstx {
                     break;
                 case ControllerType.NSW_PRO:
                     controller_widget = new NswWidget(view_model);
+                    break;
+                case ControllerType.GENERIC:
+                    var generic_widget = new NswWidget(view_model);
+                    generic_widget.use_xbox_labels = true;
+                    controller_widget = generic_widget;
                     break;
                 default:
                     warning("Window: Unknown controller type: %d", controller.controller_type);

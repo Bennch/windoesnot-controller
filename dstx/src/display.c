@@ -179,7 +179,7 @@ static void render_face_buttons(controller_t *s, int row, int col) {
     printf("%s", CLR_GRAY);
     printf(" ");
 
-    if (s->type == TYPE_NSW_PRO) {
+    if (IS_EVDEV_TYPE(s->type)) {
         // Nintendo Switch Pro - Xbox/Nintendo layout
         // Mapping: Square→X, Triangle→Y, Circle→B, Cross→A
         const char *square_symbol = "X";
@@ -245,7 +245,7 @@ static void render_system_buttons(controller_t *s, int row, int col) {
     printf("%s", CLR_GRAY);
     printf("   ");
 
-    if (s->type == TYPE_NSW_PRO) {
+    if (IS_EVDEV_TYPE(s->type)) {
         // Nintendo Switch Pro - System buttons in Switch style
         // Share → Minus (-)
         // PS → Home (house)
@@ -542,6 +542,7 @@ void render_full_ui(shared_data_t *shm, int idx, const char *cmd_line, bool aliv
         const char* type_str;
         if (s->type == TYPE_DS4) type_str = "DUALSHOCK4";
         else if (s->type == TYPE_DUALSENSE) type_str = "DUALSENSE";
+        else if (s->type == TYPE_GENERIC) type_str = "GAMEPAD";
         else type_str = "NINTENDO SWITCH PRO";
         int name_len = strlen(type_str);
         if (name_len < 10) {
@@ -562,7 +563,7 @@ void render_full_ui(shared_data_t *shm, int idx, const char *cmd_line, bool aliv
         col += s->is_bluetooth ? 2 : 3;
 
         // LED: only if NOT Nintendo Switch Pro
-        if (s->type != TYPE_NSW_PRO) {
+        if (!IS_EVDEV_TYPE(s->type)) {
             printf(" │ LED: ");
             col += 8;
             printf("\033[48;2;%d;%d;%dm    " CLR_RESET, s->led_r, s->led_g, s->led_b);
@@ -714,7 +715,7 @@ void render_full_ui(shared_data_t *shm, int idx, const char *cmd_line, bool aliv
             col_status += 3;
 
             // Conditional fields: only for DS4/DualSense (not NSW Pro)
-            if (s->type != TYPE_NSW_PRO) {
+            if (!IS_EVDEV_TYPE(s->type)) {
                 // Debounce
                 printf("%s[%s] Debounce%s", CLR_LABEL, s->debounce_enabled ? "X" : " ", CLR_RESET);
                 col_status += 14;

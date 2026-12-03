@@ -87,7 +87,7 @@ static int cmd_slots(shared_data_t *shm) {
             switch (shm->slots[i].type) {
                 case TYPE_DS4: type = "DualShock 4"; break;
                 case TYPE_DUALSENSE: type = "DualSense"; break;
-                case TYPE_NSW_PRO: type = "Nintendo Switch Pro"; break;
+                case TYPE_NSW_PRO: type = "Nintendo Switch Pro"; break;                case TYPE_GENERIC: type = "Generic gamepad"; break;
             }
             printf("  Slot %d: %s (%s)\n", i, type,
                    shm->slots[i].is_bluetooth ? "Bluetooth" : "USB");
@@ -568,14 +568,14 @@ static int cmd_layout(controller_t *slot, int argc, char **argv) {
     }
     char *sub = argv[0];
     if (strcmp(sub, "switch") == 0) {
-        if (slot->type != TYPE_NSW_PRO) {
+        if (!IS_EVDEV_TYPE(slot->type)) {
             print_error("Switch layout is only available for Nintendo Switch Pro");
             return 1;
         }
         atomic_store(&slot->request_switch_layout, true);
         print_ok("Switch layout request sent");
     } else if (strcmp(sub, "xbox") == 0) {
-        if (slot->type != TYPE_NSW_PRO) {
+        if (!IS_EVDEV_TYPE(slot->type)) {
             print_error("Xbox layout is standard for other controllers");
             return 1;
         }

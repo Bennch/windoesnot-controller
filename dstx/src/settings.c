@@ -402,7 +402,11 @@ static void profile_manager_init(profile_manager_t *pm) {
     memset(pm, 0, sizeof(*pm));
 
     // Default configuration directory: /etc/dstx
+    #ifdef DSTX_BASE_DIR
+    strcpy(pm->base_dir, DSTX_BASE_DIR);
+#else
     strcpy(pm->base_dir, "/etc/dstx");
+#endif
     mkdir(pm->base_dir, 0755);
     snprintf(pm->profiles_dir, sizeof(pm->profiles_dir), "%s/profiles", pm->base_dir);
     mkdir(pm->profiles_dir, 0755);

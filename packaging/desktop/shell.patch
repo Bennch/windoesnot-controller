@@ -1,0 +1,138 @@
+diff --git a/desktop/config/quickshell/default/i18n/de.js b/desktop/config/quickshell/default/i18n/de.js
+index ef414414..343b421b 100644
+--- a/desktop/config/quickshell/default/i18n/de.js
++++ b/desktop/config/quickshell/default/i18n/de.js
+@@ -1734 +1734,9 @@ var strings = {
+-    "common.selectAll": "Alles wählen"
++    "common.selectAll": "Alles wählen",
++    "controller.title": "Controller",
++    "controller.devices": "Geräte",
++    "controller.connected": "Verbunden",
++    "controller.none": "Kein Controller verbunden",
++    "controller.rumble": "Vibration",
++    "controller.disconnect": "Trennen",
++    "controller.openApp": "Controller-App öffnen",
++    "controller.tooltip": "Controller"
+diff --git a/desktop/config/quickshell/default/i18n/en.js b/desktop/config/quickshell/default/i18n/en.js
+index 9b1d5e6f..7a6b5033 100644
+--- a/desktop/config/quickshell/default/i18n/en.js
++++ b/desktop/config/quickshell/default/i18n/en.js
+@@ -1734 +1734,9 @@ var strings = {
+-    "common.selectAll": "Select All"
++    "common.selectAll": "Select All",
++    "controller.title": "Controllers",
++    "controller.devices": "Devices",
++    "controller.connected": "Connected",
++    "controller.none": "No controller connected",
++    "controller.rumble": "Rumble",
++    "controller.disconnect": "Disconnect",
++    "controller.openApp": "Open controller app",
++    "controller.tooltip": "Controllers"
+diff --git a/desktop/config/quickshell/default/shell.qml b/desktop/config/quickshell/default/shell.qml
+index fc1422a8..0594a021 100644
+--- a/desktop/config/quickshell/default/shell.qml
++++ b/desktop/config/quickshell/default/shell.qml
+@@ -213 +213 @@ IpcHandler {
+-            bluetooth: bluetoothWindow.visible, graphics: graphicsWindow.visible,
++            bluetooth: bluetoothWindow.visible, graphics: graphicsWindow.visible, controller: controllerWindow.visible,
+@@ -241,0 +242 @@ IpcHandler {
++        else if (name === "controller") w = controllerWindow
+@@ -257,0 +259 @@ IpcHandler {
++        controllerWindow.visible = false
+@@ -317,0 +320,26 @@ PanelWindow {
++    property var controllerDevices: []
++
++    Timer {
++        interval: 3000
++        running: true
++        repeat: true
++        triggeredOnStart: true
++        onTriggered: if (!controllerInventory.running) controllerInventory.running = true
++    }
++
++    Process {
++        id: controllerInventory
++        command: ["python3", "-I", Qt.resolvedUrl("widgets/controller_inventory.py").toString().replace("file://", "")]
++        stdout: StdioCollector {
++            onStreamFinished: {
++                try {
++                    var result = JSON.parse(text)
++                    var wasVisible = panelWindow.controllerDevices.length > 0
++                    panelWindow.controllerDevices = result.controllers || []
++                    if (wasVisible !== (panelWindow.controllerDevices.length > 0))
++                        panelWindow.rebuildTrayModel()
++                    if (panelWindow.controllerDevices.length === 0) controllerWindow.visible = false
++                } catch (error) { console.warn("Controller inventory:", error) }
++            }
++        }
++    }
+@@ -1314,0 +1343 @@ PanelWindow {
++        if (order.indexOf("controller") < 0) order.splice(Math.max(0, order.indexOf("network") + 1), 0, "controller")
+@@ -1320 +1349,3 @@ PanelWindow {
+-            if (t === "weather") {
++            if (t === "controller") {
++                if (panelWindow.controllerDevices.length > 0) trayIconModel.append({iconType: "controller"})
++            } else if (t === "weather") {
+@@ -1788,0 +1820,10 @@ PanelWindow {
++                        Image {
++                            visible: model.iconType === "controller"
++                            anchors.centerIn: parent
++                            source: "img/Win11-dark/devices/symbolic/input-gaming-symbolic.svg"
++                            width: 20; height: 20
++                            sourceSize.width: 40; sourceSize.height: 40
++                            layer.enabled: !settingsMenu.darkMode
++                            layer.effect: MultiEffect { colorization: 1.0; colorizationColor: "#333333" }
++                        }
++
+@@ -1977,0 +2019 @@ PanelWindow {
++                                else if (model.iconType === "controller") tipText = Lang.get("controller.tooltip", settingsMenu.uiLanguage)
+@@ -2038 +2080,8 @@ PanelWindow {
+-                                    if (model.iconType === "weather") {
++                                    if (model.iconType !== "controller") controllerWindow.visible = false
++                                    if (model.iconType === "controller") {
++                                        audioWindow.visible = false
++                                        bluetoothWindow.visible = false
++                                        networkWindow.visible = false
++                                        graphicsWindow.visible = false
++                                        controllerWindow.visible = !controllerWindow.visible
++                                    } else if (model.iconType === "weather") {
+@@ -6361,0 +6411,39 @@ FloatingWindow {
++FloatingWindow {
++    id: controllerWindow
++    visible: false
++    implicitWidth: 320
++    implicitHeight: 340
++    color: "transparent"
++    title: "quickshell-controller"
++    Shortcut { sequence: "Escape"; onActivated: controllerWindow.visible = false }
++    screen: {
++        for (var i = 0; i < Quickshell.screens.length; i++)
++            if (Quickshell.screens[i].name === settingsMenu.primaryMonitor) return Quickshell.screens[i]
++        return Quickshell.screens.length > 0 ? Quickshell.screens[0] : null
++    }
++    HyprlandFocusGrab {
++        id: controllerFocusGrab
++        windows: [controllerWindow]
++        onCleared: controllerWindow.visible = false
++    }
++    onVisibleChanged: panelWindow.syncFocusGrab(controllerFocusGrab, visible)
++    Loader {
++        anchors.fill: parent
++        active: controllerWindow.visible
++        source: "widgets/ControllerPanel.qml"
++        onLoaded: {
++            item.controllers = Qt.binding(function() { return panelWindow.controllerDevices })
++            item.darkMode = Qt.binding(function() { return settingsMenu.darkMode })
++            item.accentColor = Qt.binding(function() { return settingsMenu.accentColor })
++            item.borderRadius = Qt.binding(function() { return settingsMenu.borderRadius })
++            item.uiLanguage = Qt.binding(function() { return settingsMenu.uiLanguage })
++            item.rumbleRequested.connect(function(node) {
++                Quickshell.execDetached(["python3", "-I", Qt.resolvedUrl("widgets/controller_actions.py").toString().replace("file://", ""), "rumble", node])
++            })
++            item.disconnectRequested.connect(function(node) {
++                Quickshell.execDetached(["python3", "-I", Qt.resolvedUrl("widgets/controller_actions.py").toString().replace("file://", ""), "disconnect", node])
++            })
++        }
++    }
++}
++

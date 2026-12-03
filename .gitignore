@@ -1,0 +1,6 @@
+
+# build outputs
+dstx/dstx
+dstx/dstx-dbus
+dstx/obj_dynamic/
+__pycache__/

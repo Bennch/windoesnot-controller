@@ -69,9 +69,6 @@ namespace Dstx.Widgets {
             controls_label.set_wrap(true);
             controls_label.add_css_class("dim-label");
             append(controls_label);
-            var mapping_note = new Gtk.Label(_("Generic layout; labels may differ by controller."));
-            mapping_note.add_css_class("dim-label");
-            append(mapping_note);
             start_stream();
         }
 
@@ -160,6 +157,57 @@ namespace Dstx.Widgets {
             return result.str;
         }
 
+        private Json.Object? selected_object() {
+            if (state == null || !state.has_member("devices") || !state.has_member("selected")) return null;
+            var devices = state.get_array_member("devices");
+            string node = state.get_string_member("selected");
+            for (uint i = 0; i < devices.get_length(); i++) {
+                var device = devices.get_object_element(i);
+                if (device.get_string_member("node") == node) return device;
+            }
+            return null;
+        }
+
+        public string selected_transport() {
+            var device = selected_object();
+            return device != null ? device.get_string_member("transport") : "";
+        }
+
+        public bool selected_rumble() {
+            var device = selected_object();
+            return device != null && device.has_member("rumble") && device.get_boolean_member("rumble");
+        }
+
+        /* Battery percentage, or -1 when the controller does not report one. */
+        public int selected_battery() {
+            var device = selected_object();
+            if (device == null || !device.has_member("battery") || device.get_null_member("battery")) return -1;
+            return (int)device.get_int_member("battery");
+        }
+
+        /* Runs a controller action helper; returns an error message or null on success. */
+        public async string? run_action(string action) {
+            var device = selected_object();
+            if (device == null) return _("No controller connected");
+            string? stream_path = Environment.get_variable("WINDOESNOT_CONTROLLER_STREAM");
+            if (stream_path == null || stream_path == "") stream_path = "/usr/lib/windoesnot/controller/controller_stream.py";
+            string script = Path.build_filename(Path.get_dirname(stream_path), "controller_actions.py");
+            try {
+                var proc = new Subprocess.newv({"/usr/bin/python3", "-I", script, action, device.get_string_member("node")}, SubprocessFlags.NONE);
+                yield proc.wait_async();
+                switch (proc.get_exit_status()) {
+                    case 0: return null;
+                    case 3: return _("Not supported by this controller");
+                    default: return _("The action failed");
+                }
+            } catch (Error e) { return e.message; }
+        }
+
+        public string describe_selected() {
+            if (state == null || !state.has_member("buttons") || !state.has_member("axes")) return _("Unknown");
+            return _("%u buttons, %u axes").printf(state.get_object_member("buttons").get_size(), state.get_object_member("axes").get_size());
+        }
+
         public void select_device(string node) {
             if (process == null) return;
             try { process.get_stdin_pipe().write_all((node + "\n").data, null); }
@@ -196,8 +244,8 @@ namespace Dstx.Widgets {
             input_model.r2 = has_rt && input_model.rt > 2048;
             input_model.cross = value("buttons", "button_map", 0x130) != 0;
             input_model.circle = value("buttons", "button_map", 0x131) != 0;
-            input_model.square = value("buttons", "button_map", 0x134) != 0;
-            input_model.triangle = value("buttons", "button_map", 0x133) != 0;
+            input_model.square = value("buttons", "button_map", 0x133) != 0;
+            input_model.triangle = value("buttons", "button_map", 0x134) != 0;
             input_model.l1 = value("buttons", "button_map", 0x136) != 0;
             input_model.r1 = value("buttons", "button_map", 0x137) != 0;
             input_model.share = value("buttons", "button_map", 0x13a) != 0;

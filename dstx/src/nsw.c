@@ -112,6 +112,16 @@ typedef struct {
     
     // ===== RAW PHYSICAL BUTTON STATE (persistent across calls) =====
     uint8_t phy_raw[PHY_BTN_COUNT];
+
+    // ===== GENERIC GAMEPAD SUPPORT (WinDoesNot extension) =====
+    // A generic pad is any evdev gamepad that is not natively handled. Axis roles
+    // and ranges differ between devices, so they are detected once at init.
+    bool generic;
+    int ax_lx, ax_ly, ax_rx, ax_ry;  // ABS codes of the sticks (-1 = absent)
+    int ax_lt, ax_rt;                // ABS codes of analog triggers (-1 = digital buttons)
+    int32_t abs_min[ABS_CNT];
+    int32_t abs_max[ABS_CNT];
+    bool grabbed;                    // EVIOCGRAB active (exclusive access)
 } nsw_context_t;
 
 // Global context (one per slot) - COMPLETELY PRIVATE TO THIS FILE
@@ -181,6 +191,22 @@ static inline bool should_log_rumble(nsw_context_t *ctx)
  */
 static int nsw_find_evdev_device(controller_t *slot)
 {
+    if (slot && slot->type == TYPE_GENERIC) {
+        // Generic pads are registered by their evdev path, no search needed
+        int gfd = open(slot->dev_path, O_RDWR | O_NONBLOCK | O_CLOEXEC);
+        if (gfd < 0) gfd = open(slot->dev_path, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
+        if (gfd < 0) {
+            syslog(LOG_ERR, "GENERIC: Cannot open %s: %s", slot->dev_path, strerror(errno));
+            return -1;
+        }
+        char gname[256] = "";
+        ioctl(gfd, EVIOCGNAME(sizeof(gname)), gname);
+        snprintf(slot->input_nodes[0].path, PATH_MAX, "%s", slot->dev_path);
+        snprintf(slot->input_nodes[0].name, sizeof(slot->input_nodes[0].name), "%s", gname);
+        slot->num_input_nodes = 1;
+        return gfd;
+    }
+
     DIR *dir = opendir("/dev/input");
     if (!dir) {
         syslog(LOG_ERR, "NSW: Could not open /dev/input");
@@ -333,6 +359,101 @@ static inline int16_t clamp_axis(int32_t val) {
 }
 
 /**
+ * generic_scale_stick - Maps a raw axis value to the full int16 range
+ */
+static int16_t generic_scale_stick(const nsw_context_t *ctx, int code, int32_t value)
+{
+    int32_t lo = ctx->abs_min[code], hi = ctx->abs_max[code];
+    if (hi <= lo) return 0;
+    int64_t scaled = ((int64_t)(value - lo) * 65535) / (hi - lo) - 32768;
+    return clamp_axis((int32_t)scaled);
+}
+
+/**
+ * generic_scale_trigger - Maps a raw axis value to 0..255
+ */
+static uint8_t generic_scale_trigger(const nsw_context_t *ctx, int code, int32_t value)
+{
+    int32_t lo = ctx->abs_min[code], hi = ctx->abs_max[code];
+    if (hi <= lo) return 0;
+    int64_t scaled = ((int64_t)(value - lo) * 255) / (hi - lo);
+    if (scaled < 0) scaled = 0;
+    if (scaled > 255) scaled = 255;
+    return (uint8_t)scaled;
+}
+
+/**
+ * generic_handle_abs - Axis event of a generic pad (roles detected at init)
+ */
+static void generic_handle_abs(nsw_context_t *ctx, controller_t *slot, const struct input_event *ev)
+{
+    int c = ev->code;
+    if (c == ABS_HAT0X) {
+        ctx->phy_raw[PHY_BTN_DPAD_LEFT]  = (ev->value < 0);
+        ctx->phy_raw[PHY_BTN_DPAD_RIGHT] = (ev->value > 0);
+    } else if (c == ABS_HAT0Y) {
+        ctx->phy_raw[PHY_BTN_DPAD_UP]    = (ev->value < 0);
+        ctx->phy_raw[PHY_BTN_DPAD_DOWN]  = (ev->value > 0);
+    } else if (c < 0 || c >= ABS_CNT) {
+        return;
+    } else if (c == ctx->ax_lx) {
+        ctx->lx = generic_scale_stick(ctx, c, ev->value);
+    } else if (c == ctx->ax_ly) {
+        ctx->ly = generic_scale_stick(ctx, c, ev->value);
+    } else if (c == ctx->ax_rx) {
+        ctx->rx = generic_scale_stick(ctx, c, ev->value);
+    } else if (c == ctx->ax_ry) {
+        ctx->ry = generic_scale_stick(ctx, c, ev->value);
+    } else if (c == ctx->ax_lt) {
+        uint8_t t = generic_scale_trigger(ctx, c, ev->value);
+        slot->LT = t;
+        ctx->phy_raw[PHY_BTN_L2] = (t > 77);
+    } else if (c == ctx->ax_rt) {
+        uint8_t t = generic_scale_trigger(ctx, c, ev->value);
+        slot->RT = t;
+        ctx->phy_raw[PHY_BTN_R2] = (t > 77);
+    }
+}
+
+/**
+ * generic_probe_axes - Reads axis ranges and decides which axis is which
+ */
+static void generic_probe_axes(nsw_context_t *ctx, int fd)
+{
+    unsigned long abs_bits[(ABS_CNT + 8 * sizeof(unsigned long) - 1) / (8 * sizeof(unsigned long))];
+    memset(abs_bits, 0, sizeof(abs_bits));
+    ioctl(fd, EVIOCGBIT(EV_ABS, sizeof(abs_bits)), abs_bits);
+
+    for (int code = 0; code < ABS_CNT; code++) {
+        if (!test_bit(code, abs_bits)) continue;
+        struct input_absinfo info;
+        if (ioctl(fd, EVIOCGABS(code), &info) == 0) {
+            ctx->abs_min[code] = info.minimum;
+            ctx->abs_max[code] = info.maximum;
+        }
+    }
+
+    ctx->ax_lx = test_bit(ABS_X, abs_bits) ? ABS_X : -1;
+    ctx->ax_ly = test_bit(ABS_Y, abs_bits) ? ABS_Y : -1;
+    ctx->ax_lt = ctx->ax_rt = -1;
+    if (test_bit(ABS_RX, abs_bits) && test_bit(ABS_RY, abs_bits)) {
+        // Xbox-like: right stick on RX/RY, analog triggers on Z/RZ (if present)
+        ctx->ax_rx = ABS_RX;
+        ctx->ax_ry = ABS_RY;
+        if (test_bit(ABS_Z, abs_bits))  ctx->ax_lt = ABS_Z;
+        if (test_bit(ABS_RZ, abs_bits)) ctx->ax_rt = ABS_RZ;
+    } else if (test_bit(ABS_Z, abs_bits) && test_bit(ABS_RZ, abs_bits)) {
+        // Classic HID pad: right stick on Z/RZ, triggers are buttons
+        ctx->ax_rx = ABS_Z;
+        ctx->ax_ry = ABS_RZ;
+    } else {
+        ctx->ax_rx = ctx->ax_ry = -1;
+    }
+    syslog(LOG_INFO, "GENERIC: axes LX=%d LY=%d RX=%d RY=%d LT=%d RT=%d",
+           ctx->ax_lx, ctx->ax_ly, ctx->ax_rx, ctx->ax_ry, ctx->ax_lt, ctx->ax_rt);
+}
+
+/**
  * nsw_apply_transforms - Applies transforms to axes, including BT correction
  * @param slot: Pointer to slot
  * @param ctx: NSW context
@@ -352,7 +473,7 @@ static void nsw_apply_transforms(controller_t *slot, nsw_context_t *ctx)
     int16_t ry = ctx->ry;
     
     // === BLUETOOTH CORRECTION (fixed offset) ===
-    if (slot->is_bluetooth) {
+    if (slot->is_bluetooth && !ctx->generic) {
         lx = clamp_axis(lx + NSW_BT_OFFSET_LX);
         ly = clamp_axis(ly - NSW_BT_OFFSET_LY);
         rx = clamp_axis(rx + NSW_BT_OFFSET_RX);
@@ -466,6 +587,9 @@ bool nsw_init(int fd, controller_t *slot)
     }
     
     ctx->event_fd = event_fd;
+    ctx->generic = (slot->type == TYPE_GENERIC);
+    ctx->ax_lx = ctx->ax_ly = ctx->ax_rx = ctx->ax_ry = ctx->ax_lt = ctx->ax_rt = -1;
+    if (ctx->generic) generic_probe_axes(ctx, event_fd);
     
     char proc_path[PATH_MAX];
     snprintf(proc_path, sizeof(proc_path), "/proc/self/fd/%d", event_fd);
@@ -573,19 +697,29 @@ int nsw_read_events(controller_t *slot, int ufd)
                     // Face buttons (physical mapping)
                     case BTN_SOUTH: ctx->phy_raw[PHY_BTN_CROSS] = ev.value; break;
                     case BTN_EAST:  ctx->phy_raw[PHY_BTN_CIRCLE] = ev.value; break;
-                    case BTN_NORTH: ctx->phy_raw[PHY_BTN_TRIANGLE] = ev.value; break;
-                    case BTN_WEST:  ctx->phy_raw[PHY_BTN_SQUARE] = ev.value; break;
+                    // Xbox-style pads (xpad & co.) use the legacy kernel naming: BTN_X (=BTN_NORTH)
+                    // is the LEFT button and BTN_Y (=BTN_WEST) the TOP one. The Switch Pro driver
+                    // reports true positions, so generic pads swap the two.
+                    case BTN_NORTH: ctx->phy_raw[ctx->generic ? PHY_BTN_SQUARE : PHY_BTN_TRIANGLE] = ev.value; break;
+                    case BTN_WEST:  ctx->phy_raw[ctx->generic ? PHY_BTN_TRIANGLE : PHY_BTN_SQUARE] = ev.value; break;
                     
                     // L1/R1 buttons
                     case BTN_TL:    ctx->phy_raw[PHY_BTN_L1] = ev.value; break;
                     case BTN_TR:    ctx->phy_raw[PHY_BTN_R1] = ev.value; break;
                     
                     // L2/R2 triggers
+                    case BTN_DPAD_UP:    ctx->phy_raw[PHY_BTN_DPAD_UP]    = ev.value; break;
+                    case BTN_DPAD_DOWN:  ctx->phy_raw[PHY_BTN_DPAD_DOWN]  = ev.value; break;
+                    case BTN_DPAD_LEFT:  ctx->phy_raw[PHY_BTN_DPAD_LEFT]  = ev.value; break;
+                    case BTN_DPAD_RIGHT: ctx->phy_raw[PHY_BTN_DPAD_RIGHT] = ev.value; break;
+
                     case BTN_TL2:
+                        if (ctx->generic && ctx->ax_lt >= 0) break;  // analog axis drives L2
                         slot->LT = ev.value ? 255 : 0;   // analog value (for axes and LED)
                         ctx->phy_raw[PHY_BTN_L2] = ev.value; // raw state for keymap
                         break;
                     case BTN_TR2:
+                        if (ctx->generic && ctx->ax_rt >= 0) break;  // analog axis drives R2
                         slot->RT = ev.value ? 255 : 0;
                         ctx->phy_raw[PHY_BTN_R2] = ev.value;
                         break;
@@ -610,6 +744,10 @@ int nsw_read_events(controller_t *slot, int ufd)
 #ifdef DSTX_DEBUG_VERBOSE
                 syslog(LOG_DEBUG, "NSW_EVENT: EV_ABS code=%d value=%d", ev.code, ev.value);
 #endif
+                if (ctx->generic) {
+                    generic_handle_abs(ctx, slot, &ev);
+                    break;
+                }
                 switch (ev.code) {
                     case ABS_X:   ctx->lx = ev.value; break;
                     case ABS_Y:   ctx->ly = ev.value; break;
@@ -1020,6 +1158,35 @@ void nsw_send_rumble(int fd, controller_t *slot, uint16_t freq_left, uint16_t fr
     }
 }
 
+/**
+ * nsw_set_grab - Exclusive access to the physical pad (generic pads only)
+ *
+ * While emulation is active the virtual pad replaces the physical one, so the
+ * physical device must be hidden from games to avoid double inputs.
+ */
+void nsw_set_grab(controller_t *slot, bool grab)
+{
+    nsw_context_t *ctx = get_context(slot);
+    if (!ctx || !ctx->initialized || !ctx->generic || ctx->event_fd < 0) return;
+    if (ctx->grabbed == grab) return;
+    if (ioctl(ctx->event_fd, EVIOCGRAB, grab ? 1 : 0) == 0) {
+        ctx->grabbed = grab;
+        syslog(LOG_INFO, "GENERIC: Slot %d %s physical device", ctx->slot_index, grab ? "grabbed" : "released");
+    } else {
+        syslog(LOG_WARNING, "GENERIC: EVIOCGRAB failed: %s", strerror(errno));
+    }
+}
+
+/**
+ * nsw_dup_event_fd - Duplicate of the event fd for the worker's poll loop
+ */
+int nsw_dup_event_fd(controller_t *slot)
+{
+    nsw_context_t *ctx = get_context(slot);
+    if (!ctx || !ctx->initialized || ctx->event_fd < 0) return -1;
+    return fcntl(ctx->event_fd, F_DUPFD_CLOEXEC, 0);
+}
+
 bool nsw_monitor(controller_t *slot, int fd)
 {
     (void)fd;
@@ -1041,6 +1208,10 @@ void nsw_cleanup(controller_t *slot)
     if (!ctx || !ctx->initialized) return;
     syslog(LOG_INFO, "NSW: Slot %d finalizing", ctx->slot_index);
     ctx->is_active = false;
+    if (ctx->grabbed && ctx->event_fd >= 0) {
+        ioctl(ctx->event_fd, EVIOCGRAB, 0);
+        ctx->grabbed = false;
+    }
     if (ctx->effect_id >= 0) {
         struct input_event stop_ev;
         memset(&stop_ev, 0, sizeof(stop_ev));

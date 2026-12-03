@@ -10,7 +10,7 @@ install -Dm755 "$build/dstx-gui" "$root/usr/bin/windoesnot-controller"
 install -Dm755 "$src/dstx/dstx" "$root/usr/bin/dstx"
 install -Dm755 "$src/dstx/dstx-dbus" "$root/usr/bin/dstx-dbus"
 install -Dm755 "$src/packaging/windoesnot-controller-test" "$root/usr/bin/windoesnot-controller-test"
-for module in controller_test.py controller_inventory.py controller_stream.py joystick_events.py; do
+for module in controller_test.py controller_inventory.py controller_stream.py controller_actions.py joystick_events.py; do
     install -Dm644 "$src/windoesnot/$module" "$root/usr/lib/windoesnot/controller/$module"
 done
 install -Dm644 "$src/packaging/me.windoesnot.Controller.png" "$root/usr/share/icons/hicolor/128x128/apps/me.windoesnot.Controller.png"

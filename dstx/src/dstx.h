@@ -60,7 +60,9 @@
 #define MAX_SLOTS 4
 #define MAX_BUF 128
 #define MY_MAX_INPUT 256
+#ifndef SHM_PATH
 #define SHM_PATH "/dstx_shared_mem"
+#endif
 #define SHM_MAGIC_VALUE 0x44535458 // "DSTX" in Hexadecimal
 
 // Pipeline timeouts (in microseconds)
@@ -124,8 +126,12 @@ typedef enum {
 typedef enum {
     TYPE_DS4,           // DualShock 4
     TYPE_DUALSENSE,     // DualSense
-    TYPE_NSW_PRO        // Nintendo Switch Pro
+    TYPE_NSW_PRO,       // Nintendo Switch Pro
+    TYPE_GENERIC        // Any other evdev gamepad (WinDoesNot extension)
 } controller_type_t;
+
+// Types that are read through evdev instead of hidraw
+#define IS_EVDEV_TYPE(t) ((t) == TYPE_NSW_PRO || (t) == TYPE_GENERIC)
 
 // ========================================================================
 // SENSITIVITY PRESETS
@@ -581,6 +587,8 @@ void nsw_send_rumble(int fd, controller_t *slot, uint16_t freq_left, uint16_t fr
 void nsw_heartbeat_ping(controller_t *slot);
 bool nsw_is_connected(controller_t *slot);
 bool nsw_monitor(controller_t *slot, int fd);
+void nsw_set_grab(controller_t *slot, bool grab);
+int nsw_dup_event_fd(controller_t *slot);
 void nsw_cleanup(controller_t *slot);
 void nsw_set_uhid_fd(controller_t *slot, int uhid_fd);
 

@@ -304,7 +304,8 @@ void send_output_report(int fd, controller_t *slot) {
             break;
 
         case TYPE_NSW_PRO:
-            syslog(LOG_WARNING, "OUTPUT: send_output_report called for NSW Pro - this should not happen");
+        case TYPE_GENERIC:
+            syslog(LOG_WARNING, "OUTPUT: send_output_report called for an evdev controller - this should not happen");
             return;
 
         default:
@@ -441,7 +442,7 @@ bool rumble_process_pipeline(int fd, controller_t *slot, struct timeval *last_ru
     uint16_t left_freq = 0, right_freq = 0;
 
     // Process active periodic effect (only NSW Pro)
-    if (slot->type == TYPE_NSW_PRO &&
+    if (IS_EVDEV_TYPE(slot->type) &&
         slot->active_effect_type == 2 &&
         slot->active_effect_id >= 0) {
 
@@ -479,7 +480,7 @@ bool rumble_process_pipeline(int fd, controller_t *slot, struct timeval *last_ru
     if (should_send && atomic_load(&slot->connected)) {
         atomic_store(&slot->writing_output, true);
 
-        if (slot->type == TYPE_NSW_PRO) {
+        if (IS_EVDEV_TYPE(slot->type)) {
             nsw_send_rumble(fd, slot, left_freq, right_freq);
         } else {
             send_output_report(fd, slot);

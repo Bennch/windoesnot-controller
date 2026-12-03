@@ -1,14 +1,14 @@
-# .pot file for DSTX GUI. Contains all translatable text strings
-# Copyright (C) 2026 André Lameira
-# This file is distributed under the GPLv3 license.
-# André <andre.lameira@dstxapp.org>, 2026.
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the dstx-gui package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: dstx-gui 0.1.0\n"
+"Project-Id-Version: dstx-gui\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-16 14:12-0300\n"
+"POT-Creation-Date: 2026-12-03 18:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,211 +17,801 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/core/locale-manager.vala:153 src/window.vala:511
-msgid "Initializing DSTX..."
-msgstr ""
-
-#: src/widgets/color-picker-widget.vala:149
-msgid "#RRGGBB"
-msgstr ""
-
-#: src/widgets/color-picker-widget.vala:196
-msgid "Clear all recent colors"
-msgstr ""
-
-#: src/widgets/color-picker-widget.vala:288
+#: src/application.vala:351
 #, c-format
-msgid "Recent Colors"
+msgid "Application: Configuration loaded from: %s"
 msgstr ""
 
-#: src/widgets/color-picker-widget.vala:310
-msgid "Red"
+#: src/window.vala:149 src/window.vala:661 src/window.vala:734
+msgid "Connected"
 msgstr ""
 
-#: src/widgets/color-picker-widget.vala:311
-msgid "Green"
+#: src/window.vala:190
+msgid "All controllers"
 msgstr ""
 
-#: src/widgets/color-picker-widget.vala:312
-msgid "Blue"
+#. Settings
+#: src/window.vala:199 src/widgets/tips-dialog.vala:161
+msgid "Profiles"
 msgstr ""
 
-#: src/widgets/color-picker-widget.vala:323
-msgid "Saturation"
+#: src/window.vala:203
+msgid "Manage profiles"
 msgstr ""
 
-#: src/widgets/color-picker-widget.vala:379
-msgid "No recent colors"
+#: src/window.vala:218
+msgid "Keybinds"
 msgstr ""
 
-#: src/widgets/color-picker-dialog.vala:50
-#: src/widgets/color-picker-dialog.vala:77
-msgid "Select Color"
+#: src/window.vala:222
+msgid "Configure button mappings"
 msgstr ""
 
-#: src/widgets/color-picker-dialog.vala:82 src/widgets/keybinds-dialog.vala:500
-#: src/widgets/update-dialog.vala:66 src/widgets/profiles-dialog.vala:287
-#: src/managers/settings-ui-builder.vala:1426 src/window.vala:459
+#: src/window.vala:227
+msgid "No controller selected"
+msgstr ""
+
+#: src/window.vala:397 src/window.vala:502
+msgid "Controller test"
+msgstr ""
+
+#: src/window.vala:398 src/window.vala:699
+msgid "Preferences"
+msgstr ""
+
+#: src/window.vala:399
+msgid "Tips"
+msgstr ""
+
+#: src/window.vala:400
+msgid "Donate ❤️"
+msgstr ""
+
+#: src/window.vala:404
+msgid "About DSTX"
+msgstr ""
+
+#: src/window.vala:405
+msgid "Quit"
+msgstr ""
+
+#: src/window.vala:425
+msgid "Starting service..."
+msgstr ""
+
+#: src/window.vala:429
+msgid "Service started, reconnecting..."
+msgstr ""
+
+#: src/window.vala:433
+#, c-format
+msgid "Failed to start service. Exit code: %d"
+msgstr ""
+
+#: src/window.vala:437
+#, c-format
+msgid "Error starting service: %s"
+msgstr ""
+
+#. Non-Flatpak: core missing – show download link
+#: src/window.vala:452
+msgid "DSTX Core Package Required"
+msgstr ""
+
+#: src/window.vala:454
+msgid ""
+"The DSTX core service is not installed on your system.\n"
+"\n"
+"Please download and install the core package from the official website."
+msgstr ""
+
+#: src/window.vala:477
+msgid "Go to Downloads Page"
+msgstr ""
+
+#: src/window.vala:492 src/window.vala:497
+#, c-format
+msgid "Could not open browser. Please visit %s"
+msgstr ""
+
+#: src/window.vala:514
+msgid "DSTX System Service Required"
+msgstr ""
+
+#: src/window.vala:515
+msgid ""
+"Click 'Install' to set up the DSTX system service (dstx-daemon).\n"
+"\n"
+"This operation requires administrative privileges.\n"
+"\n"
+"If you cancel, you can install later using the button on this screen."
+msgstr ""
+
+#: src/window.vala:519 src/managers/settings-ui-builder.vala:1426
+#: src/widgets/update-dialog.vala:66 src/widgets/keybinds-dialog.vala:500
+#: src/widgets/profiles-dialog.vala:287 src/widgets/color-picker-dialog.vala:82
 msgid "Cancel"
 msgstr ""
 
-#: src/widgets/color-picker-dialog.vala:86
-msgid "Apply"
+#: src/window.vala:520
+msgid "Install"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:74
-msgid "None"
+#: src/window.vala:534
+msgid "Installing DSTX Service"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:77
-msgid "Select"
+#: src/window.vala:535
+msgid ""
+"Please wait while the DSTX service is being installed...\n"
+"\n"
+"This may take a few seconds."
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:77
-#: src/managers/settings-ui-builder.vala:1324
-msgid "Start"
+#: src/window.vala:555
+msgid "Installation Complete"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:77
-msgid "Home"
+#: src/window.vala:556
+msgid ""
+"The DSTX system service has been installed successfully.\n"
+"\n"
+"If this is your first installation, you will need to restart your user "
+"session in order to connect to the service.\n"
+"\n"
+"You can now try to connect your controller."
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:77
-msgid "Touchpad"
-msgstr ""
-
-#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:143
-#: src/widgets/keybinds-dialog.vala:164
-msgid "D-Pad Up"
-msgstr ""
-
-#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:144
-#: src/widgets/keybinds-dialog.vala:165
-msgid "D-Pad Down"
-msgstr ""
-
-#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:145
-#: src/widgets/keybinds-dialog.vala:166
-msgid "D-Pad Left"
-msgstr ""
-
-#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:146
-#: src/widgets/keybinds-dialog.vala:167
-msgid "D-Pad Right"
-msgstr ""
-
-#: src/widgets/keybinds-dialog.vala:84
-msgid "Keybinds Configuration"
-msgstr ""
-
-#: src/widgets/keybinds-dialog.vala:180
-msgid "Reset to Default"
-msgstr ""
-
-#: src/widgets/keybinds-dialog.vala:187 src/widgets/update-dialog.vala:139
-#: src/widgets/update-dialog.vala:149 src/widgets/profiles-dialog.vala:77
-#: src/managers/settings-ui-builder.vala:1440 src/window.vala:500
+#. Close button (right)
+#: src/window.vala:560 src/managers/settings-ui-builder.vala:1440
+#: src/widgets/update-dialog.vala:139 src/widgets/update-dialog.vala:149
+#: src/widgets/keybinds-dialog.vala:187 src/widgets/profiles-dialog.vala:77
 msgid "Close"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:210
-msgid "Xbox Layout"
+#: src/window.vala:562
+msgid "✓ Service installed successfully"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:211
-msgid "Restore Xbox button layout (A/B/X/Y identity)"
+#: src/window.vala:565
+msgid "Installation failed. Check terminal for details."
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:216
-msgid "Switch Layout"
+#. Apply the environment's default locale (don't force C.UTF-8)
+#. Re-apply the domain
+#. Translation test
+#: src/window.vala:571 src/core/locale-manager.vala:153
+msgid "Initializing DSTX..."
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:217
-msgid "Enable Nintendo Switch button layout (swap A/B, X/Y)"
+#: src/window.vala:572
+msgid "Checking service..."
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:274
-msgid "D-Pad"
+#: src/window.vala:573 src/managers/app-state-manager.vala:185
+msgid "Daemon is not running"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:277
-msgid "Start / Select"
+#: src/window.vala:574
+msgid "Start the DSTX service to continue"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:287
-msgid "Face Buttons"
+#: src/window.vala:575 src/managers/settings-ui-builder.vala:1310
+msgid "Start Service"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:290 src/widgets/appearance-page.vala:172
-msgid "System"
+#: src/window.vala:576
+msgid "No Controller Found"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:300
-msgid "L / R"
+#: src/window.vala:577
+msgid "Connect a controller to start"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:440
+#. For non-Flatpak, the title/description will be overwritten in setup_no_service_buttons()
+#. but we set defaults here for Flatpak case
+#: src/window.vala:581
+msgid "DSTX Service Not Installed"
+msgstr ""
+
+#: src/window.vala:582
+msgid "Install the DSTX system service to use controllers."
+msgstr ""
+
+#: src/window.vala:583
+msgid "Install Service"
+msgstr ""
+
+#: src/window.vala:585 src/widgets/tips-dialog.vala:202
+msgid "Controllers"
+msgstr ""
+
+#: src/window.vala:586
+msgid "Hide controllers list"
+msgstr ""
+
+#: src/window.vala:587
+msgid "Show controllers list"
+msgstr ""
+
+#: src/window.vala:588
+msgid "Close settings"
+msgstr ""
+
+#: src/window.vala:589
+msgid "Controller information"
+msgstr ""
+
+#: src/window.vala:590 src/window.vala:591 src/window.vala:592
+#: src/window.vala:593 src/window.vala:594
+msgid "Menu"
+msgstr ""
+
+#: src/window.vala:642
+msgid "Disconnected"
+msgstr ""
+
+#: src/window.vala:658
+msgid "Controller"
+msgstr ""
+
+#: src/window.vala:660 src/window.vala:1013 src/widgets/tips-dialog.vala:224
+msgid "Connection"
+msgstr ""
+
+#: src/window.vala:664
+msgid "Inputs"
+msgstr ""
+
+#: src/window.vala:667 src/managers/settings-ui-builder.vala:118
+#: src/widgets/tips-dialog.vala:309
+msgid "Battery"
+msgstr ""
+
+#: src/window.vala:672
+msgid "Actions"
+msgstr ""
+
+#: src/window.vala:674
+msgid "Rumble test"
+msgstr ""
+
+#: src/window.vala:675
+msgid "Vibrates the controller briefly"
+msgstr ""
+
+#: src/window.vala:676
+msgid "Test"
+msgstr ""
+
+#: src/window.vala:682 src/window.vala:684
+msgid "Disconnect"
+msgstr ""
+
+#: src/window.vala:683
+msgid "Disconnects the Bluetooth connection"
+msgstr ""
+
+#: src/window.vala:690
+msgid "Remapping and emulation"
+msgstr ""
+
+#: src/window.vala:691
+msgid "Only available for DualShock 4, DualSense and Switch Pro controllers."
+msgstr ""
+
+#: src/window.vala:696
+msgid "Application"
+msgstr ""
+
+#: src/window.vala:698 src/widgets/appearance-page.vala:91
+msgid "Appearance"
+msgstr ""
+
+#: src/window.vala:833 src/window.vala:847 src/window.vala:1014
+msgid "Bluetooth"
+msgstr ""
+
+#: src/window.vala:833 src/window.vala:847 src/window.vala:1014
+msgid "USB"
+msgstr ""
+
+#: src/window.vala:969
 #, c-format
-msgid "Failed to apply layout: %s"
+msgid "Controller Information %d"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:474
+#: src/window.vala:971
+msgid "Technical Details"
+msgstr ""
+
+#: src/window.vala:984
+msgid "Device Information"
+msgstr ""
+
+#: src/window.vala:987
+msgid "Type"
+msgstr ""
+
+#: src/window.vala:994 src/window.vala:1003
+msgid "Not available"
+msgstr ""
+
+#: src/window.vala:996
+msgid "Driver"
+msgstr ""
+
+#: src/window.vala:1005
+msgid "Address"
+msgstr ""
+
+#: src/window.vala:1021
+msgid "Slot"
+msgstr ""
+
+#: src/window.vala:1031
+msgid "Input Nodes"
+msgstr ""
+
+#: src/window.vala:1035
 #, c-format
-msgid "Failed to load keymap: %s"
+msgid "Node %d"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:484
-msgid "Keybind applied"
+#: src/window.vala:1056
+msgid "Error loading information"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:490
-#, c-format
-msgid "Failed to set keybind: %s"
-msgstr ""
-
-#: src/widgets/keybinds-dialog.vala:497
-msgid "Reset Keybinds"
-msgstr ""
-
-#: src/widgets/keybinds-dialog.vala:498
-msgid "Are you sure you want to reset all keybinds to default?"
-msgstr ""
-
-#: src/widgets/keybinds-dialog.vala:501
-msgid "Reset"
-msgstr ""
-
-#: src/widgets/keybinds-dialog.vala:508
-msgid "Keybinds reset to default"
-msgstr ""
-
-#: src/widgets/keybinds-dialog.vala:516
-#, c-format
-msgid "Failed to reset keybinds: %s"
-msgstr ""
-
-#: src/widgets/keybinds-dialog.vala:525 src/widgets/profiles-dialog.vala:317
-msgid "Info"
-msgstr ""
-
-#: src/widgets/keybinds-dialog.vala:526 src/widgets/keybinds-dialog.vala:533
-#: src/widgets/profiles-dialog.vala:318 src/widgets/donations-dialog.vala:136
-#: src/window.vala:887
+#. Add both responses with consistent styling
+#: src/window.vala:1067 src/window.vala:1177
+#: src/widgets/donations-dialog.vala:136 src/widgets/keybinds-dialog.vala:526
+#: src/widgets/keybinds-dialog.vala:533 src/widgets/profiles-dialog.vala:318
 msgid "OK"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:532
-msgid "Error"
+#: src/window.vala:1138 src/window.vala:1178
+msgid "Installation Instructions"
+msgstr ""
+
+#. Show D-Bus connection error dialog
+#: src/window.vala:1167
+msgid "D-Bus Connection Error"
+msgstr ""
+
+#: src/window.vala:1168
+msgid ""
+"Error connecting to D-Bus. Please ensure:\n"
+"\n"
+"• The 'dstx' group exists\n"
+"• Your user is added to the 'dstx' group\n"
+"• The 'dstx-daemon' and 'dstx-dbus' processes are running\n"
+"\n"
+"You need to log out and log back in for group permissions to take effect.\n"
+"\n"
+"For installation instructions, visit the DSTX website."
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:102
+msgid "Default"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:103
+msgid "Precision"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:104
+msgid "Rapid"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:105
+msgid "Smooth"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:106
+msgid "Aggressive"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:107
+msgid "Sniper"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:108
+msgid "Racing"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:109
+msgid "FPS"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:113
+msgid "Breathing"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:114
+msgid "Rainbow"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:115
+msgid "Pulse"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:116
+msgid "Blink"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:117
+msgid "Wave"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:119
+#: src/managers/settings-ui-builder.vala:1092 src/widgets/tips-dialog.vala:167
+#: src/widgets/tips-dialog.vala:310
+msgid "Triggers"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:120
+#: src/managers/settings-ui-builder.vala:1111 src/widgets/tips-dialog.vala:168
+#: src/widgets/tips-dialog.vala:311
+msgid "Buttons"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:138
+msgid "Current Profile"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:141
+msgid "Loading..."
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:154
+#, c-format
+msgid "Error: %s"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:711
+msgid "LED"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:714
+msgid "Static"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:714
+msgid "Dynamic"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:717
+msgid "LED Mode"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:792
+msgid "Effect"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:821
+msgid "LED Color"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:868
+msgid "Speed"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:885
+msgid "Brightness"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:900
+msgid "Player LEDs"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:914
+msgid "Reapply LED"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:962 src/widgets/tips-dialog.vala:162
+msgid "Emulation"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:964
+msgid "Enable Emulation"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:978 src/widgets/tips-dialog.vala:163
+msgid "Emulation Mode"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:994
+msgid "Rumble"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:996
+msgid "Enable Rumble"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1008
+msgid "Gain"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1026 src/widgets/tips-dialog.vala:165
+msgid "Analog Sticks"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1029
+msgid "Deadzone"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1046
+msgid "Left Stick Sensitivity"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1060
+msgid "Right Stick Sensitivity"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1070
+msgid "Invert Y Axis (Left)"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1079
+msgid "Invert Y Axis (Right)"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1095
+msgid "Digital Triggers"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1114
+msgid "Debounce"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1178
+msgid "DSTX Preferences"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1183 src/widgets/tips-dialog.vala:123
+msgid "General"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1187
+#: src/managers/settings-ui-builder.vala:1202
+msgid "Language"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1188
+msgid "User interface language"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1211
+msgid "Language changed. Please restart the application for full effect."
+msgstr ""
+
+#. ===== AUTO-SAVE GROUP =====
+#: src/managers/settings-ui-builder.vala:1219
+msgid "Automatic Profile Saving"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1220
+msgid "Automatically save the active profile after changes."
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1223
+msgid "Enable Auto-save"
+msgstr ""
+
+#. ===== SERVICE PAGE =====
+#: src/managers/settings-ui-builder.vala:1267
+msgid "Service"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1270
+msgid "Systemd Service"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1273
+msgid "Start automatically"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1274
+msgid "Starts DSTX service when the system boots"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1282
+msgid "Service Status"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1290
+msgid "Stop Service"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1298
+msgid "Service stopped"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1304
+msgid "Stop"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1318
+msgid "Service started"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1324
+#: src/widgets/keybinds-dialog.vala:77
+msgid "Start"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1330
+msgid "Restart Service"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1338
+msgid "Service restarted"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1344
+msgid "Restart"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1361
+msgid "System Components (Flatpak)"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1377
+msgid "Active"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1377
+msgid "Inactive"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1378
+msgid "Service is running"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1379
+msgid "Enabled to start with system"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1379
+msgid "Disabled"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1395
+msgid "Installed"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1396
+msgid "Uninstall..."
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1399
+msgid "Not installed"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1400
+msgid "Install..."
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1423
+msgid "Confirm Uninstall"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1424
+msgid ""
+"Removing the system components will stop DSTX from working. Are you sure?"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1427
+msgid "Uninstall"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1437
+msgid "Uninstall Complete"
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1438
+msgid ""
+"The DSTX system components have been removed successfully.\n"
+"\n"
+"The application will now close."
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1450
+msgid "Removal failed."
+msgstr ""
+
+#: src/managers/settings-ui-builder.vala:1465
+#, c-format
+msgid "Error setting auto-save: %s"
+msgstr ""
+
+#. --- 1. Check Flatpak and service installation ---
+#: src/managers/app-state-manager.vala:110
+msgid "Checking system components..."
+msgstr ""
+
+#: src/managers/app-state-manager.vala:114
+msgid "System service not installed"
+msgstr ""
+
+#. --- Non-Flatpak: check if core package is installed ---
+#: src/managers/app-state-manager.vala:122
+msgid "Checking core installation..."
+msgstr ""
+
+#: src/managers/app-state-manager.vala:126
+msgid "Core package not installed"
+msgstr ""
+
+#. --- 2. Check daemon version (if Flatpak and service installed) ---
+#: src/managers/app-state-manager.vala:136
+msgid "Checking daemon version..."
+msgstr ""
+
+#. --- 3. Connect to D-Bus (if not already) ---
+#: src/managers/app-state-manager.vala:160
+msgid "Connecting to D-Bus..."
+msgstr ""
+
+#: src/managers/app-state-manager.vala:167
+msgid "D-Bus connection failed"
+msgstr ""
+
+#. --- 4. Check if daemon is active ---
+#: src/managers/app-state-manager.vala:175
+msgid "Checking daemon status..."
+msgstr ""
+
+#: src/managers/app-state-manager.vala:204
+#, c-format
+msgid "Checking controllers... (attempt %d/%d)"
+msgstr ""
+
+#: src/managers/app-state-manager.vala:218
+#, c-format
+msgid "Daemon not responding, retrying... (attempt %d/%d)"
+msgstr ""
+
+#: src/managers/app-state-manager.vala:232
+#, c-format
+msgid "D-Bus bridge not ready, retrying... (attempt %d/%d)"
+msgstr ""
+
+#: src/managers/app-state-manager.vala:256
+#, c-format
+msgid "Error, retrying... (attempt %d/%d)"
+msgstr ""
+
+#: src/managers/app-state-manager.vala:312
+msgid "Service detected, checking controllers..."
+msgstr ""
+
+#: src/managers/controller-manager.vala:514
+#, c-format
+msgid "CONTROLLER %d"
+msgstr ""
+
+#: src/widgets/controller-card.vala:257
+msgid "Connection: Bluetooth"
+msgstr ""
+
+#: src/widgets/controller-card.vala:261
+msgid "Connection: USB"
+msgstr ""
+
+#: src/widgets/controller-card.vala:270
+msgid "Emulation Active"
+msgstr ""
+
+#: src/widgets/controller-card.vala:274
+msgid "Emulation Inactive"
 msgstr ""
 
 #: src/widgets/tips-dialog.vala:35
 msgid "Tips and Tricks"
 msgstr ""
 
-#: src/widgets/tips-dialog.vala:123 src/managers/settings-ui-builder.vala:1183
-msgid "General"
-msgstr ""
-
+#. General Tips
 #: src/widgets/tips-dialog.vala:136
 msgid "Still young"
 msgstr ""
@@ -310,34 +900,8 @@ msgstr ""
 msgid "General Tips"
 msgstr ""
 
-#: src/widgets/tips-dialog.vala:161 src/window.vala:158
-msgid "Profiles"
-msgstr ""
-
-#: src/widgets/tips-dialog.vala:162 src/managers/settings-ui-builder.vala:962
-msgid "Emulation"
-msgstr ""
-
-#: src/widgets/tips-dialog.vala:163 src/managers/settings-ui-builder.vala:978
-msgid "Emulation Mode"
-msgstr ""
-
-#: src/widgets/tips-dialog.vala:165 src/managers/settings-ui-builder.vala:1026
-msgid "Analog Sticks"
-msgstr ""
-
 #: src/widgets/tips-dialog.vala:166
 msgid "Stick Sensitivity"
-msgstr ""
-
-#: src/widgets/tips-dialog.vala:167 src/widgets/tips-dialog.vala:310
-#: src/managers/settings-ui-builder.vala:1092
-msgid "Triggers"
-msgstr ""
-
-#: src/widgets/tips-dialog.vala:168 src/widgets/tips-dialog.vala:311
-#: src/managers/settings-ui-builder.vala:1111
-msgid "Buttons"
 msgstr ""
 
 #: src/widgets/tips-dialog.vala:171
@@ -400,10 +964,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: src/widgets/tips-dialog.vala:202 src/window.vala:525
-msgid "Controllers"
-msgstr ""
-
+#. Connection
 #: src/widgets/tips-dialog.vala:215
 msgid "Connection hiccups"
 msgstr ""
@@ -435,10 +996,7 @@ msgid ""
 "when using Steam Input."
 msgstr ""
 
-#: src/widgets/tips-dialog.vala:224 src/window.vala:833
-msgid "Connection"
-msgstr ""
-
+#. DualShock 4
 #: src/widgets/tips-dialog.vala:228
 msgid "USB quirks"
 msgstr ""
@@ -459,6 +1017,7 @@ msgid ""
 "for the best experience."
 msgstr ""
 
+#. DualSense
 #: src/widgets/tips-dialog.vala:239
 msgid "Solid performer"
 msgstr ""
@@ -470,6 +1029,7 @@ msgid ""
 "reconnect."
 msgstr ""
 
+#. Nintendo Switch Pro
 #: src/widgets/tips-dialog.vala:248
 msgid "USB works best"
 msgstr ""
@@ -496,6 +1056,7 @@ msgstr ""
 msgid "Nintendo Switch Pro"
 msgstr ""
 
+#. LED Effects
 #: src/widgets/tips-dialog.vala:290
 msgid "Light it up"
 msgstr ""
@@ -550,16 +1111,13 @@ msgstr ""
 msgid "LED Effects"
 msgstr ""
 
+#. Specific Effects
 #: src/widgets/tips-dialog.vala:307
 msgid "Breathing, Pulse and Blink"
 msgstr ""
 
 #: src/widgets/tips-dialog.vala:308
 msgid "Rainbow and Wave"
-msgstr ""
-
-#: src/widgets/tips-dialog.vala:309
-msgid "Battery"
 msgstr ""
 
 #: src/widgets/tips-dialog.vala:314
@@ -586,251 +1144,6 @@ msgstr ""
 
 #: src/widgets/tips-dialog.vala:320
 msgid "Specific Effects"
-msgstr ""
-
-#: src/widgets/update-dialog.vala:45
-msgid "  "
-msgstr ""
-
-#: src/widgets/update-dialog.vala:71
-msgid "Update Now"
-msgstr ""
-
-#: src/widgets/update-dialog.vala:84
-msgid ""
-"A new version of DSTX system components is available.\n"
-"\n"
-msgstr ""
-
-#: src/widgets/update-dialog.vala:85
-#, c-format
-msgid "Current version: %s\n"
-msgstr ""
-
-#: src/widgets/update-dialog.vala:86
-#, c-format
-msgid ""
-"New version: %s\n"
-"\n"
-msgstr ""
-
-#: src/widgets/update-dialog.vala:87
-msgid "This operation requires administrative privileges."
-msgstr ""
-
-#: src/widgets/update-dialog.vala:127
-msgid "Removing old components..."
-msgstr ""
-
-#: src/widgets/update-dialog.vala:135
-msgid ""
-"Update completed successfully!\n"
-"Please restart the application."
-msgstr ""
-
-#: src/widgets/update-dialog.vala:147
-msgid "Update failed. Please check terminal for details."
-msgstr ""
-
-#: src/widgets/appearance-page.vala:91
-msgid "Appearance"
-msgstr ""
-
-#: src/widgets/appearance-page.vala:99 src/widgets/appearance-page.vala:337
-#: src/widgets/appearance-page.vala:359
-msgid "Light"
-msgstr ""
-
-#: src/widgets/appearance-page.vala:167
-msgid "Theme Mode"
-msgstr ""
-
-#: src/widgets/appearance-page.vala:168
-msgid "System, light, dark, or something completely custom."
-msgstr ""
-
-#: src/widgets/appearance-page.vala:171
-msgid "Mode"
-msgstr ""
-
-#: src/widgets/appearance-page.vala:172
-msgid "Light (System)"
-msgstr ""
-
-#: src/widgets/appearance-page.vala:172
-msgid "Dark (System)"
-msgstr ""
-
-#: src/widgets/appearance-page.vala:172
-msgid "Custom (DSTX)"
-msgstr ""
-
-#: src/widgets/appearance-page.vala:193
-msgid "Accent Color"
-msgstr ""
-
-#: src/widgets/appearance-page.vala:194
-msgid "Highlight color for buttons, sliders, and switches."
-msgstr ""
-
-#: src/widgets/appearance-page.vala:215
-msgid "The Basics"
-msgstr ""
-
-#: src/widgets/appearance-page.vala:216
-msgid "DSTX's own light and dark themes."
-msgstr ""
-
-#: src/widgets/appearance-page.vala:236
-msgid "Light Themes"
-msgstr ""
-
-#: src/widgets/appearance-page.vala:237
-msgid "The lighter side of DSTX. Perfect for well‑lit rooms."
-msgstr ""
-
-#: src/widgets/appearance-page.vala:257
-msgid "Dark Themes"
-msgstr ""
-
-#: src/widgets/appearance-page.vala:258
-msgid "Go dark. Easy on the eyes, heavy on the style."
-msgstr ""
-
-#: src/widgets/appearance-page.vala:278
-msgid "Community Themes"
-msgstr ""
-
-#: src/widgets/appearance-page.vala:279
-msgid "From the community, with love. Try out these user‑made themes."
-msgstr ""
-
-#: src/widgets/appearance-page.vala:355
-msgid "Dark"
-msgstr ""
-
-#: src/widgets/appearance-page.vala:789
-#, c-format
-msgid "Error removing hover: %s"
-msgstr ""
-
-#: src/widgets/appearance-page.vala:934
-#, c-format
-msgid "Error applying theme border: %s"
-msgstr ""
-
-#: src/widgets/controller-card.vala:257
-msgid "Connection: Bluetooth"
-msgstr ""
-
-#: src/widgets/controller-card.vala:261
-msgid "Connection: USB"
-msgstr ""
-
-#: src/widgets/controller-card.vala:270
-msgid "Emulation Active"
-msgstr ""
-
-#: src/widgets/controller-card.vala:274
-msgid "Emulation Inactive"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:48
-msgid "Profile Manager"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:73
-msgid "Create new profile"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:93
-msgid "New Profile"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:98
-msgid "Profile Name"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:107
-msgid "Save"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:121
-msgid "Saved Profiles"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:159
-msgid "Please enter a profile name"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:165
-#, c-format
-msgid "Profile '%s' created successfully"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:173
-#, c-format
-msgid "Failed to create profile: %s"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:206
-msgid "Load"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:216
-msgid "Overwrite this profile with current settings"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:226
-msgid "Delete this profile"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:242
-#, c-format
-msgid "Failed to load profiles: %s"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:253
-#, c-format
-msgid "Profile '%s' loaded successfully"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:256
-#, c-format
-msgid "Failed to load profile: %s"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:267
-#, c-format
-msgid "Profile '%s' saved (overwritten)"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:273
-#, c-format
-msgid "Failed to save profile: %s"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:284
-msgid "Confirm Deletion"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:285
-#, c-format
-msgid "Are you sure you want to delete the profile '%s'?"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:288
-msgid "Delete"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:300
-#, c-format
-msgid "Profile '%s' deleted"
-msgstr ""
-
-#: src/widgets/profiles-dialog.vala:306
-#, c-format
-msgid "Failed to delete profile: %s"
 msgstr ""
 
 #: src/widgets/donations-dialog.vala:38
@@ -913,546 +1226,423 @@ msgstr ""
 msgid "Error creating launcher: %s"
 msgstr ""
 
-#: src/managers/app-state-manager.vala:110
-msgid "Checking system components..."
+#: src/widgets/update-dialog.vala:45
+msgid "  "
 msgstr ""
 
-#: src/managers/app-state-manager.vala:114
-msgid "System service not installed"
+#: src/widgets/update-dialog.vala:71
+msgid "Update Now"
 msgstr ""
 
-#: src/managers/app-state-manager.vala:122
-msgid "Checking core installation..."
-msgstr ""
-
-#: src/managers/app-state-manager.vala:126
-msgid "Core package not installed"
-msgstr ""
-
-#: src/managers/app-state-manager.vala:136
-msgid "Checking daemon version..."
-msgstr ""
-
-#: src/managers/app-state-manager.vala:160
-msgid "Connecting to D-Bus..."
-msgstr ""
-
-#: src/managers/app-state-manager.vala:167
-msgid "D-Bus connection failed"
-msgstr ""
-
-#: src/managers/app-state-manager.vala:175
-msgid "Checking daemon status..."
-msgstr ""
-
-#: src/managers/app-state-manager.vala:185 src/window.vala:513
-msgid "Daemon is not running"
-msgstr ""
-
-#: src/managers/app-state-manager.vala:204
-#, c-format
-msgid "Checking controllers... (attempt %d/%d)"
-msgstr ""
-
-#: src/managers/app-state-manager.vala:218
-#, c-format
-msgid "Daemon not responding, retrying... (attempt %d/%d)"
-msgstr ""
-
-#: src/managers/app-state-manager.vala:232
-#, c-format
-msgid "D-Bus bridge not ready, retrying... (attempt %d/%d)"
-msgstr ""
-
-#: src/managers/app-state-manager.vala:256
-#, c-format
-msgid "Error, retrying... (attempt %d/%d)"
-msgstr ""
-
-#: src/managers/app-state-manager.vala:312
-msgid "Service detected, checking controllers..."
-msgstr ""
-
-#: src/managers/controller-manager.vala:514
-#, c-format
-msgid "CONTROLLER %d"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:138
-msgid "Current Profile"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:141
-msgid "Loading..."
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:154
-#, c-format
-msgid "Error: %s"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:711
-msgid "LED"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:714
-msgid "Static"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:714
-msgid "Dynamic"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:717
-msgid "LED Mode"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:792
-msgid "Effect"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:821
-msgid "LED Color"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:868
-msgid "Speed"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:885
-msgid "Brightness"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:900
-msgid "Player LEDs"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:914
-msgid "Reapply LED"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:964
-msgid "Enable Emulation"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:994
-msgid "Rumble"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:996
-msgid "Enable Rumble"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1008
-msgid "Gain"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1029
-msgid "Deadzone"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1046
-msgid "Left Stick Sensitivity"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1060
-msgid "Right Stick Sensitivity"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1070
-msgid "Invert Y Axis (Left)"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1079
-msgid "Invert Y Axis (Right)"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1095
-msgid "Digital Triggers"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1114
-msgid "Debounce"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1178
-msgid "DSTX Preferences"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1187
-#: src/managers/settings-ui-builder.vala:1202
-msgid "Language"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1188
-msgid "User interface language"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1211
-msgid "Language changed. Please restart the application for full effect."
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1219
-msgid "Automatic Profile Saving"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1220
-msgid "Automatically save the active profile after changes."
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1223
-msgid "Enable Auto-save"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1267
-msgid "Service"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1270
-msgid "Systemd Service"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1273
-msgid "Start automatically"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1274
-msgid "Starts DSTX service when the system boots"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1282
-msgid "Service Status"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1290
-msgid "Stop Service"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1298
-msgid "Service stopped"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1304
-msgid "Stop"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1310 src/window.vala:515
-msgid "Start Service"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1318
-msgid "Service started"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1330
-msgid "Restart Service"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1338
-msgid "Service restarted"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1344
-msgid "Restart"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1361
-msgid "System Components (Flatpak)"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1377
-msgid "Active"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1377
-msgid "Inactive"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1378
-msgid "Service is running"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1379
-msgid "Enabled to start with system"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1379
-msgid "Disabled"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1395
-msgid "Installed"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1396
-msgid "Uninstall..."
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1399
-msgid "Not installed"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1400
-msgid "Install..."
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1423
-msgid "Confirm Uninstall"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1424
+#: src/widgets/update-dialog.vala:84
 msgid ""
-"Removing the system components will stop DSTX from working. Are you sure?"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1427
-msgid "Uninstall"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1437
-msgid "Uninstall Complete"
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1438
-msgid ""
-"The DSTX system components have been removed successfully.\n"
-"\n"
-"The application will now close."
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1450
-msgid "Removal failed."
-msgstr ""
-
-#: src/managers/settings-ui-builder.vala:1465
-#, c-format
-msgid "Error setting auto-save: %s"
-msgstr ""
-
-#: src/window.vala:162
-msgid "Manage profiles"
-msgstr ""
-
-#: src/window.vala:177
-msgid "Keybinds"
-msgstr ""
-
-#: src/window.vala:181
-msgid "Configure button mappings"
-msgstr ""
-
-#: src/window.vala:186
-msgid "No controller selected"
-msgstr ""
-
-#: src/window.vala:341
-msgid "Preferences"
-msgstr ""
-
-#: src/window.vala:342
-msgid "Tips"
-msgstr ""
-
-#: src/window.vala:343
-msgid "Donate ❤️"
-msgstr ""
-
-#: src/window.vala:347
-msgid "About DSTX"
-msgstr ""
-
-#: src/window.vala:348
-msgid "Quit"
-msgstr ""
-
-#: src/window.vala:368
-msgid "Starting service..."
-msgstr ""
-
-#: src/window.vala:372
-msgid "Service started, reconnecting..."
-msgstr ""
-
-#: src/window.vala:376
-#, c-format
-msgid "Failed to start service. Exit code: %d"
-msgstr ""
-
-#: src/window.vala:380
-#, c-format
-msgid "Error starting service: %s"
-msgstr ""
-
-#: src/window.vala:395
-msgid "DSTX Core Package Required"
-msgstr ""
-
-#: src/window.vala:397
-msgid ""
-"The DSTX core service is not installed on your system.\n"
+"A new version of DSTX system components is available.\n"
 "\n"
 msgstr ""
 
-#: src/window.vala:420
-msgid "Go to Downloads Page"
-msgstr ""
-
-#: src/window.vala:435 src/window.vala:440
+#: src/widgets/update-dialog.vala:85
 #, c-format
-msgid "Could not open browser. Please visit %s"
+msgid "Current version: %s\n"
 msgstr ""
 
-#: src/window.vala:454
-msgid "DSTX System Service Required"
-msgstr ""
-
-#: src/window.vala:455
+#: src/widgets/update-dialog.vala:86
+#, c-format
 msgid ""
-"Click 'Install' to set up the DSTX system service (dstx-daemon).\n"
+"New version: %s\n"
 "\n"
 msgstr ""
 
-#: src/window.vala:460
-msgid "Install"
+#: src/widgets/update-dialog.vala:87
+msgid "This operation requires administrative privileges."
 msgstr ""
 
-#: src/window.vala:474
-msgid "Installing DSTX Service"
+#: src/widgets/update-dialog.vala:127
+msgid "Removing old components..."
 msgstr ""
 
-#: src/window.vala:475
+#: src/widgets/update-dialog.vala:135
 msgid ""
-"Please wait while the DSTX service is being installed...\n"
-"\n"
-"This may take a few seconds."
+"Update completed successfully!\n"
+"Please restart the application."
 msgstr ""
 
-#: src/window.vala:495
-msgid "Installation Complete"
+#: src/widgets/update-dialog.vala:147
+msgid "Update failed. Please check terminal for details."
 msgstr ""
 
-#: src/window.vala:496
-msgid ""
-"The DSTX system service has been installed successfully.\n"
-"\n"
+#: src/widgets/keybinds-dialog.vala:74
+msgid "None"
 msgstr ""
 
-#: src/window.vala:502
-msgid "✓ Service installed successfully"
+#: src/widgets/keybinds-dialog.vala:77
+msgid "Select"
 msgstr ""
 
-#: src/window.vala:505
-msgid "Installation failed. Check terminal for details."
+#: src/widgets/keybinds-dialog.vala:77
+msgid "Home"
 msgstr ""
 
-#: src/window.vala:510 src/window.vala:535
-msgid "DSTX"
+#: src/widgets/keybinds-dialog.vala:77
+msgid "Touchpad"
 msgstr ""
 
-#: src/window.vala:512
-msgid "Checking service..."
+#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:143
+#: src/widgets/keybinds-dialog.vala:164
+msgid "D-Pad Up"
 msgstr ""
 
-#: src/window.vala:514
-msgid "Start the DSTX service to continue"
+#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:144
+#: src/widgets/keybinds-dialog.vala:165
+msgid "D-Pad Down"
 msgstr ""
 
-#: src/window.vala:516
-msgid "No Controller Found"
+#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:145
+#: src/widgets/keybinds-dialog.vala:166
+msgid "D-Pad Left"
 msgstr ""
 
-#: src/window.vala:517
-msgid "Connect a controller to start"
+#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:146
+#: src/widgets/keybinds-dialog.vala:167
+msgid "D-Pad Right"
 msgstr ""
 
-#: src/window.vala:521
-msgid "DSTX Service Not Installed"
+#: src/widgets/keybinds-dialog.vala:84
+msgid "Keybinds Configuration"
 msgstr ""
 
-#: src/window.vala:522
-msgid "Install the DSTX system service to use controllers."
+#. Reset button (left)
+#: src/widgets/keybinds-dialog.vala:180
+msgid "Reset to Default"
 msgstr ""
 
-#: src/window.vala:523
-msgid "Install Service"
+#. Create the toggle group
+#. Xbox Layout button
+#: src/widgets/keybinds-dialog.vala:210
+msgid "Xbox Layout"
 msgstr ""
 
-#: src/window.vala:526
-msgid "Hide controllers list"
+#: src/widgets/keybinds-dialog.vala:211
+msgid "Restore Xbox button layout (A/B/X/Y identity)"
 msgstr ""
 
-#: src/window.vala:527
-msgid "Show controllers list"
+#. Switch Layout button
+#: src/widgets/keybinds-dialog.vala:216
+msgid "Switch Layout"
 msgstr ""
 
-#: src/window.vala:528
-msgid "Close settings"
+#: src/widgets/keybinds-dialog.vala:217
+msgid "Enable Nintendo Switch button layout (swap A/B, X/Y)"
 msgstr ""
 
-#: src/window.vala:529
-msgid "Controller information"
+#: src/widgets/keybinds-dialog.vala:274
+msgid "D-Pad"
 msgstr ""
 
-#: src/window.vala:530 src/window.vala:531 src/window.vala:532
-#: src/window.vala:533 src/window.vala:534
-msgid "Menu"
+#: src/widgets/keybinds-dialog.vala:277
+msgid "Start / Select"
 msgstr ""
 
-#: src/window.vala:653 src/window.vala:667 src/window.vala:834
-msgid "Bluetooth"
+#: src/widgets/keybinds-dialog.vala:287
+msgid "Face Buttons"
 msgstr ""
 
-#: src/window.vala:653 src/window.vala:667 src/window.vala:834
-msgid "USB"
+#: src/widgets/keybinds-dialog.vala:290 src/widgets/appearance-page.vala:172
+msgid "System"
 msgstr ""
 
-#: src/window.vala:789
+#: src/widgets/keybinds-dialog.vala:300
+msgid "L / R"
+msgstr ""
+
+#: src/widgets/keybinds-dialog.vala:440
 #, c-format
-msgid "Controller Information %d"
+msgid "Failed to apply layout: %s"
 msgstr ""
 
-#: src/window.vala:791
-msgid "Technical Details"
-msgstr ""
-
-#: src/window.vala:804
-msgid "Device Information"
-msgstr ""
-
-#: src/window.vala:807
-msgid "Type"
-msgstr ""
-
-#: src/window.vala:814 src/window.vala:823
-msgid "Not available"
-msgstr ""
-
-#: src/window.vala:816
-msgid "Driver"
-msgstr ""
-
-#: src/window.vala:825
-msgid "Address"
-msgstr ""
-
-#: src/window.vala:841
-msgid "Slot"
-msgstr ""
-
-#: src/window.vala:851
-msgid "Input Nodes"
-msgstr ""
-
-#: src/window.vala:855
+#: src/widgets/keybinds-dialog.vala:474
 #, c-format
-msgid "Node %d"
+msgid "Failed to load keymap: %s"
 msgstr ""
 
-#: src/window.vala:876
-msgid "Error loading information"
+#: src/widgets/keybinds-dialog.vala:484
+msgid "Keybind applied"
 msgstr ""
 
-#: src/application.vala:308
+#. After changing a keybind, do NOT update layout_mode.
+#. Only keep the toggle group synchronized with the current layout_mode.
+#. layout_mode only changes by explicit user action on the toggle.
+#. (no call to update_layout_toggle_from_controller is needed here)
+#: src/widgets/keybinds-dialog.vala:490
 #, c-format
-msgid "Application: Configuration loaded from: %s"
+msgid "Failed to set keybind: %s"
+msgstr ""
+
+#: src/widgets/keybinds-dialog.vala:497
+msgid "Reset Keybinds"
+msgstr ""
+
+#: src/widgets/keybinds-dialog.vala:498
+msgid "Are you sure you want to reset all keybinds to default?"
+msgstr ""
+
+#: src/widgets/keybinds-dialog.vala:501
+msgid "Reset"
+msgstr ""
+
+#: src/widgets/keybinds-dialog.vala:508
+msgid "Keybinds reset to default"
+msgstr ""
+
+#: src/widgets/keybinds-dialog.vala:516
+#, c-format
+msgid "Failed to reset keybinds: %s"
+msgstr ""
+
+#: src/widgets/keybinds-dialog.vala:525 src/widgets/profiles-dialog.vala:317
+msgid "Info"
+msgstr ""
+
+#: src/widgets/keybinds-dialog.vala:532
+msgid "Error"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:48
+msgid "Profile Manager"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:73
+msgid "Create new profile"
+msgstr ""
+
+#. Group for profile creation (initially hidden)
+#: src/widgets/profiles-dialog.vala:93
+msgid "New Profile"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:98
+msgid "Profile Name"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:107
+msgid "Save"
+msgstr ""
+
+#. Set the "Save" button as the window's default widget
+#. List of saved profiles
+#: src/widgets/profiles-dialog.vala:121
+msgid "Saved Profiles"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:159
+msgid "Please enter a profile name"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:165
+#, c-format
+msgid "Profile '%s' created successfully"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:173
+#, c-format
+msgid "Failed to create profile: %s"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:206
+msgid "Load"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:216
+msgid "Overwrite this profile with current settings"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:226
+msgid "Delete this profile"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:242
+#, c-format
+msgid "Failed to load profiles: %s"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:253
+#, c-format
+msgid "Profile '%s' loaded successfully"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:256
+#, c-format
+msgid "Failed to load profile: %s"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:267
+#, c-format
+msgid "Profile '%s' saved (overwritten)"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:273
+#, c-format
+msgid "Failed to save profile: %s"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:284
+msgid "Confirm Deletion"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:285
+#, c-format
+msgid "Are you sure you want to delete the profile '%s'?"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:288
+msgid "Delete"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:300
+#, c-format
+msgid "Profile '%s' deleted"
+msgstr ""
+
+#: src/widgets/profiles-dialog.vala:306
+#, c-format
+msgid "Failed to delete profile: %s"
+msgstr ""
+
+#: src/widgets/appearance-page.vala:99 src/widgets/appearance-page.vala:337
+#: src/widgets/appearance-page.vala:359
+msgid "Light"
+msgstr ""
+
+#. ===== SECTION 1: THEME MODE =====
+#: src/widgets/appearance-page.vala:167
+msgid "Theme Mode"
+msgstr ""
+
+#: src/widgets/appearance-page.vala:168
+msgid "System, light, dark, or something completely custom."
+msgstr ""
+
+#: src/widgets/appearance-page.vala:171
+msgid "Mode"
+msgstr ""
+
+#: src/widgets/appearance-page.vala:172
+msgid "Light (System)"
+msgstr ""
+
+#: src/widgets/appearance-page.vala:172
+msgid "Dark (System)"
+msgstr ""
+
+#: src/widgets/appearance-page.vala:172
+msgid "Custom (DSTX)"
+msgstr ""
+
+#. ===== SECTION 2: ACCENT COLOR (ONLY IN CUSTOM MODE) =====
+#: src/widgets/appearance-page.vala:193
+msgid "Accent Color"
+msgstr ""
+
+#: src/widgets/appearance-page.vala:194
+msgid "Highlight color for buttons, sliders, and switches."
+msgstr ""
+
+#. ===== SECTION 3: DSTX BASE THEMES =====
+#: src/widgets/appearance-page.vala:215
+msgid "The Basics"
+msgstr ""
+
+#: src/widgets/appearance-page.vala:216
+msgid "DSTX's own light and dark themes."
+msgstr ""
+
+#. ===== SECTION 4: LIGHT THEMES =====
+#: src/widgets/appearance-page.vala:236
+msgid "Light Themes"
+msgstr ""
+
+#: src/widgets/appearance-page.vala:237
+msgid "The lighter side of DSTX. Perfect for well‑lit rooms."
+msgstr ""
+
+#. ===== SECTION 5: DARK THEMES =====
+#: src/widgets/appearance-page.vala:257
+msgid "Dark Themes"
+msgstr ""
+
+#: src/widgets/appearance-page.vala:258
+msgid "Go dark. Easy on the eyes, heavy on the style."
+msgstr ""
+
+#. ===== SECTION 6: USER THEMES =====
+#: src/widgets/appearance-page.vala:278
+msgid "Community Themes"
+msgstr ""
+
+#: src/widgets/appearance-page.vala:279
+msgid "From the community, with love. Try out these user‑made themes."
+msgstr ""
+
+#: src/widgets/appearance-page.vala:355
+msgid "Dark"
+msgstr ""
+
+#: src/widgets/appearance-page.vala:789
+#, c-format
+msgid "Error removing hover: %s"
+msgstr ""
+
+#: src/widgets/appearance-page.vala:934
+#, c-format
+msgid "Error applying theme border: %s"
+msgstr ""
+
+#: src/widgets/color-picker-dialog.vala:50
+#: src/widgets/color-picker-dialog.vala:77
+msgid "Select Color"
+msgstr ""
+
+#: src/widgets/color-picker-dialog.vala:86
+msgid "Apply"
+msgstr ""
+
+#: src/widgets/color-picker-widget.vala:149
+msgid "#RRGGBB"
+msgstr ""
+
+#: src/widgets/color-picker-widget.vala:196
+msgid "Clear all recent colors"
+msgstr ""
+
+#: src/widgets/color-picker-widget.vala:288
+msgid "Recent Colors"
+msgstr ""
+
+#. RGB GROUP
+#: src/widgets/color-picker-widget.vala:310
+msgid "Red"
+msgstr ""
+
+#: src/widgets/color-picker-widget.vala:311
+msgid "Green"
+msgstr ""
+
+#: src/widgets/color-picker-widget.vala:312
+msgid "Blue"
+msgstr ""
+
+#. SATURATION GROUP
+#: src/widgets/color-picker-widget.vala:323
+msgid "Saturation"
+msgstr ""
+
+#: src/widgets/color-picker-widget.vala:379
+msgid "No recent colors"
+msgstr ""
+
+#: data/dstx-gui.desktop.in:2
+msgid "WinDoesNot Controller"
+msgstr ""
+
+#: data/dstx-gui.desktop.in:4
+msgid "Game controller manager and emulator"
 msgstr ""

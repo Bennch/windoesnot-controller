@@ -119,6 +119,9 @@ namespace Dstx.Widgets {
                 case ControllerType.NSW_PRO:
                     set_nsw_names();
                     break;
+                case ControllerType.GENERIC:
+                    set_xbox_names();
+                    break;
                 default:
                     set_playstation_names();
                     break;
@@ -146,6 +149,27 @@ namespace Dstx.Widgets {
             physical_names[17] = _("D-Pad Right");
         }
         
+        private void set_xbox_names() {
+            physical_names[0] = "A";
+            physical_names[1] = "B";
+            physical_names[2] = "X";
+            physical_names[3] = "Y";
+            physical_names[4] = "LB";
+            physical_names[5] = "RB";
+            physical_names[6] = "LT";
+            physical_names[7] = "RT";
+            physical_names[8] = "Back";
+            physical_names[9] = "Start";
+            physical_names[10] = "L3";
+            physical_names[11] = "R3";
+            physical_names[12] = "Guide";
+            physical_names[13] = "-";
+            physical_names[14] = _("D-Pad Up");
+            physical_names[15] = _("D-Pad Down");
+            physical_names[16] = _("D-Pad Left");
+            physical_names[17] = _("D-Pad Right");
+        }
+
         private void set_nsw_names() {
             physical_names[0] = "B";
             physical_names[1] = "A";
