@@ -21,6 +21,14 @@ class InventoryTest(unittest.TestCase):
             (root / 'js0' / 'device' / 'name').unlink()
             self.assertEqual(list_controllers(root), [])
 
+    def test_emulated_pads_are_not_listed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for js, name in (('js0', 'ZhiXu Gamepad'), ('js1', 'DSTX Virtual Xpad #1')):
+                (root / js / 'device').mkdir(parents=True)
+                (root / js / 'device' / 'name').write_text(name + '\n')
+            self.assertEqual([c['name'] for c in list_controllers(root)], ['ZhiXu Gamepad'])
+
     def test_missing_input_directory(self):
         self.assertEqual(list_controllers(Path('/nonexistent-wdn-input')), [])
 

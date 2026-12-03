@@ -63,6 +63,9 @@ def list_controllers(sys_class_input=Path('/sys/class/input')):
             name = (device / 'name').read_text(encoding='utf-8', errors='replace').strip()
             if not name:
                 continue
+            # The pads the daemon emulates for games are not devices of their own
+            if name.startswith('DSTX Virtual'):
+                continue
             try:
                 bustype = (device / 'id' / 'bustype').read_text(encoding='ascii').strip().lower()
             except OSError:
