@@ -1,0 +1,14 @@
+[Unit]
+Description=WinDoesNot Controller DSTX backend
+
+[Service]
+Type=simple
+User=root
+Group=dstx
+ExecStartPre=/usr/bin/rm -f /dev/shm/dstx_shared_mem
+ExecStart=/usr/bin/dstx --daemon
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=multi-user.target

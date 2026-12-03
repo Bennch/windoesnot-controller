@@ -1,0 +1,15 @@
+[Unit]
+Description=WinDoesNot Controller DSTX D-Bus bridge
+After=dbus.service dstx-daemon.service
+Requires=dstx-daemon.service
+
+[Service]
+Type=simple
+User=root
+Group=dstx
+ExecStart=/usr/bin/dstx-dbus
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=multi-user.target

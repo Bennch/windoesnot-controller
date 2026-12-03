@@ -35,10 +35,56 @@ namespace Dstx {
         private string custom_css;
         private string default_css;
         private Gtk.CssProvider? global_provider = null;
+        private Gtk.CssProvider? desktop_provider = null;
+        private GLib.FileMonitor? desktop_monitor = null;
+
+        private void apply_desktop_style() {
+            var display = Gdk.Display.get_default();
+            if (display == null) return;
+            string path = Path.build_filename(Environment.get_user_config_dir(), "quickshell", "default", "settings.txt");
+            string accent = "#fe6f2d";
+            bool dark = true;
+            int radius = 10;
+            try {
+                string contents;
+                FileUtils.get_contents(path, out contents);
+                foreach (string line in contents.split("\n")) {
+                    string[] parts = line.split("=", 2);
+                    if (parts.length != 2) continue;
+                    string key = parts[0].strip();
+                    string value = parts[1].strip();
+                    if (key == "darkMode") dark = value != "false";
+                    else if (key == "borderRadius") {
+                        int parsed;
+                        if (int.try_parse(value, out parsed)) radius = int.min(40, int.max(0, parsed));
+                    } else if (key == "accentColor" && value.length == 7 && value[0] == '#') {
+                        bool valid = true;
+                        for (int i = 1; i < 7; i++) if (!value[i].isxdigit()) valid = false;
+                        if (valid) accent = value;
+                    }
+                }
+            } catch (Error e) { /* Use defaults outside WinDoesNot. */ }
+            Adw.StyleManager.get_default().color_scheme = dark ? Adw.ColorScheme.FORCE_DARK : Adw.ColorScheme.FORCE_LIGHT;
+            if (desktop_provider != null) Gtk.StyleContext.remove_provider_for_display(display, desktop_provider);
+            desktop_provider = new Gtk.CssProvider();
+            desktop_provider.load_from_string("@define-color accent_bg_color %s; @define-color accent_color %s; .controller-card, .card, button, entry { border-radius: %dpx; }".printf(accent, accent, radius));
+            Gtk.StyleContext.add_provider_for_display(display, desktop_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1);
+        }
+
+        private void watch_desktop_style() {
+            string dir = Path.build_filename(Environment.get_user_config_dir(), "quickshell", "default");
+            try {
+                desktop_monitor = File.new_for_path(dir).monitor_directory(FileMonitorFlags.NONE);
+                desktop_monitor.changed.connect((file, other, event) => {
+                    if (file.get_basename() == "settings.txt" || (other != null && other.get_basename() == "settings.txt")) apply_desktop_style();
+                });
+            } catch (Error e) { message("Desktop preferences not monitored: %s", e.message); }
+            apply_desktop_style();
+        }
         
         public Application() {
             Object(
-                application_id: "org.dstx.gui",
+                application_id: "me.windoesnot.Controller",
                 flags: ApplicationFlags.DEFAULT_FLAGS
             );
             
@@ -62,7 +108,7 @@ namespace Dstx {
 	.controller-card.selected-card {
     		background-color: alpha(@card_bg_color, 1.0);
     		border-color: alpha(@sidebar_bg_color, 1.0);
-    		box-shadow: 0 3px 9px rgba(0, 0, 0, 0.1),
+        box-shadow: 0 3px 9px rgba(0, 0, 0, 0.1);
 	}
     
     .controller-icon {
@@ -189,8 +235,6 @@ namespace Dstx {
 .tip-card-title,
 .tip-item-title,
 .tip-item-desc {
-    user-select: none;
-    -gtk-user-select: none;
 }
 
 /* Card title */
@@ -214,7 +258,6 @@ namespace Dstx {
 .tip-item-desc {
     font-size: 0.9em;
     line-height: 1.45;
-    text-align: justify;
     color: alpha(@window_fg_color, 0.85);
 }
 
@@ -329,6 +372,7 @@ namespace Dstx {
                 message("Application: Theme mode %d applied", saved_theme_mode);
             }
             
+            watch_desktop_style();
             var quit_action = new GLib.SimpleAction("quit", null);
             quit_action.activate.connect(() => {
                 settings_manager.sync();

@@ -32,6 +32,7 @@ using Dstx.Renderers;
 
 namespace Dstx.Widgets {
     public class NswWidget : ControllerRenderer {
+        public bool use_xbox_labels { get; set; default = false; }
         // ==================== DIMENSIONS ====================
         protected override int CANVAS_WIDTH { get { return 900; } }
         protected override int CANVAS_HEIGHT { get { return 690; } }
@@ -133,7 +134,7 @@ namespace Dstx.Widgets {
         // ==================== FACE BUTTON LOGIC ====================
 
         private void get_face_coords(int btn, out int x, out int y) {
-            bool emulation = view_model.emulate_active;
+            bool emulation = view_model.emulate_active || use_xbox_labels;
             bool switch_layout = view_model.layout_mode == 1;  // calculated flag
 
             if (!emulation) {
@@ -170,7 +171,7 @@ namespace Dstx.Widgets {
         }
 
         private string get_face_text(int btn) {
-            bool emulation = view_model.emulate_active;
+            bool emulation = view_model.emulate_active || use_xbox_labels;
             bool switch_layout = view_model.layout_mode == 1;
 
             if (!emulation) {
@@ -209,7 +210,7 @@ namespace Dstx.Widgets {
         }
 
         private void set_face_color(Cairo.Context cr, int btn) {
-            if (!view_model.emulate_active) {
+            if (!view_model.emulate_active && !use_xbox_labels) {
                 cr.set_source_rgba(PS_COLOR_R, PS_COLOR_G, PS_COLOR_B, 0.9);
             } else {
                 // Color follows the label (logic identical to get_face_text)

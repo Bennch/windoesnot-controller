@@ -24,6 +24,7 @@
  */
 
 #include "settings.h"
+#include "profile_name.h"
 #include "keys.h"
 #include "led.h"        // for LEDFX_COUNT
 #include "axes.h"       // for SENS_PRESET_COUNT
@@ -579,7 +580,12 @@ static void profile_process_requests(profile_manager_t *pm, shared_data_t *shm) 
     char msg[512];
     msg[0] = '\0';
 
-    switch (req) {
+    /* Profile names are supplied over D-Bus/shared memory; never let them
+     * escape the profile directory when the daemon runs as root. */
+    if (req >= 1 && req <= 3 && !dstx_profile_name_valid(name)) {
+        result = -1;
+        snprintf(msg, sizeof(msg), "Invalid profile name");
+    } else switch (req) {
         case 1: { // load
             if (load_profile_from_disk(pm, name)) {
                 strcpy(pm->active_name, name);

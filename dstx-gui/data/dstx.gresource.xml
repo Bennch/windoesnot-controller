@@ -9,6 +9,8 @@
 
     <!-- ==================== APPLICATION ICON ==================== -->
     <file>icons/dstx.svg</file>
+    <file>icons/windoesnot-logo-hell.png</file>
+    <file>icons/windoesnot-logo-dunkel.png</file>
     
     <!-- ==================== DUAL SENSE ==================== -->
     <file>icons/dualsense/base.svg</file>

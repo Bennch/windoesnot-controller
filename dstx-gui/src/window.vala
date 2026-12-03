@@ -74,6 +74,10 @@ namespace Dstx {
         private ControllerManager controller_manager;
         private SettingsController settings_controller;
         private SettingsUIBuilder settings_ui_builder;
+        private GenericControllerView generic_view;
+        private Gtk.Box generic_cards;
+        private bool showing_generic = false;
+        private Adw.ActionRow? generic_connection;
 
         private Widget? current_controller_widget = null;
         private ControllerViewModel? current_view_model = null; // Reference to current widget's ViewModel
@@ -120,6 +124,30 @@ namespace Dstx {
             setup_no_service_buttons();
             setup_toast_overlay();
             setup_localized_strings();
+            var brand = new Gtk.Picture();
+            brand.set_size_request(140, 30);
+            brand.can_shrink = true;
+            void_update_brand(brand);
+            Adw.StyleManager.get_default().notify["dark"].connect(() => void_update_brand(brand));
+            left_sidebar_header.title_widget = brand;
+            generic_view = new GenericControllerView();
+            generic_cards = new Gtk.Box(Gtk.Orientation.VERTICAL, 8);
+            cards_container.append(generic_cards);
+            generic_view.retry_service.connect(() => state_manager.restart_check.begin());
+            generic_view.show_dstx.connect(() => main_stack.set_visible_child_name("main"));
+            generic_view.inventory_changed.connect(update_generic_cards);
+            generic_view.selected_device_changed.connect((name, transport, accessible) => {
+                if (showing_generic && generic_connection != null) {
+                    generic_connection.subtitle = transport == "bluetooth" ? "Bluetooth" : transport == "usb" ? "USB" : _("Connected");
+                }
+            });
+            state_manager.transition_complete.connect((state) => {
+                generic_view.dstx_available = (state == AppState.MAIN);
+                if (state == AppState.NO_SERVICE || state == AppState.NO_DAEMON || state == AppState.NO_CONTROLLERS) {
+                    show_generic_controller();
+                    message("Showing generic controller view");
+                }
+            });
 
             // *** Configure buttons on the center toolbar ***
             setup_center_header_buttons();
@@ -149,6 +177,10 @@ namespace Dstx {
 
             var button_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
             button_box.set_halign(Gtk.Align.CENTER);
+
+            var all_controllers = new Gtk.Button.with_label(_("All controllers"));
+            all_controllers.clicked.connect(show_generic_controller);
+            button_box.append(all_controllers);
 
             // Profiles button
             var profiles_btn = new Gtk.Button();
@@ -237,6 +269,7 @@ namespace Dstx {
                     check_updates_timeout = 0;
                 }
                 clear_controller_widget();
+                generic_view.stop();
                 return false;
             });
         }
@@ -309,6 +342,17 @@ namespace Dstx {
             preferences.activate.connect(show_preferences_dialog);
             group.add_action(preferences);
 
+            // General USB/Bluetooth gamepad testing is independent of DSTX's daemon.
+            var controller_test = new GLib.SimpleAction("controller-test", null);
+            controller_test.activate.connect(() => {
+                try {
+                    new Subprocess.newv({"windoesnot-controller-test"}, SubprocessFlags.NONE);
+                } catch (Error e) {
+                    warning("Could not launch controller test: %s", e.message);
+                }
+            });
+            group.add_action(controller_test);
+
             var tips = new GLib.SimpleAction("tips", null);
             tips.activate.connect(() => {
                 var dialog = new TipsDialog();
@@ -338,6 +382,7 @@ namespace Dstx {
 
             var menu = new GLib.Menu();
             var section = new GLib.Menu();
+            section.append(_("Controller test"), "win.controller-test");
             section.append(_("Preferences"), "win.preferences");
             section.append(_("Tips"), "win.tips");
             section.append(_("Donate ❤️"), "win.donate");
@@ -406,7 +451,7 @@ namespace Dstx {
                     }
 
                     // Centered container for the button
-                    var center_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 0);
+                    var center_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
                     center_box.set_halign(Gtk.Align.CENTER);
                     center_box.set_valign(Gtk.Align.CENTER);
                     center_box.set_margin_top(12);
@@ -442,6 +487,9 @@ namespace Dstx {
                     });
 
                     center_box.append(download_button);
+                    var test_button = new Gtk.Button.with_label(_("Controller test"));
+                    test_button.action_name = "win.controller-test";
+                    center_box.append(test_button);
                     no_service_page.set_child(center_box);
                 }
             }
@@ -507,7 +555,7 @@ namespace Dstx {
         }
 
         private void setup_localized_strings() {
-            this.set_title(_("DSTX"));
+            this.set_title("WinDoesNot Controller");
             splash_title_label.set_label(_("Initializing DSTX..."));
             splash_status_label.set_label(_("Checking service..."));
             no_daemon_page.set_title(_("Daemon is not running"));
@@ -532,7 +580,7 @@ namespace Dstx {
             if (no_controllers_menu_button != null) no_controllers_menu_button.set_tooltip_text(_("Menu"));
             if (no_service_menu_button != null) no_service_menu_button.set_tooltip_text(_("Menu"));
             if (main_menu_button != null) main_menu_button.set_tooltip_text(_("Menu"));
-            if (window_title != null) window_title.set_title(_("DSTX"));
+            if (window_title != null) window_title.set_title("WinDoesNot Controller");
         }
 
         private void on_state_transition(AppState state) {
@@ -550,6 +598,11 @@ namespace Dstx {
         }
 
         private void on_controller_selected(Controller controller) {
+            if (showing_generic) {
+                controller_center_container.set_center_widget(null);
+                showing_generic = false;
+                generic_connection = null;
+            }
             message("Window: Controller selected - %s", controller.to_string());
             updating_from_selection = true;
             clear_controller_widget();
@@ -559,6 +612,74 @@ namespace Dstx {
             current_widget_version = controller.version;
             update_info_button_state(true);
             updating_from_selection = false;
+        }
+
+        private void show_generic_controller() {
+            if (!showing_generic) {
+                clear_controller_widget();
+                controller_center_container.set_center_widget(generic_view);
+                showing_generic = true;
+            }
+            settings_ui_builder.clear();
+            var group = new Adw.PreferencesGroup();
+            group.title = _("Controller");
+            generic_connection = new Adw.ActionRow();
+            generic_connection.title = _("Connection");
+            generic_connection.subtitle = _("Connected");
+            group.add(generic_connection);
+            var support = new Adw.ActionRow();
+            support.title = _("Input monitoring");
+            support.subtitle = _("Live buttons, sticks, triggers and directional pad");
+            group.add(support);
+            var features = new Adw.ActionRow();
+            features.title = _("Device features");
+            features.subtitle = _("LED, remapping and emulation settings depend on DSTX device support.");
+            group.add(features);
+            var appearance = new Adw.ActionRow();
+            appearance.title = _("Appearance");
+            var button = new Gtk.Button.with_label(_("Preferences"));
+            button.valign = Gtk.Align.CENTER;
+            button.clicked.connect(show_preferences_dialog);
+            appearance.add_suffix(button);
+            group.add(appearance);
+            settings_page.add(group);
+            left_split_view.show_sidebar = true;
+            right_split_view.show_sidebar = true;
+            main_stack.set_visible_child_name("main");
+            update_info_button_state(false);
+        }
+
+        private void void_update_brand(Gtk.Picture brand) {
+            brand.set_resource(Adw.StyleManager.get_default().dark ?
+                "/org/dstx/gui/icons/windoesnot-logo-hell.png" : "/org/dstx/gui/icons/windoesnot-logo-dunkel.png");
+        }
+
+        private void update_generic_cards(Json.Array devices) {
+            while (generic_cards.get_first_child() != null)
+                generic_cards.remove(generic_cards.get_first_child());
+            for (uint i = 0; i < devices.get_length(); i++) {
+                var device = devices.get_object_element(i);
+                string node = device.get_string_member("node");
+                var card = new Gtk.Button();
+                card.add_css_class("controller-card");
+                var box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
+                var icon = new Gtk.Image.from_icon_name("input-gaming-symbolic");
+                icon.pixel_size = 40;
+                box.append(icon);
+                var labels = new Gtk.Box(Gtk.Orientation.VERTICAL, 6);
+                var name = new Gtk.Label(device.get_string_member("name"));
+                name.wrap = true; name.xalign = 0;
+                name.add_css_class("heading");
+                labels.append(name);
+                string transport = device.get_string_member("transport");
+                var connection = new Gtk.Label(transport == "bluetooth" ? "Bluetooth" : transport == "usb" ? "USB" : _("Connected"));
+                connection.xalign = 0; connection.add_css_class("dim-label");
+                labels.append(connection);
+                box.append(labels);
+                card.child = box;
+                card.clicked.connect(() => { generic_view.select_device(node); show_generic_controller(); });
+                generic_cards.append(card);
+            }
         }
 
         private void on_list_changed(int count) {

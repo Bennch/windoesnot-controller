@@ -54,7 +54,7 @@
                         <property name="show-title">true</property>
                         <property name="title-widget">
                           <object class="AdwWindowTitle">
-                            <property name="title" translatable="no">DSTX</property>
+                            <property name="title" translatable="no">WinDoesNot Controller</property>
                           </object>
                         </property>
                         
@@ -120,7 +120,7 @@
                         <property name="show-title">true</property>
                         <property name="title-widget">
                           <object class="AdwWindowTitle">
-                            <property name="title" translatable="no">DSTX</property>
+                            <property name="title" translatable="no">WinDoesNot Controller</property>
                           </object>
                         </property>
                         <child type="end">
@@ -173,7 +173,7 @@
                         <property name="show-title">true</property>
                         <property name="title-widget">
                           <object class="AdwWindowTitle">
-                            <property name="title" translatable="no">DSTX</property>
+                            <property name="title" translatable="no">WinDoesNot Controller</property>
                           </object>
                         </property>
                         <child type="end">
@@ -225,7 +225,7 @@
                         <property name="show-title">true</property>
                         <property name="title-widget">
                           <object class="AdwWindowTitle">
-                            <property name="title" translatable="no">DSTX</property>
+                            <property name="title" translatable="no">WinDoesNot Controller</property>
                           </object>
                         </property>
                         
@@ -367,7 +367,7 @@
                                     <!-- Centered title -->
                                     <property name="center-widget">
                                       <object class="AdwWindowTitle">
-                                        <property name="title" translatable="yes">DSTX</property>
+                                        <property name="title" translatable="yes">WinDoesNot Controller</property>
                                       </object>
                                     </property>
                                     <!-- Right expandable spacer -->

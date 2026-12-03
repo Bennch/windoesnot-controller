@@ -1,9 +1,10 @@
 [Desktop Entry]
-Name=DSTX
+Name=WinDoesNot Controller
+Name[de]=WinDoesNot Controller
 Comment=Game controller manager and emulator
-Exec=dstx-gui
-Icon=org.dstx.gui
+Exec=windoesnot-controller
+Icon=me.windoesnot.Controller
 Terminal=false
 Type=Application
 Categories=Game
-StartupWMClass=org.dstx.gui
+StartupWMClass=me.windoesnot.Controller

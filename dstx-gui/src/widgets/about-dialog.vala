@@ -36,10 +36,10 @@ namespace Dstx.Widgets {
          */
         public static Adw.AboutDialog create() {
             var about = new Adw.AboutDialog() {
-                application_name = "DSTX",
-                application_icon = "dstx",
+                application_name = "WinDoesNot Controller",
+                application_icon = "me.windoesnot.Controller",
                 version = "0.7.0",
-                developer_name = "The DSTX Team",
+                developer_name = "WinDoesNot · based on DSTX",
                 copyright = "© 2026 André Lameira",
                 license_type = Gtk.License.GPL_3_0,
                 website = "https://dstxapp.org",

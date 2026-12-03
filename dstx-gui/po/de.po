@@ -1456,3 +1456,30 @@ msgstr ""
 #, c-format
 msgid "Application: Configuration loaded from: %s"
 msgstr ""
+
+msgid "Controller test"
+msgstr "Controller-Test"
+
+msgid "Retry service"
+msgstr "Dienst erneut prüfen"
+
+msgid "Controller settings"
+msgstr "Controller-Einstellungen"
+
+msgid "All controllers"
+msgstr "Alle Controller"
+
+msgid "No controller connected"
+msgstr "Kein Controller verbunden"
+
+msgid "Controller detected; input access is unavailable"
+msgstr "Controller erkannt, aber Zugriff auf die Eingaben nicht möglich"
+
+msgid "Pressed buttons"
+msgstr "Gedrückte Tasten"
+
+msgid "Axes"
+msgstr "Achsen"
+
+msgid "Generic layout; labels may differ by controller."
+msgstr "Allgemeine Darstellung; die Beschriftung kann je nach Controller abweichen."
