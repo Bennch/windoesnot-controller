@@ -52,6 +52,8 @@ namespace Dstx.Managers {
         private bool is_removing = false;
         
         public signal void controller_selected(Controller controller);
+        // Emitted when the already selected controller is clicked again, e.g. to leave the all-controllers view.
+        public signal void controller_reselected(Controller controller);
         public signal void controllers_list_changed(int count);
         public signal void controller_telemetry(Controller controller);
         public signal void controller_config_changed(Controller controller);
@@ -92,6 +94,17 @@ namespace Dstx.Managers {
             return "%d-%d".printf(slot, (int)type);
         }
         
+        // The real device name (USB descriptor strings) is only part of the detailed info.
+        private async void fetch_product_name(Controller controller) {
+            if (controller.controller_type != ControllerType.GENERIC) return;
+            try {
+                var detailed = yield dbus_client.get_detailed_controller_info((uint8)controller.slot);
+                if (detailed != null && detailed.product_name != "") controller.product_name = detailed.product_name;
+            } catch (Error e) {
+                warning("ControllerManager: Could not read product name for slot %d: %s", controller.slot, e.message);
+            }
+        }
+
         private async void fetch_keymap_for_controller(Controller controller) {
             if (controller == null) return;
             try {
@@ -364,6 +377,7 @@ namespace Dstx.Managers {
                 var controller = yield dbus_client.get_controller_info(slot);
                 if (controller != null && controller.connected) {
                     yield fetch_keymap_for_controller(controller);
+                    yield fetch_product_name(controller);
                     detect_and_set_layout_mode(controller);
                     Idle.add(() => {
                         add_controller(controller);
@@ -400,6 +414,7 @@ namespace Dstx.Managers {
                     var controller = yield dbus_client.get_controller_info(slot);
                     if (controller.connected) {
                         yield fetch_keymap_for_controller(controller);
+                    yield fetch_product_name(controller);
                         detect_and_set_layout_mode(controller);
                         add_controller(controller);
                     }
@@ -528,7 +543,11 @@ namespace Dstx.Managers {
         }
         
         public void select_controller(Controller controller) {
-            if (controller == null || selected_controller == controller) return;
+            if (controller == null) return;
+            if (selected_controller == controller) {
+                controller_reselected(controller);
+                return;
+            }
             if (is_removing) return;
             message("ControllerManager: Selecting slot %d", controller.slot);
             selected_controller = controller;

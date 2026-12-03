@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dstx-gui\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 18:06+0100\n"
+"POT-Creation-Date: 2026-12-03 19:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,7 +22,7 @@ msgstr ""
 msgid "Application: Configuration loaded from: %s"
 msgstr ""
 
-#: src/window.vala:149 src/window.vala:661 src/window.vala:734
+#: src/window.vala:149 src/window.vala:659 src/window.vala:732
 msgid "Connected"
 msgstr ""
 
@@ -51,74 +51,70 @@ msgstr ""
 msgid "No controller selected"
 msgstr ""
 
-#: src/window.vala:397 src/window.vala:502
+#: src/window.vala:396 src/window.vala:500
 msgid "Controller test"
 msgstr ""
 
-#: src/window.vala:398 src/window.vala:699
+#: src/window.vala:397 src/window.vala:697
 msgid "Preferences"
 msgstr ""
 
-#: src/window.vala:399
+#: src/window.vala:398
 msgid "Tips"
 msgstr ""
 
-#: src/window.vala:400
-msgid "Donate ❤️"
-msgstr ""
-
-#: src/window.vala:404
+#: src/window.vala:402
 msgid "About DSTX"
 msgstr ""
 
-#: src/window.vala:405
+#: src/window.vala:403
 msgid "Quit"
 msgstr ""
 
-#: src/window.vala:425
+#: src/window.vala:423
 msgid "Starting service..."
 msgstr ""
 
-#: src/window.vala:429
+#: src/window.vala:427
 msgid "Service started, reconnecting..."
 msgstr ""
 
-#: src/window.vala:433
+#: src/window.vala:431
 #, c-format
 msgid "Failed to start service. Exit code: %d"
 msgstr ""
 
-#: src/window.vala:437
+#: src/window.vala:435
 #, c-format
 msgid "Error starting service: %s"
 msgstr ""
 
 #. Non-Flatpak: core missing – show download link
-#: src/window.vala:452
+#: src/window.vala:450
 msgid "DSTX Core Package Required"
 msgstr ""
 
-#: src/window.vala:454
+#: src/window.vala:452
 msgid ""
 "The DSTX core service is not installed on your system.\n"
 "\n"
 "Please download and install the core package from the official website."
 msgstr ""
 
-#: src/window.vala:477
+#: src/window.vala:475
 msgid "Go to Downloads Page"
 msgstr ""
 
-#: src/window.vala:492 src/window.vala:497
+#: src/window.vala:490 src/window.vala:495
 #, c-format
 msgid "Could not open browser. Please visit %s"
 msgstr ""
 
-#: src/window.vala:514
+#: src/window.vala:512
 msgid "DSTX System Service Required"
 msgstr ""
 
-#: src/window.vala:515
+#: src/window.vala:513
 msgid ""
 "Click 'Install' to set up the DSTX system service (dstx-daemon).\n"
 "\n"
@@ -127,32 +123,32 @@ msgid ""
 "If you cancel, you can install later using the button on this screen."
 msgstr ""
 
-#: src/window.vala:519 src/managers/settings-ui-builder.vala:1426
-#: src/widgets/update-dialog.vala:66 src/widgets/keybinds-dialog.vala:500
+#: src/window.vala:517 src/managers/settings-ui-builder.vala:1426
+#: src/widgets/update-dialog.vala:66 src/widgets/keybinds-dialog.vala:524
 #: src/widgets/profiles-dialog.vala:287 src/widgets/color-picker-dialog.vala:82
 msgid "Cancel"
 msgstr ""
 
-#: src/window.vala:520
+#: src/window.vala:518
 msgid "Install"
 msgstr ""
 
-#: src/window.vala:534
+#: src/window.vala:532
 msgid "Installing DSTX Service"
 msgstr ""
 
-#: src/window.vala:535
+#: src/window.vala:533
 msgid ""
 "Please wait while the DSTX service is being installed...\n"
 "\n"
 "This may take a few seconds."
 msgstr ""
 
-#: src/window.vala:555
+#: src/window.vala:553
 msgid "Installation Complete"
 msgstr ""
 
-#: src/window.vala:556
+#: src/window.vala:554
 msgid ""
 "The DSTX system service has been installed successfully.\n"
 "\n"
@@ -163,222 +159,222 @@ msgid ""
 msgstr ""
 
 #. Close button (right)
-#: src/window.vala:560 src/managers/settings-ui-builder.vala:1440
+#: src/window.vala:558 src/managers/settings-ui-builder.vala:1440
 #: src/widgets/update-dialog.vala:139 src/widgets/update-dialog.vala:149
-#: src/widgets/keybinds-dialog.vala:187 src/widgets/profiles-dialog.vala:77
+#: src/widgets/keybinds-dialog.vala:211 src/widgets/profiles-dialog.vala:77
 msgid "Close"
 msgstr ""
 
-#: src/window.vala:562
+#: src/window.vala:560
 msgid "✓ Service installed successfully"
 msgstr ""
 
-#: src/window.vala:565
+#: src/window.vala:563
 msgid "Installation failed. Check terminal for details."
 msgstr ""
 
 #. Apply the environment's default locale (don't force C.UTF-8)
 #. Re-apply the domain
 #. Translation test
-#: src/window.vala:571 src/core/locale-manager.vala:153
+#: src/window.vala:569 src/core/locale-manager.vala:153
 msgid "Initializing DSTX..."
 msgstr ""
 
-#: src/window.vala:572
+#: src/window.vala:570
 msgid "Checking service..."
 msgstr ""
 
-#: src/window.vala:573 src/managers/app-state-manager.vala:185
+#: src/window.vala:571 src/managers/app-state-manager.vala:185
 msgid "Daemon is not running"
 msgstr ""
 
-#: src/window.vala:574
+#: src/window.vala:572
 msgid "Start the DSTX service to continue"
 msgstr ""
 
-#: src/window.vala:575 src/managers/settings-ui-builder.vala:1310
+#: src/window.vala:573 src/managers/settings-ui-builder.vala:1310
 msgid "Start Service"
 msgstr ""
 
-#: src/window.vala:576
+#: src/window.vala:574
 msgid "No Controller Found"
 msgstr ""
 
-#: src/window.vala:577
+#: src/window.vala:575
 msgid "Connect a controller to start"
 msgstr ""
 
 #. For non-Flatpak, the title/description will be overwritten in setup_no_service_buttons()
 #. but we set defaults here for Flatpak case
-#: src/window.vala:581
+#: src/window.vala:579
 msgid "DSTX Service Not Installed"
 msgstr ""
 
-#: src/window.vala:582
+#: src/window.vala:580
 msgid "Install the DSTX system service to use controllers."
 msgstr ""
 
-#: src/window.vala:583
+#: src/window.vala:581
 msgid "Install Service"
 msgstr ""
 
-#: src/window.vala:585 src/widgets/tips-dialog.vala:202
+#: src/window.vala:583 src/widgets/tips-dialog.vala:202
 msgid "Controllers"
 msgstr ""
 
-#: src/window.vala:586
+#: src/window.vala:584
 msgid "Hide controllers list"
 msgstr ""
 
-#: src/window.vala:587
+#: src/window.vala:585
 msgid "Show controllers list"
 msgstr ""
 
-#: src/window.vala:588
+#: src/window.vala:586
 msgid "Close settings"
 msgstr ""
 
-#: src/window.vala:589
+#: src/window.vala:587
 msgid "Controller information"
 msgstr ""
 
-#: src/window.vala:590 src/window.vala:591 src/window.vala:592
-#: src/window.vala:593 src/window.vala:594
+#: src/window.vala:588 src/window.vala:589 src/window.vala:590
+#: src/window.vala:591 src/window.vala:592
 msgid "Menu"
 msgstr ""
 
-#: src/window.vala:642
+#: src/window.vala:640
 msgid "Disconnected"
 msgstr ""
 
-#: src/window.vala:658
+#: src/window.vala:656
 msgid "Controller"
 msgstr ""
 
-#: src/window.vala:660 src/window.vala:1013 src/widgets/tips-dialog.vala:224
+#: src/window.vala:658 src/window.vala:1021 src/widgets/tips-dialog.vala:224
 msgid "Connection"
 msgstr ""
 
-#: src/window.vala:664
+#: src/window.vala:662
 msgid "Inputs"
 msgstr ""
 
-#: src/window.vala:667 src/managers/settings-ui-builder.vala:118
+#: src/window.vala:665 src/managers/settings-ui-builder.vala:118
 #: src/widgets/tips-dialog.vala:309
 msgid "Battery"
 msgstr ""
 
-#: src/window.vala:672
+#: src/window.vala:670
 msgid "Actions"
 msgstr ""
 
-#: src/window.vala:674
+#: src/window.vala:672
 msgid "Rumble test"
 msgstr ""
 
-#: src/window.vala:675
+#: src/window.vala:673
 msgid "Vibrates the controller briefly"
 msgstr ""
 
-#: src/window.vala:676
+#: src/window.vala:674
 msgid "Test"
 msgstr ""
 
-#: src/window.vala:682 src/window.vala:684
+#: src/window.vala:680 src/window.vala:682
 msgid "Disconnect"
 msgstr ""
 
-#: src/window.vala:683
+#: src/window.vala:681
 msgid "Disconnects the Bluetooth connection"
 msgstr ""
 
-#: src/window.vala:690
+#: src/window.vala:688
 msgid "Remapping and emulation"
 msgstr ""
 
-#: src/window.vala:691
+#: src/window.vala:689
 msgid "Only available for DualShock 4, DualSense and Switch Pro controllers."
 msgstr ""
 
-#: src/window.vala:696
+#: src/window.vala:694
 msgid "Application"
 msgstr ""
 
-#: src/window.vala:698 src/widgets/appearance-page.vala:91
+#: src/window.vala:696 src/widgets/appearance-page.vala:91
 msgid "Appearance"
 msgstr ""
 
-#: src/window.vala:833 src/window.vala:847 src/window.vala:1014
+#: src/window.vala:831 src/window.vala:848 src/window.vala:1022
 msgid "Bluetooth"
 msgstr ""
 
-#: src/window.vala:833 src/window.vala:847 src/window.vala:1014
+#: src/window.vala:831 src/window.vala:848 src/window.vala:1022
 msgid "USB"
 msgstr ""
 
-#: src/window.vala:969
+#: src/window.vala:977
 #, c-format
 msgid "Controller Information %d"
 msgstr ""
 
-#: src/window.vala:971
+#: src/window.vala:979
 msgid "Technical Details"
 msgstr ""
 
-#: src/window.vala:984
+#: src/window.vala:992
 msgid "Device Information"
 msgstr ""
 
-#: src/window.vala:987
+#: src/window.vala:995
 msgid "Type"
 msgstr ""
 
-#: src/window.vala:994 src/window.vala:1003
+#: src/window.vala:1002 src/window.vala:1011
 msgid "Not available"
 msgstr ""
 
-#: src/window.vala:996
+#: src/window.vala:1004
 msgid "Driver"
 msgstr ""
 
-#: src/window.vala:1005
+#: src/window.vala:1013
 msgid "Address"
 msgstr ""
 
-#: src/window.vala:1021
+#: src/window.vala:1029
 msgid "Slot"
 msgstr ""
 
-#: src/window.vala:1031
+#: src/window.vala:1039
 msgid "Input Nodes"
 msgstr ""
 
-#: src/window.vala:1035
+#: src/window.vala:1043
 #, c-format
 msgid "Node %d"
 msgstr ""
 
-#: src/window.vala:1056
+#: src/window.vala:1064
 msgid "Error loading information"
 msgstr ""
 
 #. Add both responses with consistent styling
-#: src/window.vala:1067 src/window.vala:1177
-#: src/widgets/donations-dialog.vala:136 src/widgets/keybinds-dialog.vala:526
-#: src/widgets/keybinds-dialog.vala:533 src/widgets/profiles-dialog.vala:318
+#: src/window.vala:1075 src/window.vala:1185
+#: src/widgets/keybinds-dialog.vala:550 src/widgets/keybinds-dialog.vala:557
+#: src/widgets/profiles-dialog.vala:318
 msgid "OK"
 msgstr ""
 
-#: src/window.vala:1138 src/window.vala:1178
+#: src/window.vala:1146 src/window.vala:1186
 msgid "Installation Instructions"
 msgstr ""
 
 #. Show D-Bus connection error dialog
-#: src/window.vala:1167
+#: src/window.vala:1175
 msgid "D-Bus Connection Error"
 msgstr ""
 
-#: src/window.vala:1168
+#: src/window.vala:1176
 msgid ""
 "Error connecting to D-Bus. Please ensure:\n"
 "\n"
@@ -786,24 +782,24 @@ msgstr ""
 msgid "Service detected, checking controllers..."
 msgstr ""
 
-#: src/managers/controller-manager.vala:514
+#: src/managers/controller-manager.vala:516
 #, c-format
 msgid "CONTROLLER %d"
 msgstr ""
 
-#: src/widgets/controller-card.vala:257
+#: src/widgets/controller-card.vala:261
 msgid "Connection: Bluetooth"
 msgstr ""
 
-#: src/widgets/controller-card.vala:261
+#: src/widgets/controller-card.vala:265
 msgid "Connection: USB"
 msgstr ""
 
-#: src/widgets/controller-card.vala:270
+#: src/widgets/controller-card.vala:274
 msgid "Emulation Active"
 msgstr ""
 
-#: src/widgets/controller-card.vala:274
+#: src/widgets/controller-card.vala:278
 msgid "Emulation Inactive"
 msgstr ""
 
@@ -1146,86 +1142,6 @@ msgstr ""
 msgid "Specific Effects"
 msgstr ""
 
-#: src/widgets/donations-dialog.vala:38
-msgid "Support the DSTX Project"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:49
-msgid "Donations"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:52
-msgid "Contribute"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:53
-msgid ""
-"DSTX runs on love and late nights. Any donation — big or small — helps pay "
-"the bills and fuel development."
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:58
-msgid "Donation Platforms"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:63
-msgid "Buy us a coffee"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:65
-msgid "Donate on Ko-fi"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:72
-msgid "One-time or recurring donation"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:74
-msgid "Donate on PayPal"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:81
-msgid "Support via GitHub"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:83
-msgid "GitHub Sponsors"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:93
-msgid "Thank you for being part of this journey! 💜"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:121
-msgid "PIX (Brazil)"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:122
-msgid "Key: dstx@dstxapp.org"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:124
-msgid "Copy Key"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:133
-msgid "Key copied!"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:134
-msgid "The PIX key has been copied to the clipboard."
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:161 src/widgets/donations-dialog.vala:169
-#, c-format
-msgid "Error opening link: %s"
-msgstr ""
-
-#: src/widgets/donations-dialog.vala:174
-#, c-format
-msgid "Error creating launcher: %s"
-msgstr ""
-
 #: src/widgets/update-dialog.vala:45
 msgid "  "
 msgstr ""
@@ -1286,23 +1202,23 @@ msgstr ""
 msgid "Touchpad"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:143
-#: src/widgets/keybinds-dialog.vala:164
+#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:146
+#: src/widgets/keybinds-dialog.vala:167 src/widgets/keybinds-dialog.vala:188
 msgid "D-Pad Up"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:144
-#: src/widgets/keybinds-dialog.vala:165
+#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:147
+#: src/widgets/keybinds-dialog.vala:168 src/widgets/keybinds-dialog.vala:189
 msgid "D-Pad Down"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:145
-#: src/widgets/keybinds-dialog.vala:166
+#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:148
+#: src/widgets/keybinds-dialog.vala:169 src/widgets/keybinds-dialog.vala:190
 msgid "D-Pad Left"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:146
-#: src/widgets/keybinds-dialog.vala:167
+#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:149
+#: src/widgets/keybinds-dialog.vala:170 src/widgets/keybinds-dialog.vala:191
 msgid "D-Pad Right"
 msgstr ""
 
@@ -1311,60 +1227,60 @@ msgid "Keybinds Configuration"
 msgstr ""
 
 #. Reset button (left)
-#: src/widgets/keybinds-dialog.vala:180
+#: src/widgets/keybinds-dialog.vala:204
 msgid "Reset to Default"
 msgstr ""
 
 #. Create the toggle group
 #. Xbox Layout button
-#: src/widgets/keybinds-dialog.vala:210
+#: src/widgets/keybinds-dialog.vala:234
 msgid "Xbox Layout"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:211
+#: src/widgets/keybinds-dialog.vala:235
 msgid "Restore Xbox button layout (A/B/X/Y identity)"
 msgstr ""
 
 #. Switch Layout button
-#: src/widgets/keybinds-dialog.vala:216
+#: src/widgets/keybinds-dialog.vala:240
 msgid "Switch Layout"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:217
+#: src/widgets/keybinds-dialog.vala:241
 msgid "Enable Nintendo Switch button layout (swap A/B, X/Y)"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:274
+#: src/widgets/keybinds-dialog.vala:298
 msgid "D-Pad"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:277
+#: src/widgets/keybinds-dialog.vala:301
 msgid "Start / Select"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:287
+#: src/widgets/keybinds-dialog.vala:311
 msgid "Face Buttons"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:290 src/widgets/appearance-page.vala:172
+#: src/widgets/keybinds-dialog.vala:314 src/widgets/appearance-page.vala:172
 msgid "System"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:300
+#: src/widgets/keybinds-dialog.vala:324
 msgid "L / R"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:440
+#: src/widgets/keybinds-dialog.vala:464
 #, c-format
 msgid "Failed to apply layout: %s"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:474
+#: src/widgets/keybinds-dialog.vala:498
 #, c-format
 msgid "Failed to load keymap: %s"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:484
+#: src/widgets/keybinds-dialog.vala:508
 msgid "Keybind applied"
 msgstr ""
 
@@ -1372,37 +1288,37 @@ msgstr ""
 #. Only keep the toggle group synchronized with the current layout_mode.
 #. layout_mode only changes by explicit user action on the toggle.
 #. (no call to update_layout_toggle_from_controller is needed here)
-#: src/widgets/keybinds-dialog.vala:490
+#: src/widgets/keybinds-dialog.vala:514
 #, c-format
 msgid "Failed to set keybind: %s"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:497
+#: src/widgets/keybinds-dialog.vala:521
 msgid "Reset Keybinds"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:498
+#: src/widgets/keybinds-dialog.vala:522
 msgid "Are you sure you want to reset all keybinds to default?"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:501
+#: src/widgets/keybinds-dialog.vala:525
 msgid "Reset"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:508
+#: src/widgets/keybinds-dialog.vala:532
 msgid "Keybinds reset to default"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:516
+#: src/widgets/keybinds-dialog.vala:540
 #, c-format
 msgid "Failed to reset keybinds: %s"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:525 src/widgets/profiles-dialog.vala:317
+#: src/widgets/keybinds-dialog.vala:549 src/widgets/profiles-dialog.vala:317
 msgid "Info"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:532
+#: src/widgets/keybinds-dialog.vala:556
 msgid "Error"
 msgstr ""
 

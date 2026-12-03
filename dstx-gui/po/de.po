@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dstx-gui 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 18:06+0100\n"
+"POT-Creation-Date: 2026-12-03 19:01+0100\n"
 "PO-Revision-Date: 2026-06-17 09:32-0300\n"
 "Last-Translator: André <andre.lameira@dstxapp.org>\n"
 "Language-Team: German <translation-team-de@lists.sourceforge.net>\n"
@@ -17,54 +17,84 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: src/application.vala:351
+#, c-format
 msgid "Application: Configuration loaded from: %s"
 msgstr "Anwendung: Konfiguration geladen aus: %s"
 
+#: src/window.vala:149 src/window.vala:659 src/window.vala:732
+msgid "Connected"
+msgstr "Verbunden"
+
+#: src/window.vala:190
+msgid "All controllers"
+msgstr "Alle Controller"
+
+#. Settings
+#: src/window.vala:199 src/widgets/tips-dialog.vala:161
 msgid "Profiles"
 msgstr "Profile"
 
+#: src/window.vala:203
 msgid "Manage profiles"
 msgstr "Profile verwalten"
 
+#: src/window.vala:218
 msgid "Keybinds"
 msgstr "Tastenbelegung"
 
+#: src/window.vala:222
 msgid "Configure button mappings"
 msgstr "Tastenbelegung ändern"
 
+#: src/window.vala:227
 msgid "No controller selected"
 msgstr "Kein Controller ausgewählt"
 
+#: src/window.vala:396 src/window.vala:500
+msgid "Controller test"
+msgstr "Controller-Test"
+
+#: src/window.vala:397 src/window.vala:697
 msgid "Preferences"
 msgstr "Einstellungen"
 
+#: src/window.vala:398
 msgid "Tips"
 msgstr "Tipps"
 
-msgid "Donate ❤️"
-msgstr "Spenden ❤️"
-
+#: src/window.vala:402
 msgid "About DSTX"
 msgstr "Über WinDoesNot Controller"
 
+#: src/window.vala:403
 msgid "Quit"
 msgstr "Beenden"
 
+#: src/window.vala:423
 msgid "Starting service..."
 msgstr "Dienst wird gestartet …"
 
+#: src/window.vala:427
 msgid "Service started, reconnecting..."
 msgstr "Dienst gestartet, Verbindung wird neu aufgebaut …"
 
+#: src/window.vala:431
+#, c-format
 msgid "Failed to start service. Exit code: %d"
 msgstr "Dienst konnte nicht gestartet werden. Exit-Code: %d"
 
+#: src/window.vala:435
+#, c-format
 msgid "Error starting service: %s"
 msgstr "Fehler beim Starten des Dienstes: %s"
 
+#. Non-Flatpak: core missing – show download link
+#: src/window.vala:450
 msgid "DSTX Core Package Required"
 msgstr "Kernpaket erforderlich"
 
+#: src/window.vala:452
 msgid ""
 "The DSTX core service is not installed on your system.\n"
 "\n"
@@ -74,15 +104,20 @@ msgstr ""
 "\n"
 "Bitte das Kernpaket von der offiziellen Webseite herunterladen und installieren."
 
+#: src/window.vala:475
 msgid "Go to Downloads Page"
 msgstr "Zur Download-Seite"
 
+#: src/window.vala:490 src/window.vala:495
+#, c-format
 msgid "Could not open browser. Please visit %s"
 msgstr "Browser konnte nicht geöffnet werden. Bitte %s aufrufen"
 
+#: src/window.vala:512
 msgid "DSTX System Service Required"
 msgstr "Systemdienst erforderlich"
 
+#: src/window.vala:513
 msgid ""
 "Click 'Install' to set up the DSTX system service (dstx-daemon).\n"
 "\n"
@@ -96,15 +131,21 @@ msgstr ""
 "\n"
 "Wenn du abbrichst, kannst du später über die Schaltfläche auf diesem Bildschirm installieren."
 
+#: src/window.vala:517 src/managers/settings-ui-builder.vala:1426
+#: src/widgets/update-dialog.vala:66 src/widgets/keybinds-dialog.vala:524
+#: src/widgets/profiles-dialog.vala:287 src/widgets/color-picker-dialog.vala:82
 msgid "Cancel"
 msgstr "Abbrechen"
 
+#: src/window.vala:518
 msgid "Install"
 msgstr "Installieren"
 
+#: src/window.vala:532
 msgid "Installing DSTX Service"
 msgstr "Dienst wird installiert"
 
+#: src/window.vala:533
 msgid ""
 "Please wait while the DSTX service is being installed...\n"
 "\n"
@@ -114,9 +155,11 @@ msgstr ""
 "\n"
 "Das kann einige Sekunden dauern."
 
+#: src/window.vala:553
 msgid "Installation Complete"
 msgstr "Installation abgeschlossen"
 
+#: src/window.vala:554
 msgid ""
 "The DSTX system service has been installed successfully.\n"
 "\n"
@@ -130,117 +173,223 @@ msgstr ""
 "\n"
 "Du kannst jetzt versuchen, deinen Controller zu verbinden."
 
+#. Close button (right)
+#: src/window.vala:558 src/managers/settings-ui-builder.vala:1440
+#: src/widgets/update-dialog.vala:139 src/widgets/update-dialog.vala:149
+#: src/widgets/keybinds-dialog.vala:211 src/widgets/profiles-dialog.vala:77
 msgid "Close"
 msgstr "Schließen"
 
+#: src/window.vala:560
 msgid "✓ Service installed successfully"
 msgstr "✓ Dienst erfolgreich installiert"
 
+#: src/window.vala:563
 msgid "Installation failed. Check terminal for details."
 msgstr "Installation fehlgeschlagen. Details stehen im Terminal."
 
+#. Apply the environment's default locale (don't force C.UTF-8)
+#. Re-apply the domain
+#. Translation test
+#: src/window.vala:569 src/core/locale-manager.vala:153
 msgid "Initializing DSTX..."
 msgstr "WinDoesNot Controller wird gestartet …"
 
+#: src/window.vala:570
 msgid "Checking service..."
 msgstr "Dienst wird geprüft …"
 
+#: src/window.vala:571 src/managers/app-state-manager.vala:185
 msgid "Daemon is not running"
 msgstr "Der Dienst läuft nicht"
 
+#: src/window.vala:572
 msgid "Start the DSTX service to continue"
 msgstr "Dienst starten, um fortzufahren"
 
+#: src/window.vala:573 src/managers/settings-ui-builder.vala:1310
 msgid "Start Service"
 msgstr "Dienst starten"
 
+#: src/window.vala:574
 msgid "No Controller Found"
 msgstr "Kein Controller gefunden"
 
+#: src/window.vala:575
 msgid "Connect a controller to start"
 msgstr "Zum Starten einen Controller anschließen"
 
+#. For non-Flatpak, the title/description will be overwritten in setup_no_service_buttons()
+#. but we set defaults here for Flatpak case
+#: src/window.vala:579
 msgid "DSTX Service Not Installed"
 msgstr "Dienst nicht installiert"
 
+#: src/window.vala:580
 msgid "Install the DSTX system service to use controllers."
 msgstr "Installiere den Systemdienst, um Controller zu verwenden."
 
+#: src/window.vala:581
 msgid "Install Service"
 msgstr "Dienst installieren"
 
+#: src/window.vala:583 src/widgets/tips-dialog.vala:202
 msgid "Controllers"
 msgstr "Controller"
 
+#: src/window.vala:584
 msgid "Hide controllers list"
 msgstr "Controller-Liste ausblenden"
 
+#: src/window.vala:585
 msgid "Show controllers list"
 msgstr "Controller-Liste einblenden"
 
+#: src/window.vala:586
 msgid "Close settings"
 msgstr "Einstellungen schließen"
 
+#: src/window.vala:587
 msgid "Controller information"
 msgstr "Controller-Informationen"
 
+#: src/window.vala:588 src/window.vala:589 src/window.vala:590
+#: src/window.vala:591 src/window.vala:592
 msgid "Menu"
 msgstr "Menü"
 
+#: src/window.vala:640
+msgid "Disconnected"
+msgstr "Getrennt"
+
+#: src/window.vala:656
+msgid "Controller"
+msgstr "Controller"
+
+#: src/window.vala:658 src/window.vala:1021 src/widgets/tips-dialog.vala:224
 msgid "Connection"
 msgstr "Verbindung"
 
+#: src/window.vala:662
+msgid "Inputs"
+msgstr "Eingaben"
+
+#: src/window.vala:665 src/managers/settings-ui-builder.vala:118
+#: src/widgets/tips-dialog.vala:309
+msgid "Battery"
+msgstr "Akku"
+
+#: src/window.vala:670
+msgid "Actions"
+msgstr "Aktionen"
+
+#: src/window.vala:672
+msgid "Rumble test"
+msgstr "Vibrationstest"
+
+#: src/window.vala:673
+msgid "Vibrates the controller briefly"
+msgstr "Lässt den Controller kurz vibrieren"
+
+#: src/window.vala:674
+msgid "Test"
+msgstr "Testen"
+
+#: src/window.vala:680 src/window.vala:682
+msgid "Disconnect"
+msgstr "Trennen"
+
+#: src/window.vala:681
+msgid "Disconnects the Bluetooth connection"
+msgstr "Trennt die Bluetooth-Verbindung"
+
+#: src/window.vala:688
+msgid "Remapping and emulation"
+msgstr "Tastenbelegung und Emulation"
+
+#: src/window.vala:689
+msgid "Only available for DualShock 4, DualSense and Switch Pro controllers."
+msgstr "Nur für DualShock 4, DualSense und Switch-Pro-Controller verfügbar."
+
+#: src/window.vala:694
+msgid "Application"
+msgstr "Anwendung"
+
+#: src/window.vala:696 src/widgets/appearance-page.vala:91
 msgid "Appearance"
 msgstr "Erscheinungsbild"
 
+#: src/window.vala:831 src/window.vala:848 src/window.vala:1022
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+#: src/window.vala:831 src/window.vala:848 src/window.vala:1022
 msgid "USB"
 msgstr "USB"
 
+#: src/window.vala:977
+#, c-format
 msgid "Controller Information %d"
 msgstr "Controller-Informationen %d"
 
+#: src/window.vala:979
 msgid "Technical Details"
 msgstr "Technische Details"
 
+#: src/window.vala:992
 msgid "Device Information"
 msgstr "Geräteinformationen"
 
+#: src/window.vala:995
 msgid "Type"
 msgstr "Typ"
 
+#: src/window.vala:1002 src/window.vala:1011
 msgid "Not available"
 msgstr "Nicht verfügbar"
 
+#: src/window.vala:1004
 msgid "Driver"
 msgstr "Treiber"
 
+#: src/window.vala:1013
 msgid "Address"
 msgstr "Adresse"
 
+#: src/window.vala:1029
 msgid "Slot"
 msgstr "Steckplatz"
 
+#: src/window.vala:1039
 msgid "Input Nodes"
 msgstr "Eingabeknoten"
 
+#: src/window.vala:1043
+#, c-format
 msgid "Node %d"
 msgstr "Knoten %d"
 
+#: src/window.vala:1064
 msgid "Error loading information"
 msgstr "Fehler beim Laden der Informationen"
 
+#. Add both responses with consistent styling
+#: src/window.vala:1075 src/window.vala:1185
+#: src/widgets/keybinds-dialog.vala:550 src/widgets/keybinds-dialog.vala:557
+#: src/widgets/profiles-dialog.vala:318
 msgid "OK"
 msgstr "OK"
 
+#: src/window.vala:1146 src/window.vala:1186
 msgid "Installation Instructions"
 msgstr "Installationsanleitung"
 
+#. Show D-Bus connection error dialog
+#: src/window.vala:1175
 msgid "D-Bus Connection Error"
 msgstr "D-Bus-Verbindungsfehler"
 
+#: src/window.vala:1176
 msgid ""
 "Error connecting to D-Bus. Please ensure:\n"
 "\n"
@@ -262,237 +411,324 @@ msgstr ""
 "\n"
 "Eine Installationsanleitung findest du auf der DSTX-Webseite."
 
+#: src/managers/settings-ui-builder.vala:102
 msgid "Default"
 msgstr "Standard"
 
+#: src/managers/settings-ui-builder.vala:103
 msgid "Precision"
 msgstr "Präzision"
 
+#: src/managers/settings-ui-builder.vala:104
 msgid "Rapid"
 msgstr "Schnell"
 
+#: src/managers/settings-ui-builder.vala:105
 msgid "Smooth"
 msgstr "Sanft"
 
+#: src/managers/settings-ui-builder.vala:106
 msgid "Aggressive"
 msgstr "Aggressiv"
 
+#: src/managers/settings-ui-builder.vala:107
 msgid "Sniper"
 msgstr "Scharfschütze"
 
+#: src/managers/settings-ui-builder.vala:108
 msgid "Racing"
 msgstr "Rennen"
 
+#: src/managers/settings-ui-builder.vala:109
 msgid "FPS"
 msgstr "FPS"
 
+#: src/managers/settings-ui-builder.vala:113
 msgid "Breathing"
 msgstr "Atmen"
 
+#: src/managers/settings-ui-builder.vala:114
 msgid "Rainbow"
 msgstr "Regenbogen"
 
+#: src/managers/settings-ui-builder.vala:115
 msgid "Pulse"
 msgstr "Puls"
 
+#: src/managers/settings-ui-builder.vala:116
 msgid "Blink"
 msgstr "Blinken"
 
+#: src/managers/settings-ui-builder.vala:117
 msgid "Wave"
 msgstr "Welle"
 
+#: src/managers/settings-ui-builder.vala:119
+#: src/managers/settings-ui-builder.vala:1092 src/widgets/tips-dialog.vala:167
+#: src/widgets/tips-dialog.vala:310
 msgid "Triggers"
 msgstr "Trigger"
 
+#: src/managers/settings-ui-builder.vala:120
+#: src/managers/settings-ui-builder.vala:1111 src/widgets/tips-dialog.vala:168
+#: src/widgets/tips-dialog.vala:311
 msgid "Buttons"
 msgstr "Tasten"
 
+#: src/managers/settings-ui-builder.vala:138
 msgid "Current Profile"
 msgstr "Aktuelles Profil"
 
+#: src/managers/settings-ui-builder.vala:141
 msgid "Loading..."
 msgstr "Wird geladen …"
 
+#: src/managers/settings-ui-builder.vala:154
+#, c-format
 msgid "Error: %s"
 msgstr "Fehler: %s"
 
+#: src/managers/settings-ui-builder.vala:711
 msgid "LED"
 msgstr "LED"
 
+#: src/managers/settings-ui-builder.vala:714
 msgid "Static"
 msgstr "Statisch"
 
+#: src/managers/settings-ui-builder.vala:714
 msgid "Dynamic"
 msgstr "Dynamisch"
 
+#: src/managers/settings-ui-builder.vala:717
 msgid "LED Mode"
 msgstr "LED-Modus"
 
+#: src/managers/settings-ui-builder.vala:792
 msgid "Effect"
 msgstr "Effekt"
 
+#: src/managers/settings-ui-builder.vala:821
 msgid "LED Color"
 msgstr "LED-Farbe"
 
+#: src/managers/settings-ui-builder.vala:868
 msgid "Speed"
 msgstr "Geschwindigkeit"
 
+#: src/managers/settings-ui-builder.vala:885
 msgid "Brightness"
 msgstr "Helligkeit"
 
+#: src/managers/settings-ui-builder.vala:900
 msgid "Player LEDs"
 msgstr "Spieler-LEDs"
 
+#: src/managers/settings-ui-builder.vala:914
 msgid "Reapply LED"
 msgstr "LED erneut anwenden"
 
+#: src/managers/settings-ui-builder.vala:962 src/widgets/tips-dialog.vala:162
 msgid "Emulation"
 msgstr "Emulation"
 
+#: src/managers/settings-ui-builder.vala:964
 msgid "Enable Emulation"
 msgstr "Emulation aktivieren"
 
+#: src/managers/settings-ui-builder.vala:978 src/widgets/tips-dialog.vala:163
 msgid "Emulation Mode"
 msgstr "Emulationsmodus"
 
+#: src/managers/settings-ui-builder.vala:994
 msgid "Rumble"
 msgstr "Vibration"
 
+#: src/managers/settings-ui-builder.vala:996
 msgid "Enable Rumble"
 msgstr "Vibration aktivieren"
 
+#: src/managers/settings-ui-builder.vala:1008
 msgid "Gain"
 msgstr "Stärke"
 
+#: src/managers/settings-ui-builder.vala:1026 src/widgets/tips-dialog.vala:165
 msgid "Analog Sticks"
 msgstr "Analogsticks"
 
+#: src/managers/settings-ui-builder.vala:1029
 msgid "Deadzone"
 msgstr "Totzone"
 
+#: src/managers/settings-ui-builder.vala:1046
 msgid "Left Stick Sensitivity"
 msgstr "Empfindlichkeit linker Stick"
 
+#: src/managers/settings-ui-builder.vala:1060
 msgid "Right Stick Sensitivity"
 msgstr "Empfindlichkeit rechter Stick"
 
+#: src/managers/settings-ui-builder.vala:1070
 msgid "Invert Y Axis (Left)"
 msgstr "Y-Achse invertieren (links)"
 
+#: src/managers/settings-ui-builder.vala:1079
 msgid "Invert Y Axis (Right)"
 msgstr "Y-Achse invertieren (rechts)"
 
+#: src/managers/settings-ui-builder.vala:1095
 msgid "Digital Triggers"
 msgstr "Digitale Trigger"
 
+#: src/managers/settings-ui-builder.vala:1114
 msgid "Debounce"
 msgstr "Entprellung"
 
+#: src/managers/settings-ui-builder.vala:1178
 msgid "DSTX Preferences"
 msgstr "Einstellungen"
 
+#: src/managers/settings-ui-builder.vala:1183 src/widgets/tips-dialog.vala:123
 msgid "General"
 msgstr "Allgemein"
 
+#: src/managers/settings-ui-builder.vala:1187
+#: src/managers/settings-ui-builder.vala:1202
 msgid "Language"
 msgstr "Sprache"
 
+#: src/managers/settings-ui-builder.vala:1188
 msgid "User interface language"
 msgstr "Sprache der Benutzeroberfläche"
 
+#: src/managers/settings-ui-builder.vala:1211
 msgid "Language changed. Please restart the application for full effect."
 msgstr "Sprache geändert. Für die vollständige Wirkung bitte die Anwendung neu starten."
 
+#. ===== AUTO-SAVE GROUP =====
+#: src/managers/settings-ui-builder.vala:1219
 msgid "Automatic Profile Saving"
 msgstr "Profile automatisch speichern"
 
+#: src/managers/settings-ui-builder.vala:1220
 msgid "Automatically save the active profile after changes."
 msgstr "Das aktive Profil nach Änderungen automatisch speichern."
 
+#: src/managers/settings-ui-builder.vala:1223
 msgid "Enable Auto-save"
 msgstr "Automatisch speichern"
 
+#. ===== SERVICE PAGE =====
+#: src/managers/settings-ui-builder.vala:1267
 msgid "Service"
 msgstr "Dienst"
 
+#: src/managers/settings-ui-builder.vala:1270
 msgid "Systemd Service"
 msgstr "Systemd-Dienst"
 
+#: src/managers/settings-ui-builder.vala:1273
 msgid "Start automatically"
 msgstr "Automatisch starten"
 
+#: src/managers/settings-ui-builder.vala:1274
 msgid "Starts DSTX service when the system boots"
 msgstr "Startet den Dienst beim Systemstart"
 
+#: src/managers/settings-ui-builder.vala:1282
 msgid "Service Status"
 msgstr "Dienststatus"
 
+#: src/managers/settings-ui-builder.vala:1290
 msgid "Stop Service"
 msgstr "Dienst beenden"
 
+#: src/managers/settings-ui-builder.vala:1298
 msgid "Service stopped"
 msgstr "Dienst beendet"
 
+#: src/managers/settings-ui-builder.vala:1304
 msgid "Stop"
 msgstr "Beenden"
 
+#: src/managers/settings-ui-builder.vala:1318
 msgid "Service started"
 msgstr "Dienst gestartet"
 
+#: src/managers/settings-ui-builder.vala:1324
+#: src/widgets/keybinds-dialog.vala:77
 msgid "Start"
 msgstr "Start"
 
+#: src/managers/settings-ui-builder.vala:1330
 msgid "Restart Service"
 msgstr "Dienst neu starten"
 
+#: src/managers/settings-ui-builder.vala:1338
 msgid "Service restarted"
 msgstr "Dienst neu gestartet"
 
+#: src/managers/settings-ui-builder.vala:1344
 msgid "Restart"
 msgstr "Neu starten"
 
+#: src/managers/settings-ui-builder.vala:1361
 msgid "System Components (Flatpak)"
 msgstr "Systemkomponenten (Flatpak)"
 
+#: src/managers/settings-ui-builder.vala:1377
 msgid "Active"
 msgstr "Aktiv"
 
+#: src/managers/settings-ui-builder.vala:1377
 msgid "Inactive"
 msgstr "Inaktiv"
 
+#: src/managers/settings-ui-builder.vala:1378
 msgid "Service is running"
 msgstr "Der Dienst läuft"
 
+#: src/managers/settings-ui-builder.vala:1379
 msgid "Enabled to start with system"
 msgstr "Startet mit dem System"
 
+#: src/managers/settings-ui-builder.vala:1379
 msgid "Disabled"
 msgstr "Deaktiviert"
 
+#: src/managers/settings-ui-builder.vala:1395
 msgid "Installed"
 msgstr "Installiert"
 
+#: src/managers/settings-ui-builder.vala:1396
 msgid "Uninstall..."
 msgstr "Deinstallieren …"
 
+#: src/managers/settings-ui-builder.vala:1399
 msgid "Not installed"
 msgstr "Nicht installiert"
 
+#: src/managers/settings-ui-builder.vala:1400
 msgid "Install..."
 msgstr "Installieren …"
 
+#: src/managers/settings-ui-builder.vala:1423
 msgid "Confirm Uninstall"
 msgstr "Deinstallation bestätigen"
 
+#: src/managers/settings-ui-builder.vala:1424
 msgid "Removing the system components will stop DSTX from working. Are you sure?"
 msgstr "Ohne die Systemkomponenten funktioniert die Anwendung nicht mehr. Wirklich entfernen?"
 
+#: src/managers/settings-ui-builder.vala:1427
 msgid "Uninstall"
 msgstr "Deinstallieren"
 
+#: src/managers/settings-ui-builder.vala:1437
 msgid "Uninstall Complete"
 msgstr "Deinstallation abgeschlossen"
 
+#: src/managers/settings-ui-builder.vala:1438
 msgid ""
 "The DSTX system components have been removed successfully.\n"
 "\n"
@@ -502,138 +738,195 @@ msgstr ""
 "\n"
 "Die Anwendung wird jetzt beendet."
 
+#: src/managers/settings-ui-builder.vala:1450
 msgid "Removal failed."
 msgstr "Entfernen fehlgeschlagen."
 
+#: src/managers/settings-ui-builder.vala:1465
+#, c-format
 msgid "Error setting auto-save: %s"
 msgstr "Automatisches Speichern konnte nicht eingestellt werden: %s"
 
+#. --- 1. Check Flatpak and service installation ---
+#: src/managers/app-state-manager.vala:110
 msgid "Checking system components..."
 msgstr "Systemkomponenten werden geprüft …"
 
+#: src/managers/app-state-manager.vala:114
 msgid "System service not installed"
 msgstr "Systemdienst nicht installiert"
 
+#. --- Non-Flatpak: check if core package is installed ---
+#: src/managers/app-state-manager.vala:122
 msgid "Checking core installation..."
 msgstr "Installation wird geprüft …"
 
+#: src/managers/app-state-manager.vala:126
 msgid "Core package not installed"
 msgstr "Kernpaket nicht installiert"
 
+#. --- 2. Check daemon version (if Flatpak and service installed) ---
+#: src/managers/app-state-manager.vala:136
 msgid "Checking daemon version..."
 msgstr "Dienstversion wird geprüft …"
 
+#. --- 3. Connect to D-Bus (if not already) ---
+#: src/managers/app-state-manager.vala:160
 msgid "Connecting to D-Bus..."
 msgstr "Verbindung zu D-Bus wird hergestellt …"
 
+#: src/managers/app-state-manager.vala:167
 msgid "D-Bus connection failed"
 msgstr "D-Bus-Verbindung fehlgeschlagen"
 
+#. --- 4. Check if daemon is active ---
+#: src/managers/app-state-manager.vala:175
 msgid "Checking daemon status..."
 msgstr "Dienststatus wird geprüft …"
 
+#: src/managers/app-state-manager.vala:204
+#, c-format
 msgid "Checking controllers... (attempt %d/%d)"
 msgstr "Controller werden gesucht … (Versuch %d/%d)"
 
+#: src/managers/app-state-manager.vala:218
+#, c-format
 msgid "Daemon not responding, retrying... (attempt %d/%d)"
 msgstr "Dienst antwortet nicht, neuer Versuch … (Versuch %d/%d)"
 
+#: src/managers/app-state-manager.vala:232
+#, c-format
 msgid "D-Bus bridge not ready, retrying... (attempt %d/%d)"
 msgstr "D-Bus-Brücke nicht bereit, neuer Versuch … (Versuch %d/%d)"
 
+#: src/managers/app-state-manager.vala:256
+#, c-format
 msgid "Error, retrying... (attempt %d/%d)"
 msgstr "Fehler, neuer Versuch … (Versuch %d/%d)"
 
+#: src/managers/app-state-manager.vala:312
 msgid "Service detected, checking controllers..."
 msgstr "Dienst gefunden, Controller werden gesucht …"
 
+#: src/managers/controller-manager.vala:516
+#, c-format
 msgid "CONTROLLER %d"
 msgstr "CONTROLLER %d"
 
+#: src/widgets/controller-card.vala:261
 msgid "Connection: Bluetooth"
 msgstr "Verbindung: Bluetooth"
 
+#: src/widgets/controller-card.vala:265
 msgid "Connection: USB"
 msgstr "Verbindung: USB"
 
+#: src/widgets/controller-card.vala:274
 msgid "Emulation Active"
 msgstr "Emulation aktiv"
 
+#: src/widgets/controller-card.vala:278
 msgid "Emulation Inactive"
 msgstr "Emulation inaktiv"
 
+#: src/widgets/tips-dialog.vala:35
 msgid "Tips and Tricks"
 msgstr "Tipps und Tricks"
 
+#. General Tips
+#: src/widgets/tips-dialog.vala:136
 msgid "Still young"
 msgstr "Noch jung"
 
+#: src/widgets/tips-dialog.vala:137
 msgid "Runs in the background"
 msgstr "Läuft im Hintergrund"
 
+#: src/widgets/tips-dialog.vala:138
 msgid "Up to 4 players"
 msgstr "Bis zu 4 Spieler"
 
+#: src/widgets/tips-dialog.vala:139
 msgid "Two emulation engines"
 msgstr "Zwei Emulations-Engines"
 
+#: src/widgets/tips-dialog.vala:142
 msgid "Gyro? Not yet"
 msgstr "Gyro? Noch nicht"
 
+#: src/widgets/tips-dialog.vala:143
 msgid "Controller info in one click"
 msgstr "Controller-Infos mit einem Klick"
 
+#: src/widgets/tips-dialog.vala:144
 msgid "Terminal power"
 msgstr "Terminal-Power"
 
+#: src/widgets/tips-dialog.vala:147
 msgid "DSTX is fresh out of the oven — expect a few rough edges. Found a bug? Please report it on GitHub. No warranty, but we'll do our best to fix it."
 msgstr "Die Software ist noch jung – ein paar Ecken und Kanten sind zu erwarten. Fehler gefunden? Bitte auf GitHub melden. Keine Garantie, aber wir kümmern uns darum."
 
+#: src/widgets/tips-dialog.vala:148
 msgid "DSTX runs as a system service. Close the window? No worries — your LED colors and emulation keep working. After install, log out and back in once — that's it."
 msgstr "Der Dienst läuft im Hintergrund. Fenster schließen? Kein Problem – LED-Farben und Emulation bleiben aktiv. Nach der Installation einmal ab- und wieder anmelden, mehr ist nicht nötig."
 
+#: src/widgets/tips-dialog.vala:149
 msgid "Connect up to 4 controllers at once. Each appears in the left panel with its own independent settings. Customize LED, rumble, deadzone per controller."
 msgstr "Bis zu 4 Controller gleichzeitig. Jeder erscheint in der linken Leiste mit eigenen Einstellungen für LED, Vibration und Totzone."
 
+#: src/widgets/tips-dialog.vala:150
 msgid "DSTX creates a virtual Xbox 360 pad — works with almost any game. Two modes: <b>UINPUT</b> (full features, rumble included) and <b>UHID</b> (experimental, no rumble but can fix double inputs)."
 msgstr "Es wird ein virtuelles Xbox-360-Pad erzeugt – das funktioniert mit fast jedem Spiel. Zwei Modi: <b>UINPUT</b> (voller Funktionsumfang, mit Vibration) und <b>UHID</b> (experimentell, ohne Vibration, kann aber doppelte Eingaben beheben)."
 
+#: src/widgets/tips-dialog.vala:151
 msgid "The classic, rock‑solid method. Creates virtual devices from user space. Full gamepad capabilities, great compatibility."
 msgstr "Die klassische, bewährte Methode. Erzeugt virtuelle Geräte im Userspace. Voller Funktionsumfang, sehr gute Kompatibilität."
 
+#: src/widgets/tips-dialog.vala:152
 msgid "Newer kernel module, still experimental. Only handles buttons and axes (no rumble). Can help if you're experiencing double inputs with UINPUT."
 msgstr "Neueres Kernelmodul, noch experimentell. Unterstützt nur Tasten und Achsen (keine Vibration). Kann helfen, wenn mit UINPUT doppelte Eingaben auftreten."
 
+#: src/widgets/tips-dialog.vala:153
 msgid "Gyroscope emulation is technically possible but complex — not planned for now. Maybe in a future release!"
 msgstr "Gyroskop-Emulation ist technisch möglich, aber aufwendig – vorerst nicht geplant. Vielleicht in einer späteren Version!"
 
+#: src/widgets/tips-dialog.vala:154
 msgid "Click the <b>ⓘ</b> button in the top bar to see technical details of your controller: driver, serial, input nodes."
 msgstr "Über die Schaltfläche <b>ⓘ</b> in der oberen Leiste siehst du technische Details deines Controllers: Treiber, Seriennummer, Eingabeknoten."
 
+#: src/widgets/tips-dialog.vala:155
 msgid "Prefer the command line? Run <tt>dstx</tt> in your terminal — a full TUI (text interface) is included."
 msgstr "Lieber die Kommandozeile? Starte <tt>dstx</tt> im Terminal – eine vollständige Textoberfläche ist enthalten."
 
+#: src/widgets/tips-dialog.vala:157
 msgid "General Tips"
 msgstr "Allgemeine Tipps"
 
+#: src/widgets/tips-dialog.vala:166
 msgid "Stick Sensitivity"
 msgstr "Stick-Empfindlichkeit"
 
+#: src/widgets/tips-dialog.vala:171
 msgid "Create, save, load, or delete profiles. Turn on <b>auto‑save</b> and every change is automatically stored in the current profile."
 msgstr "Profile erstellen, speichern, laden oder löschen. Mit <b>automatischem Speichern</b> wird jede Änderung im aktuellen Profil gesichert."
 
+#: src/widgets/tips-dialog.vala:172
 msgid "Only LED talks directly to your hardware. All other settings apply to the emulated Xbox controller. Keep emulation ON for them to work."
 msgstr "Nur die LED-Einstellungen wirken direkt auf die Hardware. Alle anderen gelten für den emulierten Xbox-Controller. Die Emulation muss dafür eingeschaltet bleiben."
 
+#: src/widgets/tips-dialog.vala:173
 msgid "You choose how the virtual Xbox pad is created. UINPUT is stable and feature‑complete (rumble included). UHID is experimental (no rumble) but can help with double‑input weirdness."
 msgstr "Du wählst, wie das virtuelle Xbox-Pad erzeugt wird. UINPUT ist stabil und vollständig (mit Vibration). UHID ist experimentell (ohne Vibration), kann aber bei doppelten Eingaben helfen."
 
+#: src/widgets/tips-dialog.vala:174
 msgid "In UINPUT mode, you can enable/disable rumble and adjust vibration intensity (gain) from 0 to 100%."
 msgstr "Im UINPUT-Modus kannst du die Vibration ein- und ausschalten und die Stärke von 0 bis 100 % einstellen."
 
+#: src/widgets/tips-dialog.vala:175
 msgid "Fine‑tune deadzone (how far you must push before it reacts), sensitivity presets, and invert Y‑axis for left and right sticks independently."
 msgstr "Totzone (wie weit der Stick bewegt werden muss), Empfindlichkeits-Voreinstellungen und Y-Achsen-Invertierung lassen sich für linken und rechten Stick getrennt einstellen."
 
+#: src/widgets/tips-dialog.vala:176
 msgid ""
 "8 curves available:\n"
 "• <b>Default</b> – linear, natural\n"
@@ -655,186 +948,177 @@ msgstr ""
 "• <b>Rennen</b> – linear, aber längerer Weg\n"
 "• <b>FPS</b> – ausgewogen zwischen Präzision und Tempo"
 
+#: src/widgets/tips-dialog.vala:177
 msgid "Flip L2/R2 from analog to digital (on/off). Most games expect analog, but in some niche cases digital can be useful."
 msgstr "L2/R2 von analog auf digital (an/aus) umstellen. Die meisten Spiele erwarten analog, in Sonderfällen ist digital nützlich."
 
+#: src/widgets/tips-dialog.vala:178
 msgid "Debounce filters out electrical noise, reducing accidental double presses from the hardware."
 msgstr "Die Entprellung filtert elektrisches Rauschen und verhindert versehentliche Doppelklicks der Hardware."
 
+#: src/widgets/tips-dialog.vala:180
 msgid "Settings"
 msgstr "Einstellungen"
 
+#. Connection
+#: src/widgets/tips-dialog.vala:215
 msgid "Connection hiccups"
 msgstr "Verbindungsprobleme"
 
+#: src/widgets/tips-dialog.vala:216
 msgid "Game not seeing the controller?"
 msgstr "Das Spiel erkennt den Controller nicht?"
 
+#: src/widgets/tips-dialog.vala:217
 msgid "Steam Input conflict"
 msgstr "Konflikt mit Steam Input"
 
+#: src/widgets/tips-dialog.vala:220
 msgid "USB and Bluetooth usually work great. If a controller isn't detected, try disconnecting and reconnecting it a couple of times."
 msgstr "USB und Bluetooth funktionieren meist problemlos. Wird ein Controller nicht erkannt, ihn ein paar Mal trennen und wieder verbinden."
 
+#: src/widgets/tips-dialog.vala:221
 msgid "Most games auto‑detect the virtual Xbox pad. If one doesn't, restart the game — that often fixes it."
 msgstr "Die meisten Spiele erkennen das virtuelle Xbox-Pad automatisch. Wenn nicht, hilft oft ein Neustart des Spiels."
 
+#: src/widgets/tips-dialog.vala:222
 msgid "DSTX works great with Steam games, but if <b>Steam Input</b> is on, it can interfere. Disable Steam Input when using DSTX, or disable DSTX emulation when using Steam Input."
 msgstr "Das funktioniert gut mit Steam-Spielen, aber <b>Steam Input</b> kann stören. Steam Input ausschalten oder die Emulation ausschalten, wenn Steam Input genutzt wird."
 
+#. DualShock 4
+#: src/widgets/tips-dialog.vala:228
 msgid "USB quirks"
 msgstr "USB-Eigenheiten"
 
+#: src/widgets/tips-dialog.vala:229
 msgid "Bluetooth connections"
 msgstr "Bluetooth-Verbindungen"
 
+#: src/widgets/tips-dialog.vala:232
 msgid "The kernel driver has some bugs over USB — LEDs and rumble may act weird, and double inputs can happen — it's a known issue."
 msgstr "Der Kerneltreiber hat über USB einige Fehler – LEDs und Vibration verhalten sich eventuell seltsam und doppelte Eingaben sind möglich. Das ist ein bekanntes Problem."
 
+#: src/widgets/tips-dialog.vala:233
 msgid "DualShock 4 behaves much better over Bluetooth. We recommend using Bluetooth for the best experience."
 msgstr "Der DualShock 4 funktioniert über Bluetooth deutlich besser. Wir empfehlen Bluetooth."
 
+#. DualSense
+#: src/widgets/tips-dialog.vala:239
 msgid "Solid performer"
 msgstr "Zuverlässig"
 
+#: src/widgets/tips-dialog.vala:242
 msgid "DualSense is the most stable controller so far — USB and Bluetooth both work well. On rare occasions, Bluetooth LED control may fail; just disconnect and reconnect."
 msgstr "Der DualSense ist bisher der stabilste Controller – USB und Bluetooth funktionieren gut. In seltenen Fällen schlägt die LED-Steuerung über Bluetooth fehl; dann einfach trennen und neu verbinden."
 
+#. Nintendo Switch Pro
+#: src/widgets/tips-dialog.vala:248
 msgid "USB works best"
 msgstr "USB funktioniert am besten"
 
+#: src/widgets/tips-dialog.vala:249
 msgid "Bluetooth quirks"
 msgstr "Bluetooth-Eigenheiten"
 
+#: src/widgets/tips-dialog.vala:252
 msgid "Best experience is over USB. One catch: unplugging USB automatically reconnects via Bluetooth. If that happens, manually disconnect the controller in your system's Bluetooth settings."
 msgstr "Am besten funktioniert USB. Ein Haken: Nach dem Abziehen des USB-Kabels verbindet sich der Controller automatisch per Bluetooth. Dann den Controller in den Bluetooth-Einstellungen trennen."
 
+#: src/widgets/tips-dialog.vala:253
 msgid "Over Bluetooth, analog sticks may show a slight offset (Kernel-related). DSTX applies empirical corrections, but if you still see wrong values, please file a bug report."
 msgstr "Über Bluetooth können die Analogsticks einen leichten Versatz zeigen (Kernel-bedingt). Es werden Korrekturen angewendet; sind die Werte trotzdem falsch, bitte einen Fehlerbericht senden."
 
+#: src/widgets/tips-dialog.vala:255
 msgid "Nintendo Switch Pro"
 msgstr "Nintendo Switch Pro"
 
+#. LED Effects
+#: src/widgets/tips-dialog.vala:290
 msgid "Light it up"
 msgstr "Licht an"
 
+#: src/widgets/tips-dialog.vala:291
 msgid "Static Mode"
 msgstr "Statischer Modus"
 
+#: src/widgets/tips-dialog.vala:292
 msgid "Dynamic Mode"
 msgstr "Dynamischer Modus"
 
+#: src/widgets/tips-dialog.vala:293
 msgid "Brightness Adjustment"
 msgstr "Helligkeit einstellen"
 
+#: src/widgets/tips-dialog.vala:294
 msgid "Player LEDs (DualSense)"
 msgstr "Spieler-LEDs (DualSense)"
 
+#: src/widgets/tips-dialog.vala:297
 msgid "Only for DualShock 4 and DualSense. Two modes: Static (fixed color) and Dynamic (moving effects)."
 msgstr "Nur für DualShock 4 und DualSense. Zwei Modi: Statisch (feste Farbe) und Dynamisch (bewegte Effekte)."
 
+#: src/widgets/tips-dialog.vala:298
 msgid "Pick any color. The LED is written only once, so other apps (Steam, OpenRGB) may overwrite it. Turn on <b>Reapply LED</b> to fight back and keep your color."
 msgstr "Beliebige Farbe wählen. Die LED wird nur einmal gesetzt, andere Programme (Steam, OpenRGB) können sie überschreiben. Mit <b>LED erneut anwenden</b> bleibt deine Farbe erhalten."
 
+#: src/widgets/tips-dialog.vala:299
 msgid "Choose from 8 effects. Depending on the effect, you can set a base color and speed. High speed = more battery drain over Bluetooth."
 msgstr "8 Effekte stehen zur Auswahl. Je nach Effekt lassen sich Grundfarbe und Geschwindigkeit einstellen. Hohe Geschwindigkeit verbraucht über Bluetooth mehr Akku."
 
+#: src/widgets/tips-dialog.vala:300
 msgid "Brightness affects both static and dynamic modes. Lower brightness in dynamic mode reduces effect resolution."
 msgstr "Die Helligkeit gilt für statischen und dynamischen Modus. Geringere Helligkeit verringert im dynamischen Modus die Effektauflösung."
 
+#: src/widgets/tips-dialog.vala:301
 msgid "DualSense has small player indicator LEDs (0–4). Set which number lights up."
 msgstr "Der DualSense hat kleine Spieler-LEDs (0–4). Hier wählst du, welche Nummer leuchtet."
 
+#: src/widgets/tips-dialog.vala:303
 msgid "LED Effects"
 msgstr "LED-Effekte"
 
+#. Specific Effects
+#: src/widgets/tips-dialog.vala:307
 msgid "Breathing, Pulse and Blink"
 msgstr "Atmen, Puls und Blinken"
 
+#: src/widgets/tips-dialog.vala:308
 msgid "Rainbow and Wave"
 msgstr "Regenbogen und Welle"
 
+#: src/widgets/tips-dialog.vala:314
 msgid "Oscillate your base color — speed adjustable."
 msgstr "Lässt die Grundfarbe pulsieren – Geschwindigkeit einstellbar."
 
+#: src/widgets/tips-dialog.vala:315
 msgid "Rainbow cycles through the spectrum. Wave alternates between cyan, yellow, and magenta — no base color used."
 msgstr "Regenbogen durchläuft das Farbspektrum. Welle wechselt zwischen Cyan, Gelb und Magenta – ohne Grundfarbe."
 
+#: src/widgets/tips-dialog.vala:316
 msgid "LED shows battery level: green = full, yellow = medium, red = low."
 msgstr "Die LED zeigt den Akkustand: grün = voll, gelb = mittel, rot = niedrig."
 
+#: src/widgets/tips-dialog.vala:317
 msgid "LED changes color based on how hard you pull L2/R2."
 msgstr "Die LED ändert die Farbe je nachdem, wie stark L2/R2 gedrückt wird."
 
+#: src/widgets/tips-dialog.vala:318
 msgid "Color reacts to button presses."
 msgstr "Die Farbe reagiert auf Tastendrücke."
 
+#: src/widgets/tips-dialog.vala:320
 msgid "Specific Effects"
 msgstr "Besondere Effekte"
 
-msgid "Support the DSTX Project"
-msgstr "DSTX-Projekt unterstützen"
-
-msgid "Donations"
-msgstr "Spenden"
-
-msgid "Contribute"
-msgstr "Mitmachen"
-
-msgid "DSTX runs on love and late nights. Any donation — big or small — helps pay the bills and fuel development."
-msgstr "DSTX entsteht mit Leidenschaft und durchwachten Nächten. Jede Spende – groß oder klein – hilft bei den Kosten und der Weiterentwicklung."
-
-msgid "Donation Platforms"
-msgstr "Spendenplattformen"
-
-msgid "Buy us a coffee"
-msgstr "Spendier uns einen Kaffee"
-
-msgid "Donate on Ko-fi"
-msgstr "Auf Ko-fi spenden"
-
-msgid "One-time or recurring donation"
-msgstr "Einmalige oder regelmäßige Spende"
-
-msgid "Donate on PayPal"
-msgstr "Per PayPal spenden"
-
-msgid "Support via GitHub"
-msgstr "Über GitHub unterstützen"
-
-msgid "GitHub Sponsors"
-msgstr "GitHub Sponsors"
-
-msgid "Thank you for being part of this journey! 💜"
-msgstr "Danke, dass du dabei bist! 💜"
-
-msgid "PIX (Brazil)"
-msgstr "PIX (Brasilien)"
-
-msgid "Key: dstx@dstxapp.org"
-msgstr "Schlüssel: dstx@dstxapp.org"
-
-msgid "Copy Key"
-msgstr "Schlüssel kopieren"
-
-msgid "Key copied!"
-msgstr "Schlüssel kopiert!"
-
-msgid "The PIX key has been copied to the clipboard."
-msgstr "Der PIX-Schlüssel wurde in die Zwischenablage kopiert."
-
-msgid "Error opening link: %s"
-msgstr "Link konnte nicht geöffnet werden: %s"
-
-msgid "Error creating launcher: %s"
-msgstr "Starter konnte nicht erstellt werden: %s"
-
+#: src/widgets/update-dialog.vala:45
 msgid "  "
 msgstr "  "
 
+#: src/widgets/update-dialog.vala:71
 msgid "Update Now"
 msgstr "Jetzt aktualisieren"
 
+#: src/widgets/update-dialog.vala:84
 msgid ""
 "A new version of DSTX system components is available.\n"
 "\n"
@@ -842,9 +1126,13 @@ msgstr ""
 "Eine neue Version der Systemkomponenten ist verfügbar.\n"
 "\n"
 
+#: src/widgets/update-dialog.vala:85
+#, c-format
 msgid "Current version: %s\n"
 msgstr "Aktuelle Version: %s\n"
 
+#: src/widgets/update-dialog.vala:86
+#, c-format
 msgid ""
 "New version: %s\n"
 "\n"
@@ -852,12 +1140,15 @@ msgstr ""
 "Neue Version: %s\n"
 "\n"
 
+#: src/widgets/update-dialog.vala:87
 msgid "This operation requires administrative privileges."
 msgstr "Dieser Vorgang erfordert Administratorrechte."
 
+#: src/widgets/update-dialog.vala:127
 msgid "Removing old components..."
 msgstr "Alte Komponenten werden entfernt …"
 
+#: src/widgets/update-dialog.vala:135
 msgid ""
 "Update completed successfully!\n"
 "Please restart the application."
@@ -865,364 +1156,383 @@ msgstr ""
 "Aktualisierung abgeschlossen!\n"
 "Bitte die Anwendung neu starten."
 
+#: src/widgets/update-dialog.vala:147
 msgid "Update failed. Please check terminal for details."
 msgstr "Aktualisierung fehlgeschlagen. Details stehen im Terminal."
 
+#: src/widgets/keybinds-dialog.vala:74
 msgid "None"
 msgstr "Keine"
 
+#: src/widgets/keybinds-dialog.vala:77
 msgid "Select"
 msgstr "Auswählen"
 
+#: src/widgets/keybinds-dialog.vala:77
 msgid "Home"
 msgstr "Home"
 
+#: src/widgets/keybinds-dialog.vala:77
 msgid "Touchpad"
 msgstr "Touchpad"
 
+#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:146
+#: src/widgets/keybinds-dialog.vala:167 src/widgets/keybinds-dialog.vala:188
 msgid "D-Pad Up"
 msgstr "Steuerkreuz oben"
 
+#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:147
+#: src/widgets/keybinds-dialog.vala:168 src/widgets/keybinds-dialog.vala:189
 msgid "D-Pad Down"
 msgstr "Steuerkreuz unten"
 
+#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:148
+#: src/widgets/keybinds-dialog.vala:169 src/widgets/keybinds-dialog.vala:190
 msgid "D-Pad Left"
 msgstr "Steuerkreuz links"
 
+#: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:149
+#: src/widgets/keybinds-dialog.vala:170 src/widgets/keybinds-dialog.vala:191
 msgid "D-Pad Right"
 msgstr "Steuerkreuz rechts"
 
+#: src/widgets/keybinds-dialog.vala:84
 msgid "Keybinds Configuration"
 msgstr "Tastenbelegung"
 
+#. Reset button (left)
+#: src/widgets/keybinds-dialog.vala:204
 msgid "Reset to Default"
 msgstr "Auf Standard zurücksetzen"
 
+#. Create the toggle group
+#. Xbox Layout button
+#: src/widgets/keybinds-dialog.vala:234
 msgid "Xbox Layout"
 msgstr "Xbox-Layout"
 
+#: src/widgets/keybinds-dialog.vala:235
 msgid "Restore Xbox button layout (A/B/X/Y identity)"
 msgstr "Xbox-Tastenlayout wiederherstellen (A/B/X/Y unverändert)"
 
+#. Switch Layout button
+#: src/widgets/keybinds-dialog.vala:240
 msgid "Switch Layout"
 msgstr "Switch-Layout"
 
+#: src/widgets/keybinds-dialog.vala:241
 msgid "Enable Nintendo Switch button layout (swap A/B, X/Y)"
 msgstr "Nintendo-Switch-Tastenlayout aktivieren (A/B und X/Y vertauscht)"
 
+#: src/widgets/keybinds-dialog.vala:298
 msgid "D-Pad"
 msgstr "Steuerkreuz"
 
+#: src/widgets/keybinds-dialog.vala:301
 msgid "Start / Select"
 msgstr "Start / Select"
 
+#: src/widgets/keybinds-dialog.vala:311
 msgid "Face Buttons"
 msgstr "Aktionstasten"
 
+#: src/widgets/keybinds-dialog.vala:314 src/widgets/appearance-page.vala:172
 msgid "System"
 msgstr "System"
 
+#: src/widgets/keybinds-dialog.vala:324
 msgid "L / R"
 msgstr "L / R"
 
+#: src/widgets/keybinds-dialog.vala:464
+#, c-format
 msgid "Failed to apply layout: %s"
 msgstr "Layout konnte nicht angewendet werden: %s"
 
+#: src/widgets/keybinds-dialog.vala:498
+#, c-format
 msgid "Failed to load keymap: %s"
 msgstr "Tastenbelegung konnte nicht geladen werden: %s"
 
+#: src/widgets/keybinds-dialog.vala:508
 msgid "Keybind applied"
 msgstr "Tastenbelegung angewendet"
 
+#. After changing a keybind, do NOT update layout_mode.
+#. Only keep the toggle group synchronized with the current layout_mode.
+#. layout_mode only changes by explicit user action on the toggle.
+#. (no call to update_layout_toggle_from_controller is needed here)
+#: src/widgets/keybinds-dialog.vala:514
+#, c-format
 msgid "Failed to set keybind: %s"
 msgstr "Tastenbelegung konnte nicht gesetzt werden: %s"
 
+#: src/widgets/keybinds-dialog.vala:521
 msgid "Reset Keybinds"
 msgstr "Tastenbelegung zurücksetzen"
 
+#: src/widgets/keybinds-dialog.vala:522
 msgid "Are you sure you want to reset all keybinds to default?"
 msgstr "Soll die gesamte Tastenbelegung auf den Standard zurückgesetzt werden?"
 
+#: src/widgets/keybinds-dialog.vala:525
 msgid "Reset"
 msgstr "Zurücksetzen"
 
+#: src/widgets/keybinds-dialog.vala:532
 msgid "Keybinds reset to default"
 msgstr "Tastenbelegung auf Standard zurückgesetzt"
 
+#: src/widgets/keybinds-dialog.vala:540
+#, c-format
 msgid "Failed to reset keybinds: %s"
 msgstr "Tastenbelegung konnte nicht zurückgesetzt werden: %s"
 
+#: src/widgets/keybinds-dialog.vala:549 src/widgets/profiles-dialog.vala:317
 msgid "Info"
 msgstr "Info"
 
+#: src/widgets/keybinds-dialog.vala:556
 msgid "Error"
 msgstr "Fehler"
 
+#: src/widgets/profiles-dialog.vala:48
 msgid "Profile Manager"
 msgstr "Profilverwaltung"
 
+#: src/widgets/profiles-dialog.vala:73
 msgid "Create new profile"
 msgstr "Neues Profil erstellen"
 
+#. Group for profile creation (initially hidden)
+#: src/widgets/profiles-dialog.vala:93
 msgid "New Profile"
 msgstr "Neues Profil"
 
+#: src/widgets/profiles-dialog.vala:98
 msgid "Profile Name"
 msgstr "Profilname"
 
+#: src/widgets/profiles-dialog.vala:107
 msgid "Save"
 msgstr "Speichern"
 
+#. Set the "Save" button as the window's default widget
+#. List of saved profiles
+#: src/widgets/profiles-dialog.vala:121
 msgid "Saved Profiles"
 msgstr "Gespeicherte Profile"
 
+#: src/widgets/profiles-dialog.vala:159
 msgid "Please enter a profile name"
 msgstr "Bitte einen Profilnamen eingeben"
 
+#: src/widgets/profiles-dialog.vala:165
+#, c-format
 msgid "Profile '%s' created successfully"
 msgstr "Profil „%s“ wurde erstellt"
 
+#: src/widgets/profiles-dialog.vala:173
+#, c-format
 msgid "Failed to create profile: %s"
 msgstr "Profil konnte nicht erstellt werden: %s"
 
+#: src/widgets/profiles-dialog.vala:206
 msgid "Load"
 msgstr "Laden"
 
+#: src/widgets/profiles-dialog.vala:216
 msgid "Overwrite this profile with current settings"
 msgstr "Dieses Profil mit den aktuellen Einstellungen überschreiben"
 
+#: src/widgets/profiles-dialog.vala:226
 msgid "Delete this profile"
 msgstr "Dieses Profil löschen"
 
+#: src/widgets/profiles-dialog.vala:242
+#, c-format
 msgid "Failed to load profiles: %s"
 msgstr "Profile konnten nicht geladen werden: %s"
 
+#: src/widgets/profiles-dialog.vala:253
+#, c-format
 msgid "Profile '%s' loaded successfully"
 msgstr "Profil „%s“ wurde geladen"
 
+#: src/widgets/profiles-dialog.vala:256
+#, c-format
 msgid "Failed to load profile: %s"
 msgstr "Profil konnte nicht geladen werden: %s"
 
+#: src/widgets/profiles-dialog.vala:267
+#, c-format
 msgid "Profile '%s' saved (overwritten)"
 msgstr "Profil „%s“ gespeichert (überschrieben)"
 
+#: src/widgets/profiles-dialog.vala:273
+#, c-format
 msgid "Failed to save profile: %s"
 msgstr "Profil konnte nicht gespeichert werden: %s"
 
+#: src/widgets/profiles-dialog.vala:284
 msgid "Confirm Deletion"
 msgstr "Löschen bestätigen"
 
+#: src/widgets/profiles-dialog.vala:285
+#, c-format
 msgid "Are you sure you want to delete the profile '%s'?"
 msgstr "Soll das Profil „%s“ wirklich gelöscht werden?"
 
+#: src/widgets/profiles-dialog.vala:288
 msgid "Delete"
 msgstr "Löschen"
 
+#: src/widgets/profiles-dialog.vala:300
+#, c-format
 msgid "Profile '%s' deleted"
 msgstr "Profil „%s“ gelöscht"
 
+#: src/widgets/profiles-dialog.vala:306
+#, c-format
 msgid "Failed to delete profile: %s"
 msgstr "Profil konnte nicht gelöscht werden: %s"
 
+#: src/widgets/appearance-page.vala:99 src/widgets/appearance-page.vala:337
+#: src/widgets/appearance-page.vala:359
 msgid "Light"
 msgstr "Hell"
 
+#. ===== SECTION 1: THEME MODE =====
+#: src/widgets/appearance-page.vala:167
 msgid "Theme Mode"
 msgstr "Farbschema"
 
+#: src/widgets/appearance-page.vala:168
 msgid "System, light, dark, or something completely custom."
 msgstr "System, hell, dunkel oder ganz individuell."
 
+#: src/widgets/appearance-page.vala:171
 msgid "Mode"
 msgstr "Modus"
 
+#: src/widgets/appearance-page.vala:172
 msgid "Light (System)"
 msgstr "Hell (System)"
 
+#: src/widgets/appearance-page.vala:172
 msgid "Dark (System)"
 msgstr "Dunkel (System)"
 
+#: src/widgets/appearance-page.vala:172
 msgid "Custom (DSTX)"
 msgstr "Benutzerdefiniert"
 
+#. ===== SECTION 2: ACCENT COLOR (ONLY IN CUSTOM MODE) =====
+#: src/widgets/appearance-page.vala:193
 msgid "Accent Color"
 msgstr "Akzentfarbe"
 
+#: src/widgets/appearance-page.vala:194
 msgid "Highlight color for buttons, sliders, and switches."
 msgstr "Hervorhebungsfarbe für Schaltflächen, Regler und Schalter."
 
+#. ===== SECTION 3: DSTX BASE THEMES =====
+#: src/widgets/appearance-page.vala:215
 msgid "The Basics"
 msgstr "Die Grundlagen"
 
+#: src/widgets/appearance-page.vala:216
 msgid "DSTX's own light and dark themes."
 msgstr "Eigene helle und dunkle Farbschemata."
 
+#. ===== SECTION 4: LIGHT THEMES =====
+#: src/widgets/appearance-page.vala:236
 msgid "Light Themes"
 msgstr "Helle Farbschemata"
 
+#: src/widgets/appearance-page.vala:237
 msgid "The lighter side of DSTX. Perfect for well‑lit rooms."
 msgstr "Die helle Seite. Ideal für gut beleuchtete Räume."
 
+#. ===== SECTION 5: DARK THEMES =====
+#: src/widgets/appearance-page.vala:257
 msgid "Dark Themes"
 msgstr "Dunkle Farbschemata"
 
+#: src/widgets/appearance-page.vala:258
 msgid "Go dark. Easy on the eyes, heavy on the style."
 msgstr "Dunkel und augenschonend."
 
+#. ===== SECTION 6: USER THEMES =====
+#: src/widgets/appearance-page.vala:278
 msgid "Community Themes"
 msgstr "Community-Farbschemata"
 
+#: src/widgets/appearance-page.vala:279
 msgid "From the community, with love. Try out these user‑made themes."
 msgstr "Von der Community erstellte Farbschemata."
 
+#: src/widgets/appearance-page.vala:355
 msgid "Dark"
 msgstr "Dunkel"
 
+#: src/widgets/appearance-page.vala:789
+#, c-format
 msgid "Error removing hover: %s"
 msgstr "Fehler beim Entfernen des Hover-Stils: %s"
 
+#: src/widgets/appearance-page.vala:934
+#, c-format
 msgid "Error applying theme border: %s"
 msgstr "Fehler beim Anwenden des Rahmens: %s"
 
+#: src/widgets/color-picker-dialog.vala:50
+#: src/widgets/color-picker-dialog.vala:77
 msgid "Select Color"
 msgstr "Farbe auswählen"
 
+#: src/widgets/color-picker-dialog.vala:86
 msgid "Apply"
 msgstr "Anwenden"
 
+#: src/widgets/color-picker-widget.vala:149
 msgid "#RRGGBB"
 msgstr "#RRGGBB"
 
+#: src/widgets/color-picker-widget.vala:196
 msgid "Clear all recent colors"
 msgstr "Alle zuletzt verwendeten Farben löschen"
 
+#: src/widgets/color-picker-widget.vala:288
 msgid "Recent Colors"
 msgstr "Zuletzt verwendete Farben"
 
+#. RGB GROUP
+#: src/widgets/color-picker-widget.vala:310
 msgid "Red"
 msgstr "Rot"
 
+#: src/widgets/color-picker-widget.vala:311
 msgid "Green"
 msgstr "Grün"
 
+#: src/widgets/color-picker-widget.vala:312
 msgid "Blue"
 msgstr "Blau"
 
+#. SATURATION GROUP
+#: src/widgets/color-picker-widget.vala:323
 msgid "Saturation"
 msgstr "Sättigung"
 
+#: src/widgets/color-picker-widget.vala:379
 msgid "No recent colors"
 msgstr "Keine zuletzt verwendeten Farben"
 
+#: data/dstx-gui.desktop.in:2
 msgid "WinDoesNot Controller"
 msgstr "WinDoesNot Controller"
 
+#: data/dstx-gui.desktop.in:4
 msgid "Game controller manager and emulator"
 msgstr "Verwaltung und Emulation für Gamecontroller"
-
-#: src/window.vala:149 src/window.vala:661 src/window.vala:734
-msgid "Connected"
-msgstr "Verbunden"
-
-#: src/window.vala:190
-msgid "All controllers"
-msgstr "Alle Controller"
-
-#: src/window.vala:397 src/window.vala:502
-msgid "Controller test"
-msgstr "Controller-Test"
-
-#: src/window.vala:642
-msgid "Disconnected"
-msgstr "Getrennt"
-
-#: src/window.vala:658
-msgid "Controller"
-msgstr "Controller"
-
-#: src/window.vala:664
-msgid "Inputs"
-msgstr "Eingaben"
-
-#: src/window.vala:667 src/managers/settings-ui-builder.vala:118
-#: src/widgets/tips-dialog.vala:309
-msgid "Battery"
-msgstr "Akku"
-
-#: src/window.vala:672
-msgid "Actions"
-msgstr "Aktionen"
-
-#: src/window.vala:674
-msgid "Rumble test"
-msgstr "Vibrationstest"
-
-#: src/window.vala:675
-msgid "Vibrates the controller briefly"
-msgstr "Lässt den Controller kurz vibrieren"
-
-#: src/window.vala:676
-msgid "Test"
-msgstr "Testen"
-
-#: src/window.vala:682 src/window.vala:684
-msgid "Disconnect"
-msgstr "Trennen"
-
-#: src/window.vala:683
-msgid "Disconnects the Bluetooth connection"
-msgstr "Trennt die Bluetooth-Verbindung"
-
-#: src/window.vala:690
-msgid "Remapping and emulation"
-msgstr "Tastenbelegung und Emulation"
-
-#: src/window.vala:691
-msgid "Only available for DualShock 4, DualSense and Switch Pro controllers."
-msgstr "Nur für DualShock 4, DualSense und Switch-Pro-Controller verfügbar."
-
-#: src/window.vala:696
-msgid "Application"
-msgstr "Anwendung"
-
-#~ msgid "Retry service"
-#~ msgstr "Dienst erneut prüfen"
-
-#~ msgid "Controller settings"
-#~ msgstr "Controller-Einstellungen"
-
-#~ msgid "No controller connected"
-#~ msgstr "Kein Controller verbunden"
-
-#~ msgid "Controller detected; input access is unavailable"
-#~ msgstr "Controller erkannt, aber Zugriff auf die Eingaben nicht möglich"
-
-#~ msgid "Pressed buttons"
-#~ msgstr "Gedrückte Tasten"
-
-#~ msgid "Axes"
-#~ msgstr "Achsen"
-
-#~ msgid "Generic layout; labels may differ by controller."
-#~ msgstr "Allgemeine Darstellung; die Beschriftung kann je nach Controller abweichen."
-
-#~ msgid "Input monitoring"
-#~ msgstr "Eingabeüberwachung"
-
-#~ msgid "Live buttons, sticks, triggers and directional pad"
-#~ msgstr "Live-Anzeige von Tasten, Sticks, Triggern und Steuerkreuz"
-
-#~ msgid "Not yet available for this controller. Layout and labels are generic and may differ."
-#~ msgstr "Für diesen Controller noch nicht verfügbar. Layout und Beschriftung sind allgemein gehalten und können abweichen."
-
-#~ msgid "%u buttons, %u axes"
-#~ msgstr "%u Tasten, %u Achsen"
-
-#~ msgid "Unknown"
-#~ msgstr "Unbekannt"
-
-#~ msgid "Not supported by this controller"
-#~ msgstr "Von diesem Controller nicht unterstützt"
-
-#~ msgid "The action failed"
-#~ msgstr "Die Aktion ist fehlgeschlagen"

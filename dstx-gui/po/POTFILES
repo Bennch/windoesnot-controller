@@ -7,7 +7,6 @@ src/managers/app-state-manager.vala
 src/managers/controller-manager.vala
 src/widgets/controller-card.vala
 src/widgets/tips-dialog.vala
-src/widgets/donations-dialog.vala
 src/widgets/about-dialog.vala
 src/widgets/update-dialog.vala
 src/widgets/keybinds-dialog.vala

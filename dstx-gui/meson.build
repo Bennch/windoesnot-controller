@@ -130,7 +130,6 @@ vala_sources = files(
     'src/widgets/keybinds-dialog.vala',
     'src/widgets/about-dialog.vala',
     'src/widgets/update-dialog.vala',
-    'src/widgets/donations-dialog.vala',
     'src/widgets/tips-dialog.vala',
     'src/widgets/appearance-page.vala',
     'src/widgets/profiles-dialog.vala',
@@ -227,19 +226,7 @@ install_data('data/icons/brush-monitor-symbolic.svg',
     install_dir: icondir_symbolic,
 )
 
-install_data('data/icons/kofi-symbolic.svg',
-    install_dir: icondir_symbolic,
-)
-
-install_data('data/icons/paypal-symbolic.svg',
-    install_dir: icondir_symbolic,
-)
-
 install_data('data/icons/github-symbolic.svg',
-    install_dir: icondir_symbolic,
-)
-
-install_data('data/icons/pix-symbolic.svg',
     install_dir: icondir_symbolic,
 )
 

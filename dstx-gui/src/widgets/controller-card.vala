@@ -33,6 +33,7 @@ namespace Dstx.Widgets {
         private Gtk.Label connection_label;
         private Gtk.Label emulation_label;
         private Gtk.Label battery_label;
+        private Gtk.Box battery_container;
         private Gtk.DrawingArea battery_drawing_area;
         
         private Controller _controller;
@@ -110,7 +111,7 @@ namespace Dstx.Widgets {
             emulation_label.add_css_class("caption");
             info_box.append(emulation_label);
             
-            var battery_container = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
+            battery_container = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
             battery_container.halign = Gtk.Align.START;
             
             battery_drawing_area = new Gtk.DrawingArea();
@@ -248,7 +249,10 @@ namespace Dstx.Widgets {
                 default: icon_name = "input-gaming-symbolic"; break;
             }
             type_icon.set_from_icon_name(icon_name);
-            name_label.label = _controller.controller_type.to_string();
+            bool generic = _controller.controller_type == ControllerType.GENERIC;
+            name_label.label = (generic && _controller.product_name != "") ? _controller.product_name : _controller.controller_type.to_string();
+            // Generic pads report no battery level.
+            battery_container.visible = !generic;
         }
         
         private void update_connection_label() {

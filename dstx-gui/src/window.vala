@@ -328,6 +328,12 @@ namespace Dstx {
             state_manager.transition_complete.connect(on_state_transition);
             state_manager.controllers_ready.connect(on_controllers_ready);
             controller_manager.controller_selected.connect(on_controller_selected);
+            controller_manager.controller_reselected.connect((controller) => {
+                if (!showing_generic) return;
+                on_controller_selected(controller);
+                if (profiles_button != null) profiles_button.visible = true;
+                if (keybinds_button != null) keybinds_button.visible = true;
+            });
             controller_manager.controllers_list_changed.connect(on_list_changed);
             controller_manager.controller_updated.connect(on_controller_updated);
             controller_manager.controller_added.connect(on_controller_added);
@@ -372,13 +378,6 @@ namespace Dstx {
             });
             group.add_action(tips);
 
-            var donate = new GLib.SimpleAction("donate", null);
-            donate.activate.connect(() => {
-                var dialog = new DonationsDialog(this);
-                dialog.present(this);
-            });
-            group.add_action(donate);
-
             var about = new GLib.SimpleAction("about", null);
             about.activate.connect(() => {
                 var dialog = Dstx.Widgets.AboutDialog.create();
@@ -397,7 +396,6 @@ namespace Dstx {
             section.append(_("Controller test"), "win.controller-test");
             section.append(_("Preferences"), "win.preferences");
             section.append(_("Tips"), "win.tips");
-            section.append(_("Donate ❤️"), "win.donate");
             menu.append_section(null, section);
 
             section = new GLib.Menu();
@@ -811,13 +809,13 @@ namespace Dstx {
             }
         }
 
-        private Gtk.Widget create_info_box(ControllerViewModel view_model, string display_name) {
+        private Gtk.Widget create_info_box(ControllerViewModel view_model, string display_name, bool show_battery = true) {
             var box = new Gtk.Box(Gtk.Orientation.VERTICAL, 6);
             box.set_halign(Gtk.Align.CENTER);
             box.set_margin_top(12);
 
             var name_label = new Gtk.Label(null);
-            name_label.set_markup("<span font='16' weight='bold'>%s</span>".printf(display_name));
+            name_label.set_markup("<span font='16' weight='bold'>%s</span>".printf(Markup.escape_text(display_name)));
             name_label.set_halign(Gtk.Align.CENTER);
             box.append(name_label);
 
@@ -833,8 +831,11 @@ namespace Dstx {
             var connection_label = new Gtk.Label(view_model.is_bluetooth ? _("Bluetooth") : _("USB"));
             connection_label.add_css_class("caption");
 
-            info_row.append(battery_icon);
-            info_row.append(battery_label);
+            // Generic pads report no battery level; do not show a made-up 100 %.
+            if (show_battery) {
+                info_row.append(battery_icon);
+                info_row.append(battery_label);
+            }
             info_row.append(connection_icon);
             info_row.append(connection_label);
             box.append(info_row);
@@ -912,7 +913,9 @@ namespace Dstx {
             container_box.set_vexpand(true);
             container_box.append(clamp);
 
-            var info_box = create_info_box(view_model, controller_widget.controller_display_name);
+            bool is_generic = controller.controller_type == ControllerType.GENERIC;
+            string shown_name = (is_generic && controller.product_name != "") ? controller.product_name : controller_widget.controller_display_name;
+            var info_box = create_info_box(view_model, shown_name, !is_generic);
             container_box.append(info_box);
 
             controller_center_container.set_center_widget(container_box);
