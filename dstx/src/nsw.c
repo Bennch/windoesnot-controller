@@ -54,6 +54,7 @@
 // ========================================================================
 // CONSTANTS
 // ========================================================================
+#define PADMAP_MAX                    64
 #define NSW_INOTIFY_BUFFER_SIZE     4096
 #define NSW_MAX_EFFECTS              16
 #define NSW_FF_GAIN               0xFFFF
@@ -122,6 +123,20 @@ typedef struct {
     int32_t abs_min[ABS_CNT];
     int32_t abs_max[ABS_CNT];
     bool grabbed;                    // EVIOCGRAB active (exclusive access)
+
+    // ----- Per-device mapping table ("padmap", see padmap_parse) -----
+    uint16_t vid, pid;               // USB ids, name of the stored map file
+    bool has_map;                    // a mapping table replaces the built-in defaults
+    int nmap;
+    struct {
+        uint8_t kind;                // 1 = EV_KEY code, 2 = half of an axis acting as button
+        uint16_t code;
+        int8_t dir;                  // kind 2: +1 / -1 side of the axis
+        uint8_t phy;                 // target PHY_BTN_*
+    } map[PADMAP_MAX];
+    bool ax_inv[6];                  // axis roles lx ly rx ry lt rt: reversed direction
+    int32_t abs_rest[ABS_CNT];       // resting value of every axis (read at init)
+    int8_t abs_active[ABS_CNT];      // raw-event reporting: side currently deflected
 } nsw_context_t;
 
 // Global context (one per slot) - COMPLETELY PRIVATE TO THIS FILE
@@ -430,6 +445,7 @@ static void generic_probe_axes(nsw_context_t *ctx, int fd)
         if (ioctl(fd, EVIOCGABS(code), &info) == 0) {
             ctx->abs_min[code] = info.minimum;
             ctx->abs_max[code] = info.maximum;
+            ctx->abs_rest[code] = info.value;
         }
     }
 
@@ -451,6 +467,213 @@ static void generic_probe_axes(nsw_context_t *ctx, int fd)
     }
     syslog(LOG_INFO, "GENERIC: axes LX=%d LY=%d RX=%d RY=%d LT=%d RT=%d",
            ctx->ax_lx, ctx->ax_ly, ctx->ax_rx, ctx->ax_ry, ctx->ax_lt, ctx->ax_rt);
+}
+
+// ------------------------------------------------------------------------
+// PER-DEVICE MAPPING TABLE ("padmap", WinDoesNot extension)
+//
+// Text format, one entry per line (# starts a comment):
+//   key  <evdev code> <phy>              button -> PHY_BTN_* index
+//   abs  <abs code> <+1|-1> <phy>        one side of an axis acts as a button (hats, ...)
+//   axis <abs code> <lx|ly|rx|ry|lt|rt> [inv]   analog stick / trigger role
+// Stored per vendor/product in <base>/padmaps/VVVV_PPPP.map.
+// ------------------------------------------------------------------------
+#ifdef DSTX_BASE_DIR
+#define PADMAP_BASE DSTX_BASE_DIR
+#else
+#define PADMAP_BASE "/etc/dstx"
+#endif
+
+static const char *const padmap_roles[6] = { "lx", "ly", "rx", "ry", "lt", "rt" };
+
+static void padmap_file(const nsw_context_t *ctx, char *out, size_t n)
+{
+    snprintf(out, n, PADMAP_BASE "/padmaps/%04x_%04x.map", ctx->vid, ctx->pid);
+}
+
+static void raw_publish(controller_t *slot, uint8_t kind, uint16_t code, uint8_t dir)
+{
+    atomic_store(&slot->raw_code, code);
+    atomic_store(&slot->raw_kind, kind);
+    atomic_store(&slot->raw_dir, dir);
+    atomic_fetch_add(&slot->raw_seq, 1);
+}
+
+/** Reports the side of an axis once it leaves its rest position (for the wizard). */
+static void generic_report_abs(nsw_context_t *ctx, controller_t *slot, const struct input_event *ev)
+{
+    int c = ev->code;
+    if (c < 0 || c >= ABS_CNT) return;
+    int32_t range = ctx->abs_max[c] - ctx->abs_min[c];
+    if (range <= 0) return;
+    int32_t d = ev->value - ctx->abs_rest[c];
+    int32_t ad = d < 0 ? -d : d;
+    int8_t act = ctx->abs_active[c];
+    if (act == 0) {
+        if ((int64_t)ad * 5 > (int64_t)range * 2) {          // beyond 40 % of the range
+            act = d > 0 ? 1 : -1;
+            raw_publish(slot, 2, (uint16_t)c, act > 0 ? 1 : 2);
+        }
+    } else if ((int64_t)ad * 5 < range) {                     // back below 20 %
+        act = 0;
+    }
+    ctx->abs_active[c] = act;
+}
+
+static void padmap_set_phy(nsw_context_t *ctx, controller_t *slot, uint8_t phy, int pressed)
+{
+    ctx->phy_raw[phy] = pressed ? 1 : 0;
+    if (phy == PHY_BTN_L2) slot->LT = pressed ? 255 : 0;
+    else if (phy == PHY_BTN_R2) slot->RT = pressed ? 255 : 0;
+}
+
+static void padmap_key(nsw_context_t *ctx, controller_t *slot, int code, int value)
+{
+    if (value > 1) return;                                    // ignore auto-repeat
+    for (int i = 0; i < ctx->nmap; i++)
+        if (ctx->map[i].kind == 1 && ctx->map[i].code == code)
+            padmap_set_phy(ctx, slot, ctx->map[i].phy, value);
+}
+
+static void padmap_abs(nsw_context_t *ctx, controller_t *slot, const struct input_event *ev)
+{
+    int c = ev->code;
+    if (c < 0 || c >= ABS_CNT) return;
+    int32_t range = ctx->abs_max[c] - ctx->abs_min[c];
+    for (int i = 0; i < ctx->nmap && range > 0; i++) {
+        if (ctx->map[i].kind != 2 || ctx->map[i].code != c) continue;
+        int64_t d = (int64_t)ev->value - ctx->abs_rest[c];
+        if (ctx->map[i].dir < 0) d = -d;
+        padmap_set_phy(ctx, slot, ctx->map[i].phy, d * 5 > (int64_t)range * 2);
+    }
+    int16_t st = 0;
+    uint8_t tr = 0;
+    if (c == ctx->ax_lx || c == ctx->ax_ly || c == ctx->ax_rx || c == ctx->ax_ry) {
+        st = generic_scale_stick(ctx, c, ev->value);
+        if (c == ctx->ax_lx) { ctx->lx = ctx->ax_inv[0] ? clamp_axis(-(int32_t)st) : st; }
+        if (c == ctx->ax_ly) { ctx->ly = ctx->ax_inv[1] ? clamp_axis(-(int32_t)st) : st; }
+        if (c == ctx->ax_rx) { ctx->rx = ctx->ax_inv[2] ? clamp_axis(-(int32_t)st) : st; }
+        if (c == ctx->ax_ry) { ctx->ry = ctx->ax_inv[3] ? clamp_axis(-(int32_t)st) : st; }
+    }
+    if (c == ctx->ax_lt) {
+        tr = generic_scale_trigger(ctx, c, ev->value);
+        if (ctx->ax_inv[4]) tr = 255 - tr;
+        slot->LT = tr;
+        ctx->phy_raw[PHY_BTN_L2] = (tr > 77);
+    }
+    if (c == ctx->ax_rt) {
+        tr = generic_scale_trigger(ctx, c, ev->value);
+        if (ctx->ax_inv[5]) tr = 255 - tr;
+        slot->RT = tr;
+        ctx->phy_raw[PHY_BTN_R2] = (tr > 77);
+    }
+}
+
+/** Parses a table; on success it replaces the active mapping. */
+static bool padmap_parse(nsw_context_t *ctx, const char *text)
+{
+    typeof(ctx->map) map;
+    int nmap = 0;
+    int axc[6] = { -1, -1, -1, -1, -1, -1 };
+    bool inv[6] = { false };
+    char *copy = strdup(text);
+    if (!copy) return false;
+    bool ok = true;
+    char *save = NULL;
+    for (char *line = strtok_r(copy, "\n", &save); line && ok; line = strtok_r(NULL, "\n", &save)) {
+        while (*line == ' ' || *line == '\t') line++;
+        if (*line == '#' || *line == '\0') continue;
+        int a, b, c;
+        char role[8], flag[8];
+        flag[0] = '\0';
+        if (sscanf(line, "key %d %d", &a, &b) == 2) {
+            if (a < 0 || a > KEY_MAX || b < 0 || b >= PHY_BTN_COUNT || nmap >= PADMAP_MAX) { ok = false; break; }
+            map[nmap].kind = 1; map[nmap].code = a; map[nmap].dir = 0; map[nmap].phy = b; nmap++;
+        } else if (sscanf(line, "abs %d %d %d", &a, &b, &c) == 3) {
+            if (a < 0 || a >= ABS_CNT || (b != 1 && b != -1) || c < 0 || c >= PHY_BTN_COUNT || nmap >= PADMAP_MAX) { ok = false; break; }
+            map[nmap].kind = 2; map[nmap].code = a; map[nmap].dir = b; map[nmap].phy = c; nmap++;
+        } else if (sscanf(line, "axis %d %7s %7s", &a, role, flag) >= 2) {
+            int r = -1;
+            for (int i = 0; i < 6; i++) if (strcmp(role, padmap_roles[i]) == 0) r = i;
+            if (a < 0 || a >= ABS_CNT || r < 0) { ok = false; break; }
+            axc[r] = a;
+            inv[r] = (strcmp(flag, "inv") == 0);
+        } else {
+            ok = false;
+        }
+    }
+    free(copy);
+    if (!ok) return false;
+
+    memcpy(ctx->map, map, sizeof(map[0]) * nmap);
+    ctx->nmap = nmap;
+    ctx->ax_lx = axc[0]; ctx->ax_ly = axc[1]; ctx->ax_rx = axc[2]; ctx->ax_ry = axc[3];
+    ctx->ax_lt = axc[4]; ctx->ax_rt = axc[5];
+    memcpy(ctx->ax_inv, inv, sizeof(inv));
+    ctx->has_map = true;
+    memset(ctx->phy_raw, 0, sizeof(ctx->phy_raw));
+    ctx->lx = ctx->ly = ctx->rx = ctx->ry = 0;
+    return true;
+}
+
+static void padmap_load(nsw_context_t *ctx, controller_t *slot)
+{
+    char path[160];
+    padmap_file(ctx, path, sizeof(path));
+    FILE *f = fopen(path, "r");
+    if (!f) return;
+    char buf[sizeof(slot->padmap_text)];
+    size_t n = fread(buf, 1, sizeof(buf) - 1, f);
+    fclose(f);
+    buf[n] = '\0';
+    if (padmap_parse(ctx, buf)) {
+        memcpy(slot->padmap_text, buf, n + 1);
+        syslog(LOG_INFO, "GENERIC: Slot %d loaded pad map %s (%d entries)", ctx->slot_index, path, ctx->nmap);
+    } else {
+        syslog(LOG_WARNING, "GENERIC: Slot %d ignores invalid pad map %s", ctx->slot_index, path);
+    }
+}
+
+static void padmap_save(nsw_context_t *ctx, const char *text)
+{
+    mkdir(PADMAP_BASE, 0755);
+    mkdir(PADMAP_BASE "/padmaps", 0755);
+    char path[160];
+    padmap_file(ctx, path, sizeof(path));
+    FILE *f = fopen(path, "w");
+    if (!f) { syslog(LOG_WARNING, "GENERIC: Cannot write %s: %s", path, strerror(errno)); return; }
+    fputs(text, f);
+    fclose(f);
+}
+
+/** Applies a mapping or clear request sent by the UI (called from nsw_monitor). */
+static void padmap_poll(nsw_context_t *ctx, controller_t *slot)
+{
+    if (atomic_exchange(&slot->padmap_clear_request, false)) {
+        ctx->has_map = false;
+        ctx->nmap = 0;
+        memset(ctx->ax_inv, 0, sizeof(ctx->ax_inv));
+        memset(ctx->phy_raw, 0, sizeof(ctx->phy_raw));
+        generic_probe_axes(ctx, ctx->event_fd);
+        char path[160];
+        padmap_file(ctx, path, sizeof(path));
+        unlink(path);
+        slot->padmap_text[0] = '\0';
+        atomic_fetch_add(&slot->padmap_gen, 1);
+        syslog(LOG_INFO, "GENERIC: Slot %d pad map cleared", ctx->slot_index);
+    }
+    if (atomic_exchange(&slot->padmap_set_request, false)) {
+        char buf[sizeof(slot->padmap_text)];
+        memcpy(buf, slot->padmap_text, sizeof(buf));
+        buf[sizeof(buf) - 1] = '\0';
+        if (padmap_parse(ctx, buf)) {
+            padmap_save(ctx, buf);
+            atomic_fetch_add(&slot->padmap_gen, 1);
+            syslog(LOG_INFO, "GENERIC: Slot %d pad map applied (%d entries)", ctx->slot_index, ctx->nmap);
+        } else {
+            syslog(LOG_WARNING, "GENERIC: Slot %d rejected invalid pad map", ctx->slot_index);
+        }
+    }
 }
 
 /**
@@ -589,7 +812,16 @@ bool nsw_init(int fd, controller_t *slot)
     ctx->event_fd = event_fd;
     ctx->generic = (slot->type == TYPE_GENERIC);
     ctx->ax_lx = ctx->ax_ly = ctx->ax_rx = ctx->ax_ry = ctx->ax_lt = ctx->ax_rt = -1;
-    if (ctx->generic) generic_probe_axes(ctx, event_fd);
+    if (ctx->generic) {
+        generic_probe_axes(ctx, event_fd);
+        struct input_id gid;
+        if (ioctl(event_fd, EVIOCGID, &gid) == 0) { ctx->vid = gid.vendor; ctx->pid = gid.product; }
+        ctx->has_map = false;
+        ctx->nmap = 0;
+        memset(ctx->ax_inv, 0, sizeof(ctx->ax_inv));
+        memset(ctx->abs_active, 0, sizeof(ctx->abs_active));
+        padmap_load(ctx, slot);
+    }
     
     char proc_path[PATH_MAX];
     snprintf(proc_path, sizeof(proc_path), "/proc/self/fd/%d", event_fd);
@@ -693,6 +925,10 @@ int nsw_read_events(controller_t *slot, int ufd)
 #ifdef DSTX_DEBUG_VERBOSE
                 syslog(LOG_DEBUG, "NSW_EVENT: EV_KEY code=%d value=%d", ev.code, ev.value);
 #endif
+                if (ctx->generic) {
+                    if (ev.value == 1) raw_publish(slot, 1, ev.code, 0);
+                    if (ctx->has_map) { padmap_key(ctx, slot, ev.code, ev.value); break; }
+                }
                 switch (ev.code) {
                     // Face buttons (physical mapping)
                     case BTN_SOUTH: ctx->phy_raw[PHY_BTN_CROSS] = ev.value; break;
@@ -745,7 +981,9 @@ int nsw_read_events(controller_t *slot, int ufd)
                 syslog(LOG_DEBUG, "NSW_EVENT: EV_ABS code=%d value=%d", ev.code, ev.value);
 #endif
                 if (ctx->generic) {
-                    generic_handle_abs(ctx, slot, &ev);
+                    generic_report_abs(ctx, slot, &ev);
+                    if (ctx->has_map) padmap_abs(ctx, slot, &ev);
+                    else generic_handle_abs(ctx, slot, &ev);
                     break;
                 }
                 switch (ev.code) {
@@ -1192,6 +1430,7 @@ bool nsw_monitor(controller_t *slot, int fd)
     (void)fd;
     nsw_context_t *ctx = get_context(slot);
     if (!ctx || !ctx->initialized || !ctx->is_active) return true;
+    if (ctx->generic) padmap_poll(ctx, slot);
     if (nsw_check_inotify(ctx)) {
         if (ctx->connected) {
             syslog(LOG_WARNING, "NSW: Slot %d - Device removed (inotify)", ctx->slot_index);

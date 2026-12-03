@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dstx-gui\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 19:01+0100\n"
+"POT-Creation-Date: 2026-12-03 19:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,99 +22,107 @@ msgstr ""
 msgid "Application: Configuration loaded from: %s"
 msgstr ""
 
-#: src/window.vala:149 src/window.vala:659 src/window.vala:732
+#: src/window.vala:151 src/window.vala:708 src/window.vala:781
 msgid "Connected"
 msgstr ""
 
-#: src/window.vala:190
+#: src/window.vala:192
 msgid "All controllers"
 msgstr ""
 
 #. Settings
-#: src/window.vala:199 src/widgets/tips-dialog.vala:161
+#: src/window.vala:206 src/widgets/tips-dialog.vala:161
 msgid "Profiles"
 msgstr ""
 
-#: src/window.vala:203
+#: src/window.vala:210
 msgid "Manage profiles"
 msgstr ""
 
-#: src/window.vala:218
+#: src/window.vala:225
 msgid "Keybinds"
 msgstr ""
 
-#: src/window.vala:222
+#: src/window.vala:229
 msgid "Configure button mappings"
 msgstr ""
 
-#: src/window.vala:227
+#: src/window.vala:234
 msgid "No controller selected"
 msgstr ""
 
-#: src/window.vala:396 src/window.vala:500
+#: src/window.vala:256
+msgid "Map"
+msgstr ""
+
+#: src/window.vala:258
+msgid "Assign the buttons of this controller step by step"
+msgstr ""
+
+#: src/window.vala:424 src/window.vala:528
 msgid "Controller test"
 msgstr ""
 
-#: src/window.vala:397 src/window.vala:697
+#: src/window.vala:425 src/window.vala:746
 msgid "Preferences"
 msgstr ""
 
-#: src/window.vala:398
+#: src/window.vala:426
 msgid "Tips"
 msgstr ""
 
-#: src/window.vala:402
+#: src/window.vala:430
 msgid "About DSTX"
 msgstr ""
 
-#: src/window.vala:403
+#: src/window.vala:431
 msgid "Quit"
 msgstr ""
 
-#: src/window.vala:423
+#: src/window.vala:451
 msgid "Starting service..."
 msgstr ""
 
-#: src/window.vala:427
+#: src/window.vala:455
 msgid "Service started, reconnecting..."
 msgstr ""
 
-#: src/window.vala:431
+#: src/window.vala:459
 #, c-format
 msgid "Failed to start service. Exit code: %d"
 msgstr ""
 
-#: src/window.vala:435
+#: src/window.vala:463
 #, c-format
 msgid "Error starting service: %s"
 msgstr ""
 
 #. Non-Flatpak: core missing – show download link
-#: src/window.vala:450
+#: src/window.vala:478
 msgid "DSTX Core Package Required"
 msgstr ""
 
-#: src/window.vala:452
+#: src/window.vala:480
 msgid ""
 "The DSTX core service is not installed on your system.\n"
 "\n"
 "Please download and install the core package from the official website."
 msgstr ""
 
-#: src/window.vala:475
+#: src/window.vala:503
 msgid "Go to Downloads Page"
 msgstr ""
 
-#: src/window.vala:490 src/window.vala:495
+#: src/window.vala:518 src/window.vala:523
 #, c-format
 msgid "Could not open browser. Please visit %s"
 msgstr ""
 
-#: src/window.vala:512
+#: src/window.vala:540
 msgid "DSTX System Service Required"
 msgstr ""
 
-#: src/window.vala:513
+#: src/window.vala:541
 msgid ""
 "Click 'Install' to set up the DSTX system service (dstx-daemon).\n"
 "\n"
@@ -123,32 +131,33 @@ msgid ""
 "If you cancel, you can install later using the button on this screen."
 msgstr ""
 
-#: src/window.vala:517 src/managers/settings-ui-builder.vala:1426
+#: src/window.vala:545 src/managers/settings-ui-builder.vala:1426
 #: src/widgets/update-dialog.vala:66 src/widgets/keybinds-dialog.vala:524
-#: src/widgets/profiles-dialog.vala:287 src/widgets/color-picker-dialog.vala:82
+#: src/widgets/pad-mapping-dialog.vala:201 src/widgets/profiles-dialog.vala:287
+#: src/widgets/color-picker-dialog.vala:82
 msgid "Cancel"
 msgstr ""
 
-#: src/window.vala:518
+#: src/window.vala:546
 msgid "Install"
 msgstr ""
 
-#: src/window.vala:532
+#: src/window.vala:560
 msgid "Installing DSTX Service"
 msgstr ""
 
-#: src/window.vala:533
+#: src/window.vala:561
 msgid ""
 "Please wait while the DSTX service is being installed...\n"
 "\n"
 "This may take a few seconds."
 msgstr ""
 
-#: src/window.vala:553
+#: src/window.vala:581
 msgid "Installation Complete"
 msgstr ""
 
-#: src/window.vala:554
+#: src/window.vala:582
 msgid ""
 "The DSTX system service has been installed successfully.\n"
 "\n"
@@ -159,222 +168,222 @@ msgid ""
 msgstr ""
 
 #. Close button (right)
-#: src/window.vala:558 src/managers/settings-ui-builder.vala:1440
+#: src/window.vala:586 src/managers/settings-ui-builder.vala:1440
 #: src/widgets/update-dialog.vala:139 src/widgets/update-dialog.vala:149
 #: src/widgets/keybinds-dialog.vala:211 src/widgets/profiles-dialog.vala:77
 msgid "Close"
 msgstr ""
 
-#: src/window.vala:560
+#: src/window.vala:588
 msgid "✓ Service installed successfully"
 msgstr ""
 
-#: src/window.vala:563
+#: src/window.vala:591
 msgid "Installation failed. Check terminal for details."
 msgstr ""
 
 #. Apply the environment's default locale (don't force C.UTF-8)
 #. Re-apply the domain
 #. Translation test
-#: src/window.vala:569 src/core/locale-manager.vala:153
+#: src/window.vala:597 src/core/locale-manager.vala:153
 msgid "Initializing DSTX..."
 msgstr ""
 
-#: src/window.vala:570
+#: src/window.vala:598
 msgid "Checking service..."
 msgstr ""
 
-#: src/window.vala:571 src/managers/app-state-manager.vala:185
+#: src/window.vala:599 src/managers/app-state-manager.vala:185
 msgid "Daemon is not running"
 msgstr ""
 
-#: src/window.vala:572
+#: src/window.vala:600
 msgid "Start the DSTX service to continue"
 msgstr ""
 
-#: src/window.vala:573 src/managers/settings-ui-builder.vala:1310
+#: src/window.vala:601 src/managers/settings-ui-builder.vala:1310
 msgid "Start Service"
 msgstr ""
 
-#: src/window.vala:574
+#: src/window.vala:602
 msgid "No Controller Found"
 msgstr ""
 
-#: src/window.vala:575
+#: src/window.vala:603
 msgid "Connect a controller to start"
 msgstr ""
 
 #. For non-Flatpak, the title/description will be overwritten in setup_no_service_buttons()
 #. but we set defaults here for Flatpak case
-#: src/window.vala:579
+#: src/window.vala:607
 msgid "DSTX Service Not Installed"
 msgstr ""
 
-#: src/window.vala:580
+#: src/window.vala:608
 msgid "Install the DSTX system service to use controllers."
 msgstr ""
 
-#: src/window.vala:581
+#: src/window.vala:609
 msgid "Install Service"
 msgstr ""
 
-#: src/window.vala:583 src/widgets/tips-dialog.vala:202
+#: src/window.vala:611 src/widgets/tips-dialog.vala:202
 msgid "Controllers"
 msgstr ""
 
-#: src/window.vala:584
+#: src/window.vala:612
 msgid "Hide controllers list"
 msgstr ""
 
-#: src/window.vala:585
+#: src/window.vala:613
 msgid "Show controllers list"
 msgstr ""
 
-#: src/window.vala:586
+#: src/window.vala:614
 msgid "Close settings"
 msgstr ""
 
-#: src/window.vala:587
+#: src/window.vala:615
 msgid "Controller information"
 msgstr ""
 
-#: src/window.vala:588 src/window.vala:589 src/window.vala:590
-#: src/window.vala:591 src/window.vala:592
+#: src/window.vala:616 src/window.vala:617 src/window.vala:618
+#: src/window.vala:619 src/window.vala:620
 msgid "Menu"
 msgstr ""
 
-#: src/window.vala:640
+#: src/window.vala:669
 msgid "Disconnected"
 msgstr ""
 
-#: src/window.vala:656
+#: src/window.vala:705
 msgid "Controller"
 msgstr ""
 
-#: src/window.vala:658 src/window.vala:1021 src/widgets/tips-dialog.vala:224
+#: src/window.vala:707 src/window.vala:1070 src/widgets/tips-dialog.vala:224
 msgid "Connection"
 msgstr ""
 
-#: src/window.vala:662
+#: src/window.vala:711
 msgid "Inputs"
 msgstr ""
 
-#: src/window.vala:665 src/managers/settings-ui-builder.vala:118
+#: src/window.vala:714 src/managers/settings-ui-builder.vala:118
 #: src/widgets/tips-dialog.vala:309
 msgid "Battery"
 msgstr ""
 
-#: src/window.vala:670
+#: src/window.vala:719
 msgid "Actions"
 msgstr ""
 
-#: src/window.vala:672
+#: src/window.vala:721
 msgid "Rumble test"
 msgstr ""
 
-#: src/window.vala:673
+#: src/window.vala:722
 msgid "Vibrates the controller briefly"
 msgstr ""
 
-#: src/window.vala:674
+#: src/window.vala:723
 msgid "Test"
 msgstr ""
 
-#: src/window.vala:680 src/window.vala:682
+#: src/window.vala:729 src/window.vala:731
 msgid "Disconnect"
 msgstr ""
 
-#: src/window.vala:681
+#: src/window.vala:730
 msgid "Disconnects the Bluetooth connection"
 msgstr ""
 
-#: src/window.vala:688
+#: src/window.vala:737
 msgid "Remapping and emulation"
 msgstr ""
 
-#: src/window.vala:689
+#: src/window.vala:738
 msgid "Only available for DualShock 4, DualSense and Switch Pro controllers."
 msgstr ""
 
-#: src/window.vala:694
+#: src/window.vala:743
 msgid "Application"
 msgstr ""
 
-#: src/window.vala:696 src/widgets/appearance-page.vala:91
+#: src/window.vala:745 src/widgets/appearance-page.vala:91
 msgid "Appearance"
 msgstr ""
 
-#: src/window.vala:831 src/window.vala:848 src/window.vala:1022
+#: src/window.vala:880 src/window.vala:897 src/window.vala:1071
 msgid "Bluetooth"
 msgstr ""
 
-#: src/window.vala:831 src/window.vala:848 src/window.vala:1022
+#: src/window.vala:880 src/window.vala:897 src/window.vala:1071
 msgid "USB"
 msgstr ""
 
-#: src/window.vala:977
+#: src/window.vala:1026
 #, c-format
 msgid "Controller Information %d"
 msgstr ""
 
-#: src/window.vala:979
+#: src/window.vala:1028
 msgid "Technical Details"
 msgstr ""
 
-#: src/window.vala:992
+#: src/window.vala:1041
 msgid "Device Information"
 msgstr ""
 
-#: src/window.vala:995
+#: src/window.vala:1044
 msgid "Type"
 msgstr ""
 
-#: src/window.vala:1002 src/window.vala:1011
+#: src/window.vala:1051 src/window.vala:1060
 msgid "Not available"
 msgstr ""
 
-#: src/window.vala:1004
+#: src/window.vala:1053
 msgid "Driver"
 msgstr ""
 
-#: src/window.vala:1013
+#: src/window.vala:1062
 msgid "Address"
 msgstr ""
 
-#: src/window.vala:1029
+#: src/window.vala:1078
 msgid "Slot"
 msgstr ""
 
-#: src/window.vala:1039
+#: src/window.vala:1088
 msgid "Input Nodes"
 msgstr ""
 
-#: src/window.vala:1043
+#: src/window.vala:1092
 #, c-format
 msgid "Node %d"
 msgstr ""
 
-#: src/window.vala:1064
+#: src/window.vala:1113
 msgid "Error loading information"
 msgstr ""
 
 #. Add both responses with consistent styling
-#: src/window.vala:1075 src/window.vala:1185
+#: src/window.vala:1124 src/window.vala:1234
 #: src/widgets/keybinds-dialog.vala:550 src/widgets/keybinds-dialog.vala:557
 #: src/widgets/profiles-dialog.vala:318
 msgid "OK"
 msgstr ""
 
-#: src/window.vala:1146 src/window.vala:1186
+#: src/window.vala:1195 src/window.vala:1235
 msgid "Installation Instructions"
 msgstr ""
 
 #. Show D-Bus connection error dialog
-#: src/window.vala:1175
+#: src/window.vala:1224
 msgid "D-Bus Connection Error"
 msgstr ""
 
-#: src/window.vala:1176
+#: src/window.vala:1225
 msgid ""
 "Error connecting to D-Bus. Please ensure:\n"
 "\n"
@@ -632,7 +641,7 @@ msgid "Service started"
 msgstr ""
 
 #: src/managers/settings-ui-builder.vala:1324
-#: src/widgets/keybinds-dialog.vala:77
+#: src/widgets/keybinds-dialog.vala:77 src/widgets/pad-mapping-dialog.vala:129
 msgid "Start"
 msgstr ""
 
@@ -782,7 +791,7 @@ msgstr ""
 msgid "Service detected, checking controllers..."
 msgstr ""
 
-#: src/managers/controller-manager.vala:516
+#: src/managers/controller-manager.vala:529
 #, c-format
 msgid "CONTROLLER %d"
 msgstr ""
@@ -1194,7 +1203,7 @@ msgstr ""
 msgid "Select"
 msgstr ""
 
-#: src/widgets/keybinds-dialog.vala:77
+#: src/widgets/keybinds-dialog.vala:77 src/widgets/pad-mapping-dialog.vala:130
 msgid "Home"
 msgstr ""
 
@@ -1204,21 +1213,25 @@ msgstr ""
 
 #: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:146
 #: src/widgets/keybinds-dialog.vala:167 src/widgets/keybinds-dialog.vala:188
+#: src/widgets/pad-mapping-dialog.vala:133
 msgid "D-Pad Up"
 msgstr ""
 
 #: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:147
 #: src/widgets/keybinds-dialog.vala:168 src/widgets/keybinds-dialog.vala:189
+#: src/widgets/pad-mapping-dialog.vala:134
 msgid "D-Pad Down"
 msgstr ""
 
 #: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:148
 #: src/widgets/keybinds-dialog.vala:169 src/widgets/keybinds-dialog.vala:190
+#: src/widgets/pad-mapping-dialog.vala:135
 msgid "D-Pad Left"
 msgstr ""
 
 #: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:149
 #: src/widgets/keybinds-dialog.vala:170 src/widgets/keybinds-dialog.vala:191
+#: src/widgets/pad-mapping-dialog.vala:136
 msgid "D-Pad Right"
 msgstr ""
 
@@ -1320,6 +1333,183 @@ msgstr ""
 
 #: src/widgets/keybinds-dialog.vala:556
 msgid "Error"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:92
+msgid "Map Controller"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:120
+msgid "bottom face button"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:121
+msgid "right face button"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:122
+msgid "left face button"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:123
+msgid "top face button"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:124
+msgid "left shoulder button"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:125
+msgid "right shoulder button"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:126
+msgid "left trigger"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:127
+msgid "right trigger"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:128
+#: src/widgets/pad-mapping-dialog.vala:193
+msgid "Back"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:128
+msgid "small button left of the middle"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:129
+msgid "small button right of the middle"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:130
+msgid "centre button"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:131
+msgid "Left stick click"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:131
+msgid "press the left stick down"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:132
+msgid "Right stick click"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:132
+msgid "press the right stick down"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:133
+#: src/widgets/pad-mapping-dialog.vala:134
+#: src/widgets/pad-mapping-dialog.vala:135
+#: src/widgets/pad-mapping-dialog.vala:136
+msgid "direction pad"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:137
+msgid "Left stick: right"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:137
+msgid "Push the left stick to the right"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:138
+msgid "Left stick: down"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:138
+msgid "Push the left stick down"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:139
+msgid "Right stick: right"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:139
+msgid "Push the right stick to the right"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:140
+msgid "Right stick: down"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:140
+msgid "Push the right stick down"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:145
+msgid "as far as it goes"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:186
+msgid "Template (Xbox)"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:187
+msgid "Your controller"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:195
+msgid "Skip"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:203
+msgid "Done"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:251
+msgid "All done"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:252
+msgid ""
+"Try your buttons on the right. The assignment is saved for this controller."
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:264
+#, c-format
+msgid "Press %s on your controller"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:268
+#, c-format
+msgid "Step %d of %d"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:385
+msgid "That was a button – please move the stick."
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:388
+#: src/widgets/pad-mapping-dialog.vala:399
+#: src/widgets/pad-mapping-dialog.vala:403
+#, c-format
+msgid "axis %s"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:392
+#, c-format
+msgid "button %u"
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:394
+msgid "That was a stick or axis – please press a button."
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:415
+#, c-format
+msgid "Already used for %s – press a different one."
+msgstr ""
+
+#: src/widgets/pad-mapping-dialog.vala:421
+#, c-format
+msgid "Detected: %s"
 msgstr ""
 
 #: src/widgets/profiles-dialog.vala:48

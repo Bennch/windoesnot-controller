@@ -381,6 +381,13 @@ namespace Dstx {
                 }
             });
             this.add_action(quit_action);
+
+            // Opens the controller mapping wizard of the main window
+            var map_action = new SimpleAction("map-controller", null);
+            map_action.activate.connect(() => {
+                if (main_window != null) main_window.activate_action("win.map-controller", null);
+            });
+            this.add_action(map_action);
             this.set_accels_for_action("app.quit", {"<Ctrl>q"});
             
             message("Application: Startup completed");

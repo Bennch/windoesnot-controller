@@ -144,11 +144,18 @@ static bool generic_probe(const char *path, uint16_t *bustype_out) {
     memset(abs_bits, 0, sizeof(abs_bits));
     memset(key_bits, 0, sizeof(key_bits));
 
+#ifdef DSTX_TEST_VID
+    // Test builds only: look at a single vendor so a real pad is never touched
+    if (ioctl(fd, EVIOCGID, &id) != 0 || id.vendor != DSTX_TEST_VID) { close(fd); return false; }
+#endif
     if (ioctl(fd, EVIOCGID, &id) == 0 && id.vendor != 0x054c && id.vendor != 0x057e &&
         ioctl(fd, EVIOCGBIT(EV_ABS, sizeof(abs_bits)), abs_bits) >= 0 &&
         ioctl(fd, EVIOCGBIT(EV_KEY, sizeof(key_bits)), key_bits) >= 0) {
         #define GBIT(bits, n) (((bits)[(n) / (8 * sizeof(unsigned long))] >> ((n) % (8 * sizeof(unsigned long)))) & 1UL)
-        if (GBIT(abs_bits, ABS_X) && GBIT(abs_bits, ABS_Y) && GBIT(key_bits, BTN_SOUTH)) {
+        // Cheap pads often report their buttons in the old joystick range (BTN_TRIGGER...)
+        // instead of the gamepad range (BTN_SOUTH...). The mapping wizard exists for them.
+        if (GBIT(abs_bits, ABS_X) && GBIT(abs_bits, ABS_Y) &&
+            (GBIT(key_bits, BTN_SOUTH) || GBIT(key_bits, BTN_TRIGGER))) {
             ok = true;
             if (bustype_out) *bustype_out = id.bustype;
         }

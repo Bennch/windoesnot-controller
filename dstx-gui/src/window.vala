@@ -86,6 +86,7 @@ namespace Dstx {
         private Gtk.Button? all_controllers_button;
         private Gtk.Widget? profiles_button;
         private Gtk.Widget? keybinds_button;
+        private Gtk.Widget? mapping_button;
 
         private Widget? current_controller_widget = null;
         private ControllerViewModel? current_view_model = null; // Reference to current widget's ViewModel
@@ -246,8 +247,22 @@ namespace Dstx {
                 dialog.present();
             });
 
+            // Mapping wizard (generic pads only)
+            var mapping_btn = new Gtk.Button();
+            var mapping_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
+            var mapping_icon = new Gtk.Image.from_icon_name("input-gaming-symbolic");
+            mapping_icon.set_pixel_size(16);
+            mapping_box.append(mapping_icon);
+            mapping_box.append(new Gtk.Label(_("Map")));
+            mapping_btn.set_child(mapping_box);
+            mapping_btn.set_tooltip_text(_("Assign the buttons of this controller step by step"));
+            mapping_btn.set_action_name("win.map-controller");
+            mapping_button = mapping_btn;
+            mapping_btn.visible = false;
+
             button_box.append(profiles_btn);
             button_box.append(keybinds_btn);
+            button_box.append(mapping_btn);
             center_header.set_title_widget(button_box);
 
             profiles_btn.set_sensitive(false);
@@ -260,6 +275,7 @@ namespace Dstx {
                 profiles_btn.set_sensitive(enabled);
                 keybinds_btn.set_sensitive(enabled);
                 profiles_btn.visible = keybinds_btn.visible = true;
+                update_mapping_button();
             });
 
             message("MainWindow: Profiles and Keybinds buttons configured with icons on center toolbar");
@@ -391,6 +407,15 @@ namespace Dstx {
             var quit = new GLib.SimpleAction("quit", null);
             quit.activate.connect(() => destroy());
             group.add_action(quit);
+
+            // Mapping wizard for generic pads (also reachable as app.map-controller)
+            var map_action = new GLib.SimpleAction("map-controller", null);
+            map_action.activate.connect(() => {
+                var selected = controller_manager.selected_controller;
+                if (selected == null || current_view_model == null) return;
+                new PadMappingDialog(this, dbus_client, selected, current_view_model).present();
+            });
+            group.add_action(map_action);
 
             this.insert_action_group("win", group);
 
@@ -651,6 +676,15 @@ namespace Dstx {
             on_controller_selected(controller);
             if (profiles_button != null) profiles_button.visible = true;
             if (keybinds_button != null) keybinds_button.visible = true;
+            update_mapping_button();
+        }
+
+        // The mapping wizard only makes sense for generic pads, and not in the all-controllers view.
+        private void update_mapping_button() {
+            if (mapping_button == null) return;
+            var selected = controller_manager.selected_controller;
+            mapping_button.visible = !showing_generic && selected != null
+                && selected.controller_type == ControllerType.GENERIC;
         }
 
         private void show_generic_controller() {
@@ -661,6 +695,7 @@ namespace Dstx {
             }
             if (profiles_button != null) profiles_button.visible = false;
             if (keybinds_button != null) keybinds_button.visible = false;
+            if (mapping_button != null) mapping_button.visible = false;
             if (all_controllers_button != null) all_controllers_button.add_css_class("suggested-action");
             settings_ui_builder.clear();
             // clear() destroys the old page, so attach a fresh one for the generic panel.

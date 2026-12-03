@@ -128,6 +128,7 @@ vala_sources = files(
     'src/widgets/color-picker-widget.vala',
     'src/widgets/color-picker-dialog.vala',
     'src/widgets/keybinds-dialog.vala',
+    'src/widgets/pad-mapping-dialog.vala',
     'src/widgets/about-dialog.vala',
     'src/widgets/update-dialog.vala',
     'src/widgets/tips-dialog.vala',

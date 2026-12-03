@@ -104,6 +104,14 @@ public interface DstxDBus : Object {
     [DBus (name = "SetKeybind")]
     public abstract async void set_keybind(uint8 slot, uint8 physical, uint8 logical) throws DBusError, IOError;
     
+    // ==================== GENERIC PAD MAPPING ====================
+
+    [DBus (name = "SetPadMap")]
+    public abstract async void set_pad_map(uint8 slot, string text) throws DBusError, IOError;
+
+    [DBus (name = "ClearPadMap")]
+    public abstract async void clear_pad_map(uint8 slot) throws DBusError, IOError;
+
     [DBus (name = "ResetKeybinds")]
     public abstract async void reset_keybinds(uint8 slot) throws DBusError, IOError;
     

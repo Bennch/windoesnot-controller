@@ -569,6 +569,47 @@ namespace Dstx.Core {
             yield proxy.reset_all_keybinds(slot);
         }
         
+        // ==================== GENERIC PAD MAPPING ====================
+
+        /**
+         * Last raw input event of a generic pad. seq grows with every new event;
+         * kind is 1 for a button and 2 for an axis (dir 1 = positive, 2 = negative side).
+         */
+        public async void get_raw_input(uint8 slot, out uint32 seq, out uint8 kind,
+                                        out uint16 code, out uint8 dir) throws Error {
+            seq = 0; kind = 0; code = 0; dir = 0;
+            if (connection == null) throw new DBusError.FAILED("D-Bus not connected");
+            var result = yield connection.call(DBUS_NAME, DBUS_PATH, DBUS_INTERFACE, "GetRawInput",
+                new Variant("(y)", slot), new VariantType("(uyqy)"), DBusCallFlags.NONE, -1, null);
+            if (result != null && result.n_children() >= 4) {
+                seq = result.get_child_value(0).get_uint32();
+                kind = result.get_child_value(1).get_byte();
+                code = result.get_child_value(2).get_uint16();
+                dir = result.get_child_value(3).get_byte();
+            }
+        }
+
+        /** The active mapping table (text, empty = none) and its generation counter. */
+        public async string get_pad_map(uint8 slot, out uint32 generation) throws Error {
+            generation = 0;
+            if (connection == null) throw new DBusError.FAILED("D-Bus not connected");
+            var result = yield connection.call(DBUS_NAME, DBUS_PATH, DBUS_INTERFACE, "GetPadMap",
+                new Variant("(y)", slot), new VariantType("(su)"), DBusCallFlags.NONE, -1, null);
+            if (result == null || result.n_children() < 2) return "";
+            generation = result.get_child_value(1).get_uint32();
+            return result.get_child_value(0).get_string();
+        }
+
+        public async void set_pad_map(uint8 slot, string text) throws Error {
+            if (proxy == null) throw new DBusError.FAILED("D-Bus not connected");
+            yield proxy.set_pad_map(slot, text);
+        }
+
+        public async void clear_pad_map(uint8 slot) throws Error {
+            if (proxy == null) throw new DBusError.FAILED("D-Bus not connected");
+            yield proxy.clear_pad_map(slot);
+        }
+
         // ==================== LAYOUT METHODS (NEW) ====================
         
         /**

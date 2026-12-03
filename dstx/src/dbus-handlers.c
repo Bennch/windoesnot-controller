@@ -890,6 +890,97 @@ static void handle_set_keybind(DBusConnection *conn, DBusMessage *msg) {
     send_basic_reply(conn, msg);
 }
 
+/* ================== Generic pad mapping (wizard) ================== */
+
+// Returns (seq u, kind y, code q, dir y) of the last raw input event of a generic pad.
+static void handle_get_raw_input(DBusConnection *conn, DBusMessage *msg) {
+    unsigned char slot;
+    if (!dbus_message_get_args(msg, NULL, DBUS_TYPE_BYTE, &slot, DBUS_TYPE_INVALID) || slot >= MAX_SLOTS) {
+        send_error(conn, msg, DBUS_ERROR_INVALID_ARGS, "Expected valid slot number");
+        return;
+    }
+    shm_handle_t h = open_shm_handle(conn, msg, slot);
+    if (!h.shm) return;
+
+    controller_t *c = &h.shm->slots[slot];
+    dbus_uint32_t seq = atomic_load(&c->raw_seq);
+    unsigned char kind = atomic_load(&c->raw_kind);
+    dbus_uint16_t code = atomic_load(&c->raw_code);
+    unsigned char dir = atomic_load(&c->raw_dir);
+    close_shm_handle(&h);
+
+    DBusMessage *reply = dbus_message_new_method_return(msg);
+    if (!reply) { send_error(conn, msg, DBUS_ERROR_FAILED, "Failed to create reply"); return; }
+    dbus_message_append_args(reply, DBUS_TYPE_UINT32, &seq, DBUS_TYPE_BYTE, &kind,
+                             DBUS_TYPE_UINT16, &code, DBUS_TYPE_BYTE, &dir, DBUS_TYPE_INVALID);
+    dbus_connection_send(conn, reply, NULL);
+    dbus_message_unref(reply);
+    atomic_fetch_add(&g_methods_called, 1);
+}
+
+// Returns (text s, generation u): the active mapping table and a counter that grows
+// every time the daemon applied or cleared a mapping.
+static void handle_get_pad_map(DBusConnection *conn, DBusMessage *msg) {
+    unsigned char slot;
+    if (!dbus_message_get_args(msg, NULL, DBUS_TYPE_BYTE, &slot, DBUS_TYPE_INVALID) || slot >= MAX_SLOTS) {
+        send_error(conn, msg, DBUS_ERROR_INVALID_ARGS, "Expected valid slot number");
+        return;
+    }
+    shm_handle_t h = open_shm_handle(conn, msg, slot);
+    if (!h.shm) return;
+
+    controller_t *c = &h.shm->slots[slot];
+    char text[sizeof(c->padmap_text)];
+    memcpy(text, c->padmap_text, sizeof(text));
+    text[sizeof(text) - 1] = '\0';
+    dbus_uint32_t gen = atomic_load(&c->padmap_gen);
+    close_shm_handle(&h);
+
+    const char *tp = text;
+    DBusMessage *reply = dbus_message_new_method_return(msg);
+    if (!reply) { send_error(conn, msg, DBUS_ERROR_FAILED, "Failed to create reply"); return; }
+    dbus_message_append_args(reply, DBUS_TYPE_STRING, &tp, DBUS_TYPE_UINT32, &gen, DBUS_TYPE_INVALID);
+    dbus_connection_send(conn, reply, NULL);
+    dbus_message_unref(reply);
+    atomic_fetch_add(&g_methods_called, 1);
+}
+
+static void handle_set_pad_map(DBusConnection *conn, DBusMessage *msg) {
+    unsigned char slot;
+    const char *text = NULL;
+    if (!dbus_message_get_args(msg, NULL, DBUS_TYPE_BYTE, &slot, DBUS_TYPE_STRING, &text,
+                               DBUS_TYPE_INVALID) || slot >= MAX_SLOTS || !text) {
+        send_error(conn, msg, DBUS_ERROR_INVALID_ARGS, "Expected slot and mapping text");
+        return;
+    }
+    shm_handle_t h = open_shm_handle(conn, msg, slot);
+    if (!h.shm) return;
+
+    controller_t *c = &h.shm->slots[slot];
+    if (strlen(text) >= sizeof(c->padmap_text)) {
+        close_shm_handle(&h);
+        send_error(conn, msg, DBUS_ERROR_INVALID_ARGS, "Mapping too large");
+        return;
+    }
+    strcpy(c->padmap_text, text);
+    atomic_store_bool(&c->padmap_set_request, true);
+    close_shm_handle(&h);
+    send_basic_reply(conn, msg);
+}
+
+static void handle_clear_pad_map(DBusConnection *conn, DBusMessage *msg) {
+    unsigned char slot;
+    if (!dbus_message_get_args(msg, NULL, DBUS_TYPE_BYTE, &slot, DBUS_TYPE_INVALID) || slot >= MAX_SLOTS) {
+        send_error(conn, msg, DBUS_ERROR_INVALID_ARGS, "Expected valid slot number");
+        return;
+    }
+    shm_handle_t h = open_shm_handle(conn, msg, slot);
+    if (!h.shm) return;
+    atomic_store_bool(&h.shm->slots[slot].padmap_clear_request, true);
+    close_shm_handle(&h);
+    send_basic_reply(conn, msg);
+}
+
 static void handle_reset_keybinds(DBusConnection *conn, DBusMessage *msg) {
     unsigned char slot;
     if (!dbus_message_get_args(msg, NULL, DBUS_TYPE_BYTE, &slot, DBUS_TYPE_INVALID)) {
@@ -1372,6 +1463,10 @@ static DBusHandlerResult message_handler(DBusConnection *conn,
     HANDLE("SetSensitivityPresetLeft", handle_set_sensitivity_preset_left)
     HANDLE("SetSensitivityPresetRight", handle_set_sensitivity_preset_right)
     HANDLE("SetKeybind", handle_set_keybind)
+    HANDLE("GetRawInput", handle_get_raw_input)
+    HANDLE("GetPadMap", handle_get_pad_map)
+    HANDLE("SetPadMap", handle_set_pad_map)
+    HANDLE("ClearPadMap", handle_clear_pad_map)
     HANDLE("ResetKeybinds", handle_reset_keybinds)
     HANDLE("ResetAllKeybinds", handle_reset_all_keybinds)
     HANDLE("SetTriggersDigital", handle_set_triggers_digital)

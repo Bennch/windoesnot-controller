@@ -341,6 +341,20 @@ typedef struct {
     char driver[32];                             // Kernel driver (from uevent)
     input_node_info_t input_nodes[MAX_INPUT_NODES]; // Input nodes with names
     int num_input_nodes;                          // Number of nodes found
+
+    // ===== GENERIC PAD MAPPING (WinDoesNot extension) =====
+    // Last raw input event of a generic pad, for the mapping wizard. The daemon
+    // writes code/kind/dir first and then bumps raw_seq; readers poll raw_seq.
+    _Atomic uint32_t raw_seq;
+    _Atomic uint16_t raw_code;
+    _Atomic uint8_t  raw_kind;     // 1 = button (EV_KEY), 2 = axis (EV_ABS)
+    _Atomic uint8_t  raw_dir;      // axes: 1 = positive side, 2 = negative side
+    // Per-device mapping table as text (see nsw.c, "padmap"). The UI writes it and
+    // sets padmap_set_request; the daemon applies and stores it per vendor/product.
+    char padmap_text[1024];
+    _Atomic bool padmap_set_request;
+    _Atomic bool padmap_clear_request;
+    _Atomic uint32_t padmap_gen;   // bumped whenever the daemon applied/cleared a mapping
 } controller_t;
 
 // ========================================================================
