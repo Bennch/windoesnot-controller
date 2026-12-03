@@ -83,6 +83,7 @@ namespace Dstx {
         private Adw.ActionRow? generic_battery;
         private Adw.ActionRow? generic_rumble;
         private Adw.ActionRow? generic_disconnect;
+        private Gtk.Button? all_controllers_button;
         private Gtk.Widget? profiles_button;
         private Gtk.Widget? keybinds_button;
 
@@ -188,7 +189,12 @@ namespace Dstx {
             button_box.set_halign(Gtk.Align.CENTER);
 
             var all_controllers = new Gtk.Button.with_label(_("All controllers"));
-            all_controllers.clicked.connect(show_generic_controller);
+            all_controllers_button = all_controllers;
+            // Toggle: a second click leaves the all-controllers view again.
+            all_controllers.clicked.connect(() => {
+                if (showing_generic && controller_manager.selected_controller != null) leave_generic_controller();
+                else show_generic_controller();
+            });
             button_box.append(all_controllers);
 
             // Profiles button
@@ -329,10 +335,7 @@ namespace Dstx {
             state_manager.controllers_ready.connect(on_controllers_ready);
             controller_manager.controller_selected.connect(on_controller_selected);
             controller_manager.controller_reselected.connect((controller) => {
-                if (!showing_generic) return;
-                on_controller_selected(controller);
-                if (profiles_button != null) profiles_button.visible = true;
-                if (keybinds_button != null) keybinds_button.visible = true;
+                if (showing_generic) leave_generic_controller();
             });
             controller_manager.controllers_list_changed.connect(on_list_changed);
             controller_manager.controller_updated.connect(on_controller_updated);
@@ -613,6 +616,7 @@ namespace Dstx {
                 showing_generic = false;
                 generic_connection = null;
             }
+            if (all_controllers_button != null) all_controllers_button.remove_css_class("suggested-action");
             message("Window: Controller selected - %s", controller.to_string());
             updating_from_selection = true;
             clear_controller_widget();
@@ -640,6 +644,15 @@ namespace Dstx {
             else if (action == "disconnect") show_toast(_("Disconnected"));
         }
 
+        // Back from the all-controllers view to the selected controller.
+        private void leave_generic_controller() {
+            var controller = controller_manager.selected_controller;
+            if (controller == null) return;
+            on_controller_selected(controller);
+            if (profiles_button != null) profiles_button.visible = true;
+            if (keybinds_button != null) keybinds_button.visible = true;
+        }
+
         private void show_generic_controller() {
             if (!showing_generic) {
                 clear_controller_widget();
@@ -648,6 +661,7 @@ namespace Dstx {
             }
             if (profiles_button != null) profiles_button.visible = false;
             if (keybinds_button != null) keybinds_button.visible = false;
+            if (all_controllers_button != null) all_controllers_button.add_css_class("suggested-action");
             settings_ui_builder.clear();
             // clear() destroys the old page, so attach a fresh one for the generic panel.
             var page = new Adw.PreferencesPage();
