@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dstx-gui 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 19:27+0100\n"
+"POT-Creation-Date: 2026-12-03 19:38+0100\n"
 "PO-Revision-Date: 2026-06-17 09:32-0300\n"
 "Last-Translator: André <andre.lameira@dstxapp.org>\n"
 "Language-Team: German <translation-team-de@lists.sourceforge.net>\n"
@@ -143,7 +143,7 @@ msgstr ""
 
 #: src/window.vala:545 src/managers/settings-ui-builder.vala:1426
 #: src/widgets/update-dialog.vala:66 src/widgets/keybinds-dialog.vala:524
-#: src/widgets/pad-mapping-dialog.vala:201 src/widgets/profiles-dialog.vala:287
+#: src/widgets/pad-mapping-dialog.vala:202 src/widgets/profiles-dialog.vala:287
 #: src/widgets/color-picker-dialog.vala:82
 msgid "Cancel"
 msgstr "Abbrechen"
@@ -671,7 +671,7 @@ msgid "Service started"
 msgstr "Dienst gestartet"
 
 #: src/managers/settings-ui-builder.vala:1324
-#: src/widgets/keybinds-dialog.vala:77 src/widgets/pad-mapping-dialog.vala:129
+#: src/widgets/keybinds-dialog.vala:77 src/widgets/pad-mapping-dialog.vala:130
 msgid "Start"
 msgstr "Start"
 
@@ -1328,7 +1328,7 @@ msgstr "Keine"
 msgid "Select"
 msgstr "Auswählen"
 
-#: src/widgets/keybinds-dialog.vala:77 src/widgets/pad-mapping-dialog.vala:130
+#: src/widgets/keybinds-dialog.vala:77 src/widgets/pad-mapping-dialog.vala:131
 msgid "Home"
 msgstr "Home"
 
@@ -1338,25 +1338,25 @@ msgstr "Touchpad"
 
 #: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:146
 #: src/widgets/keybinds-dialog.vala:167 src/widgets/keybinds-dialog.vala:188
-#: src/widgets/pad-mapping-dialog.vala:133
+#: src/widgets/pad-mapping-dialog.vala:134
 msgid "D-Pad Up"
 msgstr "Steuerkreuz oben"
 
 #: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:147
 #: src/widgets/keybinds-dialog.vala:168 src/widgets/keybinds-dialog.vala:189
-#: src/widgets/pad-mapping-dialog.vala:134
+#: src/widgets/pad-mapping-dialog.vala:135
 msgid "D-Pad Down"
 msgstr "Steuerkreuz unten"
 
 #: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:148
 #: src/widgets/keybinds-dialog.vala:169 src/widgets/keybinds-dialog.vala:190
-#: src/widgets/pad-mapping-dialog.vala:135
+#: src/widgets/pad-mapping-dialog.vala:136
 msgid "D-Pad Left"
 msgstr "Steuerkreuz links"
 
 #: src/widgets/keybinds-dialog.vala:78 src/widgets/keybinds-dialog.vala:149
 #: src/widgets/keybinds-dialog.vala:170 src/widgets/keybinds-dialog.vala:191
-#: src/widgets/pad-mapping-dialog.vala:136
+#: src/widgets/pad-mapping-dialog.vala:137
 msgid "D-Pad Right"
 msgstr "Steuerkreuz rechts"
 
@@ -1460,182 +1460,191 @@ msgstr "Info"
 msgid "Error"
 msgstr "Fehler"
 
-#: src/widgets/pad-mapping-dialog.vala:92
+#: src/widgets/pad-mapping-dialog.vala:93
 msgid "Map Controller"
 msgstr "Controller zuordnen"
 
-#: src/widgets/pad-mapping-dialog.vala:120
+#: src/widgets/pad-mapping-dialog.vala:121
 msgid "bottom face button"
 msgstr "untere Aktionstaste"
 
-#: src/widgets/pad-mapping-dialog.vala:121
+#: src/widgets/pad-mapping-dialog.vala:122
 msgid "right face button"
 msgstr "rechte Aktionstaste"
 
-#: src/widgets/pad-mapping-dialog.vala:122
+#: src/widgets/pad-mapping-dialog.vala:123
 msgid "left face button"
 msgstr "linke Aktionstaste"
 
-#: src/widgets/pad-mapping-dialog.vala:123
+#: src/widgets/pad-mapping-dialog.vala:124
 msgid "top face button"
 msgstr "obere Aktionstaste"
 
-#: src/widgets/pad-mapping-dialog.vala:124
-msgid "left shoulder button"
-msgstr "linke Schultertaste"
-
 #: src/widgets/pad-mapping-dialog.vala:125
-msgid "right shoulder button"
-msgstr "rechte Schultertaste"
+msgid "upper left shoulder button (bumper)"
+msgstr "obere Schultertaste links (Bumper)"
 
 #: src/widgets/pad-mapping-dialog.vala:126
-msgid "left trigger"
-msgstr "linker Trigger"
+msgid "upper right shoulder button (bumper)"
+msgstr "obere Schultertaste rechts (Bumper)"
 
 #: src/widgets/pad-mapping-dialog.vala:127
-msgid "right trigger"
-msgstr "rechter Trigger"
+msgid "lower left shoulder button (trigger)"
+msgstr "untere Schultertaste links (Trigger)"
 
 #: src/widgets/pad-mapping-dialog.vala:128
-#: src/widgets/pad-mapping-dialog.vala:193
+msgid "lower right shoulder button (trigger)"
+msgstr "untere Schultertaste rechts (Trigger)"
+
+#: src/widgets/pad-mapping-dialog.vala:129
+#: src/widgets/pad-mapping-dialog.vala:194
 msgid "Back"
 msgstr "Zurück"
 
-#: src/widgets/pad-mapping-dialog.vala:128
+#: src/widgets/pad-mapping-dialog.vala:129
 msgid "small button left of the middle"
 msgstr "kleine Taste links der Mitte"
 
-#: src/widgets/pad-mapping-dialog.vala:129
+#: src/widgets/pad-mapping-dialog.vala:130
 msgid "small button right of the middle"
 msgstr "kleine Taste rechts der Mitte"
 
-#: src/widgets/pad-mapping-dialog.vala:130
+#: src/widgets/pad-mapping-dialog.vala:131
 msgid "centre button"
 msgstr "Taste in der Mitte"
 
-#: src/widgets/pad-mapping-dialog.vala:131
+#: src/widgets/pad-mapping-dialog.vala:132
 msgid "Left stick click"
 msgstr "Linker Stick drücken"
 
-#: src/widgets/pad-mapping-dialog.vala:131
+#: src/widgets/pad-mapping-dialog.vala:132
 msgid "press the left stick down"
 msgstr "den linken Stick nach unten drücken"
 
-#: src/widgets/pad-mapping-dialog.vala:132
+#: src/widgets/pad-mapping-dialog.vala:133
 msgid "Right stick click"
 msgstr "Rechter Stick drücken"
 
-#: src/widgets/pad-mapping-dialog.vala:132
+#: src/widgets/pad-mapping-dialog.vala:133
 msgid "press the right stick down"
 msgstr "den rechten Stick nach unten drücken"
 
-#: src/widgets/pad-mapping-dialog.vala:133
 #: src/widgets/pad-mapping-dialog.vala:134
 #: src/widgets/pad-mapping-dialog.vala:135
 #: src/widgets/pad-mapping-dialog.vala:136
+#: src/widgets/pad-mapping-dialog.vala:137
 msgid "direction pad"
 msgstr "Steuerkreuz"
 
-#: src/widgets/pad-mapping-dialog.vala:137
+#: src/widgets/pad-mapping-dialog.vala:138
 msgid "Left stick: right"
 msgstr "Linker Stick: rechts"
 
-#: src/widgets/pad-mapping-dialog.vala:137
+#: src/widgets/pad-mapping-dialog.vala:138
 msgid "Push the left stick to the right"
 msgstr "Linken Stick nach rechts drücken"
 
-#: src/widgets/pad-mapping-dialog.vala:138
+#: src/widgets/pad-mapping-dialog.vala:139
 msgid "Left stick: down"
 msgstr "Linker Stick: unten"
 
-#: src/widgets/pad-mapping-dialog.vala:138
+#: src/widgets/pad-mapping-dialog.vala:139
 msgid "Push the left stick down"
 msgstr "Linken Stick nach unten drücken"
 
-#: src/widgets/pad-mapping-dialog.vala:139
+#: src/widgets/pad-mapping-dialog.vala:140
 msgid "Right stick: right"
 msgstr "Rechter Stick: rechts"
 
-#: src/widgets/pad-mapping-dialog.vala:139
+#: src/widgets/pad-mapping-dialog.vala:140
 msgid "Push the right stick to the right"
 msgstr "Rechten Stick nach rechts drücken"
 
-#: src/widgets/pad-mapping-dialog.vala:140
+#: src/widgets/pad-mapping-dialog.vala:141
 msgid "Right stick: down"
 msgstr "Rechter Stick: unten"
 
-#: src/widgets/pad-mapping-dialog.vala:140
+#: src/widgets/pad-mapping-dialog.vala:141
 msgid "Push the right stick down"
 msgstr "Rechten Stick nach unten drücken"
 
-#: src/widgets/pad-mapping-dialog.vala:145
+#: src/widgets/pad-mapping-dialog.vala:146
 msgid "as far as it goes"
 msgstr "so weit es geht"
 
-#: src/widgets/pad-mapping-dialog.vala:186
+#: src/widgets/pad-mapping-dialog.vala:187
 msgid "Template (Xbox)"
 msgstr "Vorlage (Xbox)"
 
-#: src/widgets/pad-mapping-dialog.vala:187
+#: src/widgets/pad-mapping-dialog.vala:188
 msgid "Your controller"
 msgstr "Dein Controller"
 
-#: src/widgets/pad-mapping-dialog.vala:195
+#: src/widgets/pad-mapping-dialog.vala:196
 msgid "Skip"
 msgstr "Überspringen"
 
-#: src/widgets/pad-mapping-dialog.vala:203
+#: src/widgets/pad-mapping-dialog.vala:204
 msgid "Done"
 msgstr "Fertig"
 
-#: src/widgets/pad-mapping-dialog.vala:251
+#: src/widgets/pad-mapping-dialog.vala:252
 msgid "All done"
 msgstr "Fertig eingerichtet"
 
-#: src/widgets/pad-mapping-dialog.vala:252
+#: src/widgets/pad-mapping-dialog.vala:253
 msgid ""
 "Try your buttons on the right. The assignment is saved for this controller."
-msgstr "Probiere deine Tasten rechts aus. Die Zuordnung ist für diesen Controller gespeichert."
+msgstr ""
+"Probiere deine Tasten rechts aus. Die Zuordnung ist für diesen Controller "
+"gespeichert."
 
-#: src/widgets/pad-mapping-dialog.vala:264
+#: src/widgets/pad-mapping-dialog.vala:266
 #, c-format
 msgid "Press %s on your controller"
 msgstr "Drücke %s an deinem Controller"
 
-#: src/widgets/pad-mapping-dialog.vala:268
+#: src/widgets/pad-mapping-dialog.vala:270
 #, c-format
 msgid "Step %d of %d"
 msgstr "Schritt %d von %d"
 
-#: src/widgets/pad-mapping-dialog.vala:385
-msgid "That was a button – please move the stick."
-msgstr "Das war eine Taste – bitte den Stick bewegen."
-
-#: src/widgets/pad-mapping-dialog.vala:388
-#: src/widgets/pad-mapping-dialog.vala:399
-#: src/widgets/pad-mapping-dialog.vala:403
-#, c-format
-msgid "axis %s"
-msgstr "Achse %s"
-
-#: src/widgets/pad-mapping-dialog.vala:392
+#: src/widgets/pad-mapping-dialog.vala:377
+#: src/widgets/pad-mapping-dialog.vala:400
 #, c-format
 msgid "button %u"
 msgstr "Taste %u"
 
-#: src/widgets/pad-mapping-dialog.vala:394
+#: src/widgets/pad-mapping-dialog.vala:378
+#: src/widgets/pad-mapping-dialog.vala:396
+#: src/widgets/pad-mapping-dialog.vala:407
+#: src/widgets/pad-mapping-dialog.vala:411
+#, c-format
+msgid "axis %s"
+msgstr "Achse %s"
+
+#: src/widgets/pad-mapping-dialog.vala:383
+#, c-format
+msgid "Detected: %s"
+msgstr "Erkannt: %s"
+
+#: src/widgets/pad-mapping-dialog.vala:393
+msgid "That was a button – please move the stick."
+msgstr "Das war eine Taste – bitte den Stick bewegen."
+
+#: src/widgets/pad-mapping-dialog.vala:402
 msgid "That was a stick or axis – please press a button."
 msgstr "Das war ein Stick oder eine Achse – bitte eine Taste drücken."
 
-#: src/widgets/pad-mapping-dialog.vala:415
+#: src/widgets/pad-mapping-dialog.vala:423
 #, c-format
 msgid "Already used for %s – press a different one."
 msgstr "Schon für %s vergeben – bitte eine andere drücken."
 
-#: src/widgets/pad-mapping-dialog.vala:421
+#: src/widgets/pad-mapping-dialog.vala:429
 #, c-format
-msgid "Detected: %s"
-msgstr "Erkannt: %s"
+msgid "%s = %s"
+msgstr "%s = %s"
 
 #: src/widgets/profiles-dialog.vala:48
 msgid "Profile Manager"
@@ -1877,3 +1886,15 @@ msgstr "WinDoesNot Controller"
 #: data/dstx-gui.desktop.in:4
 msgid "Game controller manager and emulator"
 msgstr "Verwaltung und Emulation für Gamecontroller"
+
+#~ msgid "left shoulder button"
+#~ msgstr "linke Schultertaste"
+
+#~ msgid "right shoulder button"
+#~ msgstr "rechte Schultertaste"
+
+#~ msgid "left trigger"
+#~ msgstr "linker Trigger"
+
+#~ msgid "right trigger"
+#~ msgstr "rechter Trigger"

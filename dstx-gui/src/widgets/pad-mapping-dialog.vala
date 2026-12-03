@@ -66,6 +66,7 @@ namespace Dstx.Widgets {
         private int index = 0;
         private bool finished = false;
         private string original_map = "";
+        private string last_assignment = "";
 
         private uint32 last_seq = 0;
         private bool seq_primed = false;
@@ -121,10 +122,10 @@ namespace Dstx.Widgets {
                 new Step("B", _("right face button"), StepKind.BUTTON, 1, -1),
                 new Step("X", _("left face button"), StepKind.BUTTON, 2, -1),
                 new Step("Y", _("top face button"), StepKind.BUTTON, 3, -1),
-                new Step("LB", _("left shoulder button"), StepKind.BUTTON, 4, -1),
-                new Step("RB", _("right shoulder button"), StepKind.BUTTON, 5, -1),
-                new Step("LT", _("left trigger"), StepKind.TRIGGER, 6, 4),
-                new Step("RT", _("right trigger"), StepKind.TRIGGER, 7, 5),
+                new Step("LB", _("upper left shoulder button (bumper)"), StepKind.BUTTON, 4, -1),
+                new Step("RB", _("upper right shoulder button (bumper)"), StepKind.BUTTON, 5, -1),
+                new Step("LT", _("lower left shoulder button (trigger)"), StepKind.TRIGGER, 6, 4),
+                new Step("RT", _("lower right shoulder button (trigger)"), StepKind.TRIGGER, 7, 5),
                 new Step(_("Back"), _("small button left of the middle"), StepKind.BUTTON, 8, -1),
                 new Step(_("Start"), _("small button right of the middle"), StepKind.BUTTON, 9, -1),
                 new Step(_("Home"), _("centre button"), StepKind.BUTTON, 12, -1),
@@ -251,6 +252,7 @@ namespace Dstx.Widgets {
                 prompt_label.label = _("All done");
                 hint_label.label = _("Try your buttons on the right. The assignment is saved for this controller.");
                 detected_label.label = "";
+                apply_map.begin();
                 progress.fraction = 1.0;
                 step_counter.label = "";
                 back_button.sensitive = true;
@@ -263,7 +265,7 @@ namespace Dstx.Widgets {
             var step = steps[index];
             prompt_label.label = step.prompt ?? _("Press %s on your controller").printf(step.title);
             hint_label.label = step.hint;
-            detected_label.label = "";
+            detected_label.label = last_assignment;
             progress.fraction = (double) index / total;
             step_counter.label = _("Step %d of %d").printf(index + 1, total);
             back_button.sensitive = index > 0;
@@ -326,9 +328,9 @@ namespace Dstx.Widgets {
         private async void start() {
             try {
                 uint32 gen;
+                // The new table is applied once all steps are done; until then the pad on the
+                // right keeps reacting as before, so every press is visible.
                 original_map = yield dbus_client.get_pad_map(slot, out gen);
-                // Start with an empty table so only assigned buttons react while mapping
-                yield dbus_client.set_pad_map(slot, "# mapping wizard\n");
             } catch (Error e) {
                 warning("PadMappingDialog: %s", e.message);
             }
@@ -371,8 +373,14 @@ namespace Dstx.Widgets {
             return "%u".printf(code);
         }
 
+        private string raw_text(uint8 kind, uint16 code, uint8 dir) {
+            if (kind != 2) return _("button %u").printf(code);
+            return _("axis %s").printf(axis_name(code) + (dir == 2 ? "−" : "+"));
+        }
+
         private void handle_raw(uint8 kind, uint16 code, uint8 dir) {
             var step = steps[index];
+            detected_label.label = _("Detected: %s").printf(raw_text(kind, code, dir));
             string line;
             string summary;
             string probe;
@@ -418,8 +426,7 @@ namespace Dstx.Widgets {
 
             step.lines = line;
             step.summary = summary;
-            detected_label.label = _("Detected: %s").printf(summary);
-            apply_map.begin();
+            last_assignment = _("%s = %s").printf(step.title, summary);
             advance();
         }
 
@@ -441,7 +448,6 @@ namespace Dstx.Widgets {
 
         private void advance() {
             index++;
-            apply_map.begin();
             show_step();
         }
 
@@ -450,7 +456,7 @@ namespace Dstx.Widgets {
             index--;
             steps[index].lines = null;
             steps[index].summary = null;
-            apply_map.begin();
+            last_assignment = "";
             skip_button.visible = true;
             show_step();
         }
