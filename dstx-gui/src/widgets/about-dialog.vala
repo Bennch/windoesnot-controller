@@ -40,11 +40,10 @@ namespace Dstx.Widgets {
                 application_icon = "me.windoesnot.Controller",
                 version = "0.7.0",
                 developer_name = "WinDoesNot · based on DSTX",
-                copyright = "© 2026 André Lameira",
+                copyright = "© André Lameira · © 2026 WinDoesNot",
                 license_type = Gtk.License.GPL_3_0,
-                website = "https://dstxapp.org",
-                issue_url = "https://github.com/a-lameira/DSTX/issues",
-                support_url = "https://discord.gg/dstx"
+                website = "https://github.com/Bennch/windoesnot-controller",
+                issue_url = "https://github.com/Bennch/windoesnot-controller/issues"
             };
 
             string[] developers = { "André Lameira" };

@@ -98,7 +98,6 @@ DSTX/
 │   │   │   ├── color-picker-widget.vala         # LED color picker
 │   │   │   ├── color-picker-dialog.vala         # dialog for ColorPickerWidget
 │   │   │   ├── controller-card.vala             # selectable controller card
-│   │   │   ├── donations-dialog.vala            # donations dialog
 │   │   │   ├── ds4.vala                         # ds4-specific rendering (used by ControllerRenderer)
 │   │   │   ├── dualsense.vala                   # dualsense-specific rendering (used by ControllerRenderer)
 │   │   │   ├── nsw.vala                         # nintendo switch-specific rendering (used by ControllerRenderer)

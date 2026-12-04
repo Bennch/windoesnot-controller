@@ -1,10 +1,29 @@
-# DSTX
+<p align="center">
+  <img src="docs/brand/windoesnot-logo-dunkel.png#gh-light-mode-only" alt="WinDoesNot" width="320">
+  <img src="docs/brand/windoesnot-logo-hell.png#gh-dark-mode-only" alt="WinDoesNot" width="320">
+</p>
 
-Xbox 360 Controller Emulator for Linux. Supports Dualshock4, DualSense and Nintendo Switch Pro Controllers
+# WinDoesNot Controller
 
-![DSTX Screenshot](docs/images/dstx-screenshot.png)
+Use any gamepad as a standard Xbox 360 controller on the [WinDoesNot](https://windoesnot.me) desktop:
+DualShock 4, DualSense, Switch Pro and, new, any generic pad. Profiles, key bindings, vibration, stick
+dead zones and sensitivity. It is a fork of [DSTX](https://github.com/a-lameira/DSTX) by André Lameira
+(GPL-3.0; licence and credits stay).
 
-**Official Website:** [dstxapp.org](https://dstxapp.org)
+![WinDoesNot Controller](docs/images/windoesnot-controller.png)
+
+## What is different from DSTX
+
+- **Generic pads:** a generic evdev driver drives pads that are not DualShock/DualSense/Switch Pro.
+- **Mapping wizard** (*Zuordnen* / *Map*): press the button you want for each target on the template pad
+  and the table is stored per USB vendor/product. See [docs/pad-mapping.md](docs/pad-mapping.md).
+- Native desktop integration: tray actions, WinDoesNot palette and wordmark, light/dark and language follow
+  the desktop settings.
+- The controller list shows the real pad name, hides the virtual pads the daemon creates itself, no fake battery value.
+- Donation dialog and upstream support links removed.
+- `packaging/build-stage.sh` builds daemon, bridge and GUI from scratch for the image.
+
+## Upstream documentation (DSTX)
 
 ## Table of Contents
 
