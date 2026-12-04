@@ -3,7 +3,7 @@
 set -euo pipefail
 root=${1:?pass an absolute package staging directory}
 build=${2:?pass the Meson build directory}
-case "$root" in /tmp/*) ;; *) echo 'Only /tmp staging is supported' >&2; exit 2;; esac
+[ "${WDN_PACKAGE_BUILD:-}" = 1 ] || case "$root" in /tmp/*) ;; *) echo "Only /tmp staging is supported" >&2; exit 2;; esac
 src=$(cd "$(dirname "$0")/.." && pwd)
 DESTDIR="$root" meson install -C "$build" --no-rebuild
 install -Dm755 "$build/dstx-gui" "$root/usr/bin/windoesnot-controller"
