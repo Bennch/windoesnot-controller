@@ -98,7 +98,7 @@ namespace Dstx {
         private bool update_dialog_shown = false;
 
         // Download URL for core package (non-Flatpak)
-        private const string CORE_DOWNLOAD_URL = "https://dstxapp.org/#download";
+        private const string CORE_DOWNLOAD_URL = "https://github.com/Bennch/windoesnot-controller#readme";
 
         public MainWindow(DBusClient dbus_client) {
             Object();
@@ -1206,7 +1206,7 @@ namespace Dstx {
                     link_button.add_css_class("pill");
                     link_button.clicked.connect(() => {
                         try {
-                            var launcher = new Gtk.UriLauncher("https://dstxapp.org/#installInstructions");
+                            var launcher = new Gtk.UriLauncher("https://github.com/Bennch/windoesnot-controller#readme");
                             launcher.launch.begin(this, null, (obj, res) => {
                                 try {
                                     launcher.launch.end(res);
@@ -1240,7 +1240,7 @@ namespace Dstx {
                     error_dialog.response.connect((response) => {
                         if (response == "help") {
                             try {
-                                var launcher = new Gtk.UriLauncher("https://dstxapp.org/#installInstructions");
+                                var launcher = new Gtk.UriLauncher("https://github.com/Bennch/windoesnot-controller#readme");
                                 launcher.launch.begin(this, null, (obj, res) => {
                                     try {
                                         launcher.launch.end(res);
