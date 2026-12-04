@@ -32,7 +32,11 @@ using Dstx.Renderers;
 
 namespace Dstx.Widgets {
     public class NswWidget : ControllerRenderer {
-        public bool use_xbox_labels { get; set; default = false; }
+        private bool _use_xbox_labels = false;
+        public bool use_xbox_labels {
+            get { return _use_xbox_labels; }
+            set { if (_use_xbox_labels != value) { _use_xbox_labels = value; reload_base_image(); } }
+        }
         // ==================== DIMENSIONS ====================
         protected override int CANVAS_WIDTH { get { return 900; } }
         protected override int CANVAS_HEIGHT { get { return 690; } }
@@ -93,7 +97,9 @@ namespace Dstx.Widgets {
         public NswWidget(ControllerViewModel view_model) {
             base(view_model);
             // Redraw when the switch_layout flag changes
+            view_model.emulation_mode_changed.connect(() => reload_base_image());
             view_model.layout_mode_changed.connect(() => {
+                reload_base_image();
                 queue_draw();
                 queue_button_overlay_draw();
             });
@@ -105,7 +111,10 @@ namespace Dstx.Widgets {
         }
 
         protected override string get_base_svg_path() {
-            return "/org/dstx/gui/icons/nsw/base.svg";
+            // With Xbox labels (and the Xbox button positions) the drawing itself must say A at the bottom, too:
+            // the idle buttons are part of the base image, the overlay only paints pressed ones.
+            bool xbox = (use_xbox_labels || view_model.emulate_active) && view_model.layout_mode != 1;
+            return xbox ? "/org/dstx/gui/icons/nsw/base-xbox.svg" : "/org/dstx/gui/icons/nsw/base.svg";
         }
 
         protected override void draw_button_overlay(Cairo.Context cr, int canvas_width, int canvas_height, double scale) {

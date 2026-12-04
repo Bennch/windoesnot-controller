@@ -4,8 +4,12 @@ Pads that the daemon does not drive natively (anything but DualShock 4, DualSens
 handled by the generic evdev driver. Their buttons are often numbered differently from an Xbox pad
 ("B" is the bottom button). The **Map** button in the header opens a wizard that fixes this per device:
 
-1. The template pad on the left blinks the next target (A, B, X, Y, shoulders, triggers, Back, Start,
-   Home, stick clicks, D-pad, both sticks).
+1. Pick the layout your pad copies at the top: **Xbox**, **PlayStation** or **Nintendo** (preselected from
+   the pad's name). Only the drawing and the names change (A/B/X/Y, Cross/Circle/Square/Triangle, B/A/Y/X,
+   LB/L1/L, LT/L2/ZL, Back/Share/Minus ...); the positions are the same, so a button always lands on the
+   same place of the emulated pad. The choice is stored with the table (`# layout ps`).
+   The template pad on the left blinks the next target (face buttons, shoulders, triggers, the three small
+   buttons, stick clicks, D-pad, both sticks).
 2. Press the button you want to use for it on your pad. It is applied at once, so the pad on the right
    shows the result live. *Skip* leaves a target unassigned, *Back* redoes the previous one.
 3. The table is stored by the daemon per USB vendor/product in `/etc/dstx/padmaps/VVVV_PPPP.map` and
@@ -13,7 +17,7 @@ handled by the generic evdev driver. Their buttons are often numbered differentl
 
 ## Table format
 
-One entry per line, `#` starts a comment:
+One entry per line, `#` starts a comment (the wizard writes `# layout xbox|ps|nintendo` as one):
 
     key  <evdev code> <phy>                 button -> PHY_BTN_* index (see README keybind table)
     abs  <abs code> <+1|-1> <phy>           one side of an axis acts as a button (hat d-pad, ...)

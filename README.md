@@ -15,8 +15,8 @@ dead zones and sensitivity. It is a fork of [DSTX](https://github.com/a-lameira/
 ## What is different from DSTX
 
 - **Generic pads:** a generic evdev driver drives pads that are not DualShock/DualSense/Switch Pro.
-- **Mapping wizard** (*Zuordnen* / *Map*): press the button you want for each target on the template pad
-  and the table is stored per USB vendor/product. See [docs/pad-mapping.md](docs/pad-mapping.md).
+- **Mapping wizard** (*Zuordnen* / *Map*): choose the template your pad copies (Xbox, PlayStation or Nintendo, with that maker's
+  names and drawing), press the button you want for each target and the table is stored per USB vendor/product. See [docs/pad-mapping.md](docs/pad-mapping.md).
 - Native desktop integration: tray actions, WinDoesNot palette and wordmark, light/dark and language follow
   the desktop settings.
 - The controller list shows the real pad name, hides the virtual pads the daemon creates itself, no fake battery value.

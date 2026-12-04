@@ -17,7 +17,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
  * RESPONSIBILITIES:
- * - Walk the user through every button/stick of an Xbox pad, one at a time
+ * - Walk the user through every button/stick of a pad, one at a time; the template is chosen at
+ *   the top (Xbox, PlayStation or Nintendo: own labels and drawing, same positions)
  * - Left: the template pad with the current target blinking; right: the connected
  *   pad, live, so every assignment can be checked right away
  * - Read the raw input the daemon reports (GetRawInput) and build the per-device
@@ -30,10 +31,15 @@ using Adw;
 using Dstx.Core;
 using Dstx.Models;
 using Dstx.ViewModels;
+using Dstx.Renderers;
 
 namespace Dstx.Widgets {
     public class PadMappingDialog : Adw.Window {
         private enum StepKind { BUTTON, TRIGGER, DPAD, STICK }
+        private enum Layout { XBOX, PLAYSTATION, NINTENDO }
+
+        // Names of the first thirteen steps per layout (same positions, the maker's own labels)
+        private const string[] KEY_IDS = { "xbox", "ps", "nintendo" };
 
         private class Step {
             public string title;
@@ -63,6 +69,13 @@ namespace Dstx.Widgets {
         private uint8 slot;
 
         private Step[] steps;
+        private Layout layout = Layout.XBOX;
+        private ControllerViewModel live_vm;
+        private Gtk.Box template_slot;
+        private Gtk.Box live_slot;
+        private Gtk.Label template_title;
+        private Gtk.ToggleButton[] layout_buttons = {};
+        private bool switching_layout = false;
         private int index = 0;
         private bool finished = false;
         private string original_map = "";
@@ -101,17 +114,101 @@ namespace Dstx.Widgets {
             this.controller = controller;
             this.slot = (uint8) controller.slot;
 
+            layout = guess_layout(controller.product_name);
             build_steps();
-            build_ui(live_view_model);
+            build_ui();
+            apply_layout();
             show_step();
 
             close_request.connect(() => {
                 if (!finished && index < steps.length) restore_original.begin();
                 stop_timers();
+                template_vm.unbind();
+                live_vm.unbind();
                 return false;
             });
 
             start.begin();
+        }
+
+        // ==================== LAYOUT (Xbox / PlayStation / Nintendo) ====================
+
+        // A pad's name usually tells which maker's layout it copies; the user can change it at the top.
+        private static Layout guess_layout(string name) {
+            string n = name.down();
+            if (n.contains("nintendo") || n.contains("switch") || n.contains("joy-con") || n.contains("pro controller"))
+                return Layout.NINTENDO;
+            if (n.contains("playstation") || n.contains("dualshock") || n.contains("dualsense") || n.contains("ps3")
+                || n.contains("ps4") || n.contains("ps5") || n.contains("wireless controller"))
+                return Layout.PLAYSTATION;
+            return Layout.XBOX;
+        }
+
+        private string[] layout_titles() {
+            switch (layout) {
+                case Layout.PLAYSTATION:
+                    return { _("Cross"), _("Circle"), _("Square"), _("Triangle"), "L1", "R1", "L2", "R2",
+                             _("Share / Create"), _("Options"), _("PS button"), _("Left stick click"), _("Right stick click") };
+                case Layout.NINTENDO:
+                    return { "B", "A", "Y", "X", "L", "R", "ZL", "ZR",
+                             _("Minus (−)"), _("Plus (+)"), _("Home"), _("Left stick click"), _("Right stick click") };
+                default:
+                    return { "A", "B", "X", "Y", "LB", "RB", "LT", "RT",
+                             _("Back"), _("Start"), _("Home"), _("Left stick click"), _("Right stick click") };
+            }
+        }
+
+        private string layout_name() {
+            switch (layout) {
+                case Layout.PLAYSTATION: return _("PlayStation");
+                case Layout.NINTENDO: return _("Nintendo");
+                default: return _("Xbox");
+            }
+        }
+
+        private void apply_layout() {
+            var titles = layout_titles();
+            for (int i = 0; i < titles.length && i < steps.length; i++) steps[i].title = titles[i];
+
+            template_controller.emulate_active = (layout == Layout.XBOX);
+            template_vm.native_labels = (layout != Layout.XBOX);
+            live_vm.native_labels = (layout != Layout.XBOX);
+            template_title.label = _("Template (%s)").printf(layout_name());
+            swap_widget(template_slot, make_widget(template_vm));
+            swap_widget(live_slot, make_widget(live_vm));
+            // The overlays draw once when created: tell them the labels changed
+            Idle.add(() => { live_vm.force_refresh(); template_vm.force_refresh(); return Source.REMOVE; });
+
+            switching_layout = true;
+            for (int i = 0; i < layout_buttons.length; i++) layout_buttons[i].active = ((int) layout == i);
+            switching_layout = false;
+            if (prompt_label != null && index < steps.length) show_step();
+        }
+
+        private Gtk.Widget make_widget(ControllerViewModel vm) {
+            ControllerRenderer widget;
+            if (layout == Layout.PLAYSTATION) {
+                widget = new DualsenseWidget(vm);
+            } else {
+                var nsw = new NswWidget(vm);
+                nsw.use_xbox_labels = (layout == Layout.XBOX);
+                widget = nsw;
+            }
+            widget.hexpand = true;
+            widget.vexpand = true;
+            return widget;
+        }
+
+        private void swap_widget(Gtk.Box slot, Gtk.Widget widget) {
+            var old = slot.get_first_child();
+            if (old != null) slot.remove(old);
+            slot.append(widget);
+        }
+
+        private void choose_layout(Layout wanted) {
+            if (switching_layout || wanted == layout) return;
+            layout = wanted;
+            apply_layout();
         }
 
         // ==================== STEPS ====================
@@ -150,7 +247,7 @@ namespace Dstx.Widgets {
 
         // ==================== UI ====================
 
-        private void build_ui(ControllerViewModel live_view_model) {
+        private void build_ui() {
             template_controller = new Controller(99);
             template_controller.controller_type = ControllerType.NSW_PRO;
             template_controller.connected = true;
@@ -159,14 +256,26 @@ namespace Dstx.Widgets {
             template_vm = new ControllerViewModel();
             template_vm.bind(template_controller);
 
-            var template_widget = new NswWidget(template_vm);
-            template_widget.use_xbox_labels = true;
-            template_widget.hexpand = true;
-            template_widget.vexpand = true;
-            var live_widget = new NswWidget(live_view_model);
-            live_widget.use_xbox_labels = true;
-            live_widget.hexpand = true;
-            live_widget.vexpand = true;
+            live_vm = new ControllerViewModel();
+            live_vm.bind(controller);
+            template_slot = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
+            template_slot.vexpand = true;
+            live_slot = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
+            live_slot.vexpand = true;
+
+            // Which maker's pad does yours look like? Only labels and drawing change; the positions stay.
+            var layout_row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 0);
+            layout_row.add_css_class("linked");
+            layout_row.halign = Gtk.Align.CENTER;
+            string[] layout_labels = { _("Xbox"), _("PlayStation"), _("Nintendo") };
+            for (int i = 0; i < layout_labels.length; i++) {
+                var button = new Gtk.ToggleButton.with_label(layout_labels[i]);
+                if (i > 0) button.group = layout_buttons[0];
+                int which = i;
+                button.toggled.connect(() => { if (button.active) choose_layout((Layout) which); });
+                layout_buttons += button;
+                layout_row.append(button);
+            }
 
             prompt_label = new Gtk.Label("");
             prompt_label.add_css_class("title-1");
@@ -184,8 +293,18 @@ namespace Dstx.Widgets {
             var columns = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 18);
             columns.homogeneous = true;
             columns.vexpand = true;
-            columns.append(column(_("Template (Xbox)"), template_widget));
-            columns.append(column(_("Your controller"), live_widget));
+            template_title = new Gtk.Label("");
+            template_title.add_css_class("heading");
+            var template_column = new Gtk.Box(Gtk.Orientation.VERTICAL, 6);
+            template_column.append(template_title);
+            template_column.append(template_slot);
+            var live_column = new Gtk.Box(Gtk.Orientation.VERTICAL, 6);
+            var live_title = new Gtk.Label(_("Your controller"));
+            live_title.add_css_class("heading");
+            live_column.append(live_title);
+            live_column.append(live_slot);
+            columns.append(template_column);
+            columns.append(live_column);
 
             progress = new Gtk.ProgressBar();
             step_counter = new Gtk.Label("");
@@ -223,6 +342,7 @@ namespace Dstx.Widgets {
             content.margin_bottom = 18;
             content.margin_start = 24;
             content.margin_end = 24;
+            content.append(layout_row);
             content.append(prompt_label);
             content.append(hint_label);
             content.append(columns);
@@ -235,15 +355,6 @@ namespace Dstx.Widgets {
             toolbar.add_top_bar(new Adw.HeaderBar());
             toolbar.set_content(content);
             set_content(toolbar);
-        }
-
-        private Gtk.Widget column(string title, Gtk.Widget widget) {
-            var box = new Gtk.Box(Gtk.Orientation.VERTICAL, 6);
-            var label = new Gtk.Label(title);
-            label.add_css_class("heading");
-            box.append(label);
-            box.append(widget);
-            return box;
         }
 
         private void show_step() {
@@ -331,6 +442,13 @@ namespace Dstx.Widgets {
                 // The new table is applied once all steps are done; until then the pad on the
                 // right keeps reacting as before, so every press is visible.
                 original_map = yield dbus_client.get_pad_map(slot, out gen);
+                foreach (var line in original_map.split("\n")) {
+                    if (!line.has_prefix("# layout ")) continue;
+                    string id = line.substring(9).strip();
+                    for (int i = 0; i < KEY_IDS.length; i++) {
+                        if (KEY_IDS[i] == id) choose_layout((Layout) i);
+                    }
+                }
             } catch (Error e) {
                 warning("PadMappingDialog: %s", e.message);
             }
@@ -432,6 +550,7 @@ namespace Dstx.Widgets {
 
         private string build_map() {
             var sb = new StringBuilder("# mapping wizard\n");
+            sb.append("# layout ").append(KEY_IDS[(int) layout]).append("\n");
             foreach (var s in steps) {
                 if (s.lines != null) sb.append(s.lines).append("\n");
             }

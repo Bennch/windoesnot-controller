@@ -113,7 +113,10 @@ namespace Dstx.ViewModels {
         public bool r2 { get { return _r2; } }
         
         public uint8 deadzone { get { return _deadzone; } }
-        public bool emulate_active { get { return _emulate_active; } }
+        // The mapping wizard shows a PlayStation or Nintendo template with that maker's own labels:
+        // true makes widgets draw the pad's native labels instead of the Xbox emulation ones.
+        public bool native_labels { get; set; default = false; }
+        public bool emulate_active { get { return _emulate_active && !native_labels; } }
         public int battery { get { return _battery; } }
         public bool is_bluetooth { get { return _is_bluetooth; } }
         public bool rumble_active { get { return _rumble_active; } }
