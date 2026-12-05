@@ -715,9 +715,14 @@ void *controller_worker(void *arg) {
         // Close HIDRAW fd - we no longer need it
         close(fd);
         
-        // Open event device
-        int event_fd = -1;
-        for (int i = 0; i < slot->num_input_nodes; i++) {
+        // Open event device. The worker reads through a duplicate of nsw_init's own descriptor: an exclusive
+        // grab (EVIOCGRAB, hides the physical pad from games) belongs to one open file description and would
+        // silence a second, separately opened descriptor - the pad would stop responding.
+        int event_fd = nsw_dup_event_fd(slot);
+        if (event_fd >= 0) {
+            syslog(LOG_INFO, "NSW: Reading through the event descriptor of nsw_init");
+        }
+        for (int i = 0; event_fd < 0 && i < slot->num_input_nodes; i++) {
             if (strstr(slot->input_nodes[i].path, "event") != NULL &&
                 strstr(slot->input_nodes[i].name, "IMU") == NULL) {
                 event_fd = open(slot->input_nodes[i].path, O_RDWR | O_NONBLOCK);
