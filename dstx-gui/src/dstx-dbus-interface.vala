@@ -134,11 +134,11 @@ public interface DstxDBus : Object {
     [DBus (name = "SetUHID")]
     public abstract async void set_uhid(uint8 slot, bool enable) throws DBusError, IOError;
     
-    [DBus (name = "GetBtOffset")]
-    public abstract async bool get_bt_offset() throws DBusError, IOError;
+    [DBus (name = "GetStickAutoCenter")]
+    public abstract async bool get_stick_autocenter() throws DBusError, IOError;
 
-    [DBus (name = "SetBtOffset")]
-    public abstract async void set_bt_offset(bool enable) throws DBusError, IOError;
+    [DBus (name = "SetStickAutoCenter")]
+    public abstract async void set_stick_autocenter(bool enable) throws DBusError, IOError;
 
     [DBus (name = "SetDebounce")]
     public abstract async void set_debounce(uint8 slot, bool enable) throws DBusError, IOError;

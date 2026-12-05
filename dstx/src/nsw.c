@@ -62,16 +62,14 @@
 #define NSW_UINPUT_RATE_LIMIT_US   4000   // 4ms minimum between uinput events
 #define NSW_MAX_RUMBLE_LOGS          5    // Maximum rumble logs per second
 
-// Fixed offsets for Bluetooth connection (empirical average values)
-// X: add; Y: subtract
-// Only for old kernels whose hid-nintendo reports Bluetooth sticks off-centre. Current kernels (7.x) already
-// report them centred, and the fixed offsets then leave every stick permanently pushed by about 9 %
-// (camera spinning in games). Off by default; the file /etc/dstx/nsw-bt-offset (switch in WinDoesNot Settings >
-// Input) or DSTX_NSW_BT_OFFSET=1 turns it on.
-#define NSW_BT_OFFSET_LX 2545
-#define NSW_BT_OFFSET_LY 2978
-#define NSW_BT_OFFSET_RX 2438
-#define NSW_BT_OFFSET_RY 2873
+// Stick centre: some kernels (and some controllers) report a resting stick off-centre, which makes the camera
+// spin in games. Instead of fixed numbers the daemon learns the resting position of every stick: when a stick
+// stays perfectly still for a while and close to the middle, that position is taken as the centre. Switch off
+// with the file /etc/dstx/nsw-no-autocenter (switch in WinDoesNot Settings > Input and in the controller app).
+#define NSW_AC_STILL_BAND     600     // a stick counts as still within +-600 (about 2 %)
+#define NSW_AC_STILL_MS      1500     // ... for this long
+#define NSW_AC_MAX_OFFSET    6000     // a centre further away than about 18 % is a held stick, not a resting one
+#define NSW_AC_MIN_CHANGE     120     // do not chase tiny changes
 
 // ========================================================================
 // INTERNAL STRUCTURES (COMPLETELY PRIVATE)
@@ -114,6 +112,11 @@ typedef struct {
     
     // ===== STICK VALUES (already normalized by kernel) =====
     int16_t lx, ly, rx, ry;
+
+    // ===== STICK CENTRE LEARNED AT RUN TIME (see NSW_AC_*) =====
+    int32_t ac_off[4];               // learned centre per axis: LX LY RX RY
+    int32_t ac_anchor[4];            // position the current still phase started at
+    long ac_since[2];                // when the left / right stick became still (ms), 0 = moving
     
     // ===== RAW PHYSICAL BUTTON STATE (persistent across calls) =====
     uint8_t phy_raw[PHY_BTN_COUNT];
@@ -680,31 +683,66 @@ static void padmap_poll(nsw_context_t *ctx, controller_t *slot)
     }
 }
 
-static bool nsw_bt_offset_enabled(void)
+static long nsw_now_ms(void)
 {
-    // The file is looked at again every two seconds, so the switch in WinDoesNot Settings > Input takes
-    // effect without restarting the daemon.
-    static _Atomic int enabled = -1;
-    static _Atomic long checked_ms = 0;
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
-    long now = (long)ts.tv_sec * 1000L + ts.tv_nsec / 1000000L;
+    return (long)ts.tv_sec * 1000L + ts.tv_nsec / 1000000L;
+}
+
+static bool nsw_autocenter_enabled(void)
+{
+    // The file is looked at again every two seconds, so the switches take effect without restarting the daemon.
+    static _Atomic int enabled = -1;
+    static _Atomic long checked_ms = 0;
+    long now = nsw_now_ms();
     if (atomic_load(&enabled) < 0 || now - atomic_load(&checked_ms) >= 2000) {
-        const char *env = getenv("DSTX_NSW_BT_OFFSET");
-        atomic_store(&enabled, (env && env[0] == '1') || access("/etc/dstx/nsw-bt-offset", F_OK) == 0);
+        atomic_store(&enabled, access("/etc/dstx/nsw-no-autocenter", F_OK) != 0);
         atomic_store(&checked_ms, now);
     }
     return atomic_load(&enabled) != 0;
 }
 
+// Learn the resting position of one stick (axes a, a+1 of ac_*). Returns nothing; updates ctx->ac_off.
+static void nsw_autocenter_stick(nsw_context_t *ctx, int stick, int16_t x, int16_t y, long now)
+{
+    int a = stick * 2;
+    int32_t cur[2] = { x, y };
+    bool moved = false;
+    for (int i = 0; i < 2; i++) {
+        int32_t d = cur[i] - ctx->ac_anchor[a + i];
+        if (d > NSW_AC_STILL_BAND || d < -NSW_AC_STILL_BAND) moved = true;
+    }
+    if (moved || ctx->ac_since[stick] == 0) {
+        ctx->ac_anchor[a] = cur[0];
+        ctx->ac_anchor[a + 1] = cur[1];
+        ctx->ac_since[stick] = now;
+        return;
+    }
+    if (now - ctx->ac_since[stick] < NSW_AC_STILL_MS) return;
+    for (int i = 0; i < 2; i++) {
+        int32_t c = ctx->ac_anchor[a + i];
+        if (c > NSW_AC_MAX_OFFSET || c < -NSW_AC_MAX_OFFSET) return;    // held, not resting
+    }
+    for (int i = 0; i < 2; i++) {
+        int32_t c = ctx->ac_anchor[a + i];
+        int32_t d = c - ctx->ac_off[a + i];
+        if (d > NSW_AC_MIN_CHANGE || d < -NSW_AC_MIN_CHANGE) {
+            ctx->ac_off[a + i] = c;
+            syslog(LOG_INFO, "NSW: Slot %d stick centre learned: %s %d", ctx->slot_index,
+                   (const char *[]){"LX","LY","RX","RY"}[a + i], (int)c);
+        }
+    }
+    ctx->ac_since[stick] = now;
+}
+
 /**
- * nsw_apply_transforms - Applies transforms to axes, including BT correction
+ * nsw_apply_transforms - Applies transforms to axes, including the learned stick centre
  * @param slot: Pointer to slot
  * @param ctx: NSW context
  *
  * The kernel already provides values in the correct standard (Y positive = down).
- * For Bluetooth on old kernels, fixed offsets can be switched on (see nsw_bt_offset_enabled).
- * By default no correction is applied.
+ * The resting position of each stick is learned at run time (see nsw_autocenter_stick).
  */
 static void nsw_apply_transforms(controller_t *slot, nsw_context_t *ctx)
 {
@@ -716,12 +754,15 @@ static void nsw_apply_transforms(controller_t *slot, nsw_context_t *ctx)
     int16_t rx = ctx->rx;
     int16_t ry = ctx->ry;
     
-    // === BLUETOOTH CORRECTION (fixed offset) ===
-    if (slot->is_bluetooth && !ctx->generic && nsw_bt_offset_enabled()) {
-        lx = clamp_axis(lx + NSW_BT_OFFSET_LX);
-        ly = clamp_axis(ly - NSW_BT_OFFSET_LY);
-        rx = clamp_axis(rx + NSW_BT_OFFSET_RX);
-        ry = clamp_axis(ry - NSW_BT_OFFSET_RY);
+    // === STICK CENTRE (learned) ===
+    if (!ctx->generic && nsw_autocenter_enabled()) {
+        long now = nsw_now_ms();
+        nsw_autocenter_stick(ctx, 0, lx, ly, now);
+        nsw_autocenter_stick(ctx, 1, rx, ry, now);
+        lx = clamp_axis((int32_t)lx - ctx->ac_off[0]);
+        ly = clamp_axis((int32_t)ly - ctx->ac_off[1]);
+        rx = clamp_axis((int32_t)rx - ctx->ac_off[2]);
+        ry = clamp_axis((int32_t)ry - ctx->ac_off[3]);
     }
     
     // Store normalized values

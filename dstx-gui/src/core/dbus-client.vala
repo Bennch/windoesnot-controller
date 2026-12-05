@@ -642,14 +642,14 @@ namespace Dstx.Core {
             yield proxy.set_uhid(slot, enable);
         }
         
-        public async bool get_bt_offset() throws Error {
+        public async bool get_stick_autocenter() throws Error {
             if (proxy == null) throw new DBusError.FAILED("D-Bus not connected");
-            return yield proxy.get_bt_offset();
+            return yield proxy.get_stick_autocenter();
         }
 
-        public async void set_bt_offset(bool enable) throws Error {
+        public async void set_stick_autocenter(bool enable) throws Error {
             if (proxy == null) throw new DBusError.FAILED("D-Bus not connected");
-            yield proxy.set_bt_offset(enable);
+            yield proxy.set_stick_autocenter(enable);
         }
 
         public async void set_debounce(uint8 slot, bool enable) throws Error {

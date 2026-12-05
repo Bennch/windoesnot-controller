@@ -1964,8 +1964,8 @@ msgstr "Verwaltung und Emulation für Gamecontroller"
 #~ msgid "right trigger"
 #~ msgstr "rechter Trigger"
 
-msgid "Correct stick centre (Bluetooth)"
-msgstr "Stick-Mitte korrigieren (Bluetooth)"
+msgid "Learn stick centre automatically"
+msgstr "Stick-Mitte automatisch lernen"
 
-msgid "Only switch on if the sticks do not rest at zero (old kernels). Otherwise leave it off, or the sticks drift."
-msgstr "Nur einschalten, wenn die Sticks in Ruhe nicht auf null stehen (alte Kernel). Sonst aus lassen, sonst driften die Sticks."
+msgid "Fixes sticks that do not rest at zero. The centre is learned while a stick stays still for a moment."
+msgstr "Behebt Sticks, die in Ruhe nicht auf null stehen. Die Mitte wird gelernt, sobald ein Stick einen Moment still bleibt."

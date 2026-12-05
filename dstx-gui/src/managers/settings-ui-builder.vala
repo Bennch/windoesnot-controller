@@ -1119,21 +1119,21 @@ led_mode_row.notify["selected"].connect(() => {
             });
             group.add(debounce_switch);
 
-            // Switch Pro over Bluetooth: optional fixed stick-centre correction (only helps on old kernels)
-            if (current_controller.controller_type == ControllerType.NSW_PRO && current_controller.is_bluetooth) {
-                var offset_switch = new Adw.SwitchRow();
-                offset_switch.set_title(_("Correct stick centre (Bluetooth)"));
-                offset_switch.set_subtitle(_("Only switch on if the sticks do not rest at zero (old kernels). Otherwise leave it off, or the sticks drift."));
+            // Switch Pro: learn the resting centre of the sticks (fixes drifting / off-centre sticks)
+            if (current_controller.controller_type == ControllerType.NSW_PRO) {
+                var centre_switch = new Adw.SwitchRow();
+                centre_switch.set_title(_("Learn stick centre automatically"));
+                centre_switch.set_subtitle(_("Fixes sticks that do not rest at zero. The centre is learned while a stick stays still for a moment."));
                 bool loading = true;
-                controller.get_bt_offset.begin((obj, res) => {
-                    offset_switch.set_active(controller.get_bt_offset.end(res));
+                controller.get_stick_autocenter.begin((obj, res) => {
+                    centre_switch.set_active(controller.get_stick_autocenter.end(res));
                     loading = false;
                 });
-                offset_switch.notify["active"].connect(() => {
+                centre_switch.notify["active"].connect(() => {
                     if (loading || building_ui) return;
-                    controller.set_bt_offset.begin(offset_switch.get_active());
+                    controller.set_stick_autocenter.begin(centre_switch.get_active());
                 });
-                group.add(offset_switch);
+                group.add(centre_switch);
             }
 
             return group;

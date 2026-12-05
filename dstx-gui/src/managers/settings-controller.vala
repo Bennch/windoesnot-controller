@@ -380,12 +380,12 @@ namespace Dstx.Managers {
             yield dbus_client.set_uhid((uint8)_current_controller.slot, is_uhid);
         }
 
-        public async bool get_bt_offset() {
-            try { return yield dbus_client.get_bt_offset(); } catch (Error e) { return false; }
+        public async bool get_stick_autocenter() {
+            try { return yield dbus_client.get_stick_autocenter(); } catch (Error e) { return true; }
         }
 
-        public async void set_bt_offset(bool enabled) {
-            try { yield dbus_client.set_bt_offset(enabled); } catch (Error e) { warning("SetBtOffset failed: %s", e.message); }
+        public async void set_stick_autocenter(bool enabled) {
+            try { yield dbus_client.set_stick_autocenter(enabled); } catch (Error e) { warning("SetStickAutoCenter failed: %s", e.message); }
         }
 
         public async void set_debounce(bool enabled) {
