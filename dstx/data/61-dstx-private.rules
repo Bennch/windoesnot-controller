@@ -1,0 +1,7 @@
+# The physical Switch Pro Controller belongs to the controller daemon (root). Games (Wine/Proton: SDL HIDAPI) and
+# Steam must not open its hidraw node: they send their own commands to the pad while the kernel driver (hid-nintendo)
+# is still reading the stick calibration and setting the pad up. That corrupts the calibration (one stick pegged at
+# rest, "Failed to read left stick cal"), makes subcommands time out and the pad lose input reports. Games get the
+# virtual pad (DSTX Virtual Xpad) instead. Must run before 73-seat-late.rules, which turns "uaccess" into a user ACL.
+SUBSYSTEM=="hidraw", KERNELS=="0005:057E:2009.*", TAG-="uaccess", TAG-="seat", MODE="0600", GROUP="root"
+SUBSYSTEM=="hidraw", KERNELS=="0003:057E:2009.*", TAG-="uaccess", TAG-="seat", MODE="0600", GROUP="root"
