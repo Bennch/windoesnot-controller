@@ -64,6 +64,9 @@
 
 // Fixed offsets for Bluetooth connection (empirical average values)
 // X: add; Y: subtract
+// Only for old kernels whose hid-nintendo reports Bluetooth sticks off-centre. Current kernels (7.x) already
+// report them centred, and the fixed offsets then leave every stick permanently pushed by about 9 %
+// (camera spinning in games). Off by default; DSTX_NSW_BT_OFFSET=1 or the file /etc/dstx/nsw-bt-offset turns it on.
 #define NSW_BT_OFFSET_LX 2545
 #define NSW_BT_OFFSET_LY 2978
 #define NSW_BT_OFFSET_RX 2438
@@ -676,14 +679,24 @@ static void padmap_poll(nsw_context_t *ctx, controller_t *slot)
     }
 }
 
+static bool nsw_bt_offset_enabled(void)
+{
+    static int enabled = -1;
+    if (enabled < 0) {
+        const char *env = getenv("DSTX_NSW_BT_OFFSET");
+        enabled = (env && env[0] == '1') || access("/etc/dstx/nsw-bt-offset", F_OK) == 0;
+    }
+    return enabled;
+}
+
 /**
  * nsw_apply_transforms - Applies transforms to axes, including BT correction
  * @param slot: Pointer to slot
  * @param ctx: NSW context
  *
  * The kernel already provides values in the correct standard (Y positive = down).
- * For Bluetooth, fixed offsets are applied to correct a kernel bug.
- * For USB, no correction is applied.
+ * For Bluetooth on old kernels, fixed offsets can be switched on (see nsw_bt_offset_enabled).
+ * By default no correction is applied.
  */
 static void nsw_apply_transforms(controller_t *slot, nsw_context_t *ctx)
 {
@@ -696,7 +709,7 @@ static void nsw_apply_transforms(controller_t *slot, nsw_context_t *ctx)
     int16_t ry = ctx->ry;
     
     // === BLUETOOTH CORRECTION (fixed offset) ===
-    if (slot->is_bluetooth && !ctx->generic) {
+    if (slot->is_bluetooth && !ctx->generic && nsw_bt_offset_enabled()) {
         lx = clamp_axis(lx + NSW_BT_OFFSET_LX);
         ly = clamp_axis(ly - NSW_BT_OFFSET_LY);
         rx = clamp_axis(rx + NSW_BT_OFFSET_RX);
