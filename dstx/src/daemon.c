@@ -483,6 +483,76 @@ static int generic_setup(int idx, controller_t *slot, const char *path) {
 }
 
 // ===== CONTROLLER WORKER =====
+// ===== Hide the physical pad from games while the virtual pad is active =====
+// Games would otherwise see both pads (the real one through evdev/hidraw, ours through uinput) and every input
+// arrives twice. evdev nodes are grabbed; the hidraw node (SDL/Wine read it directly) is made root-only.
+static signed char g_physical_hidden[MAX_SLOTS];
+static bool g_physical_init;
+static int g_hide_fds[MAX_SLOTS][MAX_INPUT_NODES];
+
+static bool hidraw_of_event(const char *event_path, char *out, size_t size)
+{
+    const char *name = strrchr(event_path, '/');
+    name = name ? name + 1 : event_path;
+    char dir[PATH_MAX];
+    snprintf(dir, sizeof(dir), "/sys/class/input/%s/device/device/hidraw", name);
+    DIR *d = opendir(dir);
+    if (!d) return false;
+    struct dirent *entry;
+    bool found = false;
+    while ((entry = readdir(d)) != NULL) {
+        if (strncmp(entry->d_name, "hidraw", 6) == 0) {
+            snprintf(out, size, "/dev/%s", entry->d_name);
+            found = true;
+            break;
+        }
+    }
+    closedir(d);
+    return found;
+}
+
+static void physical_set_hidden(controller_t *slot, int idx, bool hide)
+{
+    if (idx < 0 || idx >= MAX_SLOTS) return;
+    if (!g_physical_init) {
+        memset(g_physical_hidden, -1, sizeof(g_physical_hidden));
+        for (int i = 0; i < MAX_SLOTS; i++)
+            for (int j = 0; j < MAX_INPUT_NODES; j++) g_hide_fds[i][j] = -1;
+        g_physical_init = true;
+    }
+    if (g_physical_hidden[idx] == (hide ? 1 : 0)) return;   // -1 = not decided yet: apply once, also when not hiding
+    char hid[PATH_MAX];
+    hid[0] = '\0';
+    if (IS_EVDEV_TYPE(slot->type)) {
+        if (!hidraw_of_event(slot->dev_path, hid, sizeof(hid))) hid[0] = '\0';
+    } else {
+        snprintf(hid, sizeof(hid), "%s", slot->dev_path);
+    }
+    if (hid[0] != '\0') {
+        // Mode 0600 also switches off the ACL entry that the login session grants to the user.
+        if (chmod(hid, hide ? 0600 : 0660) != 0)
+            syslog(LOG_WARNING, "DSTX: Slot %d: chmod %s failed: %s", idx, hid, strerror(errno));
+    }
+    if (!IS_EVDEV_TYPE(slot->type)) {
+        // DS4 / DualSense are read through hidraw; the kernel driver's event nodes are what games would see too.
+        for (int j = 0; j < MAX_INPUT_NODES; j++) {
+            if (g_hide_fds[idx][j] >= 0) { close(g_hide_fds[idx][j]); g_hide_fds[idx][j] = -1; }
+        }
+        if (hide && hid[0] != '\0') {
+            char nodes[MAX_INPUT_NODES][PATH_MAX];
+            int n = discover_all_input_nodes(hid, nodes, MAX_INPUT_NODES);
+            for (int j = 0; j < n; j++) {
+                int fd = open(nodes[j], O_RDONLY | O_NONBLOCK | O_CLOEXEC);
+                if (fd < 0) continue;
+                if (ioctl(fd, EVIOCGRAB, 1) != 0) { close(fd); continue; }
+                g_hide_fds[idx][j] = fd;
+            }
+        }
+    }
+    g_physical_hidden[idx] = hide ? 1 : 0;
+    syslog(LOG_INFO, "DSTX: Slot %d: physical pad %s", idx, hide ? "hidden from games" : "visible");
+}
+
 void *controller_worker(void *arg) {
     thread_args_t *args = (thread_args_t *)arg;
     int idx = args->slot_index;
@@ -964,9 +1034,11 @@ worker_ready:;
             }
         }
 
-        // Generic pads: hide the physical device from games while the virtual pad is active
-        if (slot->type == TYPE_GENERIC) {
-            nsw_set_grab(slot, emu_req && (ufd >= 0 || uhid_fd >= 0));
+        // Hide the physical device from games while the virtual pad is active (no double inputs)
+        {
+            bool hide = emu_req && (ufd >= 0 || uhid_fd >= 0);
+            if (IS_EVDEV_TYPE(slot->type)) nsw_set_grab(slot, hide);
+            physical_set_hidden(slot, idx, hide);
         }
 
         // ===== EFFECTS PROCESSING =====
@@ -1166,6 +1238,7 @@ after_poll_processing:
     // ===== CLEANUP - THREAD WILL BE TERMINATED =====
     syslog(LOG_INFO, "DSTX: Terminating thread for slot %d", idx);
     
+    physical_set_hidden(slot, idx, false);
     if (IS_EVDEV_TYPE(slot->type)) {
         nsw_cleanup(slot);
     }

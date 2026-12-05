@@ -715,6 +715,37 @@ static void handle_set_debounce(DBusConnection *conn, DBusMessage *msg) {
     send_basic_reply(conn, msg);
 }
 
+#define NSW_BT_OFFSET_FILE "/etc/dstx/nsw-bt-offset"
+
+static void handle_get_bt_offset(DBusConnection *conn, DBusMessage *msg) {
+    DBusMessage *reply = dbus_message_new_method_return(msg);
+    if (!reply) { send_error(conn, msg, DBUS_ERROR_FAILED, "Failed to create reply"); return; }
+    dbus_bool_t on = access(NSW_BT_OFFSET_FILE, F_OK) == 0;
+    dbus_message_append_args(reply, DBUS_TYPE_BOOLEAN, &on, DBUS_TYPE_INVALID);
+    dbus_connection_send(conn, reply, NULL);
+    dbus_message_unref(reply);
+    atomic_fetch_add(&g_methods_called, 1);
+}
+
+// Switch Pro over Bluetooth: fixed stick offset correction on/off (the daemon re-reads the file every 2 s)
+static void handle_set_bt_offset(DBusConnection *conn, DBusMessage *msg) {
+    dbus_bool_t enable;
+    if (!dbus_message_get_args(msg, NULL, DBUS_TYPE_BOOLEAN, &enable, DBUS_TYPE_INVALID)) {
+        send_error(conn, msg, DBUS_ERROR_INVALID_ARGS, "Expected enable");
+        return;
+    }
+    if (enable) {
+        mkdir("/etc/dstx", 0755);
+        int fd = open(NSW_BT_OFFSET_FILE, O_WRONLY | O_CREAT | O_CLOEXEC, 0644);
+        if (fd < 0) { send_error(conn, msg, DBUS_ERROR_FAILED, "Cannot write setting"); return; }
+        close(fd);
+    } else if (unlink(NSW_BT_OFFSET_FILE) != 0 && errno != ENOENT) {
+        send_error(conn, msg, DBUS_ERROR_FAILED, "Cannot remove setting");
+        return;
+    }
+    send_basic_reply(conn, msg);
+}
+
 static void handle_set_invert_ly(DBusConnection *conn, DBusMessage *msg) {
     unsigned char slot;
     dbus_bool_t enable;
@@ -1456,6 +1487,8 @@ static DBusHandlerResult message_handler(DBusConnection *conn,
     HANDLE("SetEmulate", handle_set_emulate)
     HANDLE("SetUHID", handle_set_uhid)
     HANDLE("SetDebounce", handle_set_debounce)
+    HANDLE("GetBtOffset", handle_get_bt_offset)
+    HANDLE("SetBtOffset", handle_set_bt_offset)
     HANDLE("SetLEDReapply", handle_set_led_reapply)
     HANDLE("SetRumbleActive", handle_set_rumble_active)
     HANDLE("SetInvertLY", handle_set_invert_ly)

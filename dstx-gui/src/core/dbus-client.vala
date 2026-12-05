@@ -642,6 +642,16 @@ namespace Dstx.Core {
             yield proxy.set_uhid(slot, enable);
         }
         
+        public async bool get_bt_offset() throws Error {
+            if (proxy == null) throw new DBusError.FAILED("D-Bus not connected");
+            return yield proxy.get_bt_offset();
+        }
+
+        public async void set_bt_offset(bool enable) throws Error {
+            if (proxy == null) throw new DBusError.FAILED("D-Bus not connected");
+            yield proxy.set_bt_offset(enable);
+        }
+
         public async void set_debounce(uint8 slot, bool enable) throws Error {
             if (proxy == null) throw new DBusError.FAILED("D-Bus not connected");
             yield proxy.set_debounce(slot, enable);

@@ -1963,3 +1963,9 @@ msgstr "Verwaltung und Emulation für Gamecontroller"
 
 #~ msgid "right trigger"
 #~ msgstr "rechter Trigger"
+
+msgid "Correct stick centre (Bluetooth)"
+msgstr "Stick-Mitte korrigieren (Bluetooth)"
+
+msgid "Only switch on if the sticks do not rest at zero (old kernels). Otherwise leave it off, or the sticks drift."
+msgstr "Nur einschalten, wenn die Sticks in Ruhe nicht auf null stehen (alte Kernel). Sonst aus lassen, sonst driften die Sticks."

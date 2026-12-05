@@ -1418,7 +1418,7 @@ void nsw_send_rumble(int fd, controller_t *slot, uint16_t freq_left, uint16_t fr
 }
 
 /**
- * nsw_set_grab - Exclusive access to the physical pad (generic pads only)
+ * nsw_set_grab - Exclusive access to the physical pad (Switch Pro and generic pads)
  *
  * While emulation is active the virtual pad replaces the physical one, so the
  * physical device must be hidden from games to avoid double inputs.
@@ -1426,11 +1426,11 @@ void nsw_send_rumble(int fd, controller_t *slot, uint16_t freq_left, uint16_t fr
 void nsw_set_grab(controller_t *slot, bool grab)
 {
     nsw_context_t *ctx = get_context(slot);
-    if (!ctx || !ctx->initialized || !ctx->generic || ctx->event_fd < 0) return;
+    if (!ctx || !ctx->initialized || ctx->event_fd < 0) return;
     if (ctx->grabbed == grab) return;
     if (ioctl(ctx->event_fd, EVIOCGRAB, grab ? 1 : 0) == 0) {
         ctx->grabbed = grab;
-        syslog(LOG_INFO, "GENERIC: Slot %d %s physical device", ctx->slot_index, grab ? "grabbed" : "released");
+        syslog(LOG_INFO, "NSW: Slot %d %s physical device", ctx->slot_index, grab ? "grabbed" : "released");
     } else {
         syslog(LOG_WARNING, "GENERIC: EVIOCGRAB failed: %s", strerror(errno));
     }
