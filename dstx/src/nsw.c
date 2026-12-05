@@ -66,7 +66,8 @@
 // X: add; Y: subtract
 // Only for old kernels whose hid-nintendo reports Bluetooth sticks off-centre. Current kernels (7.x) already
 // report them centred, and the fixed offsets then leave every stick permanently pushed by about 9 %
-// (camera spinning in games). Off by default; DSTX_NSW_BT_OFFSET=1 or the file /etc/dstx/nsw-bt-offset turns it on.
+// (camera spinning in games). Off by default; the file /etc/dstx/nsw-bt-offset (switch in WinDoesNot Settings >
+// Input) or DSTX_NSW_BT_OFFSET=1 turns it on.
 #define NSW_BT_OFFSET_LX 2545
 #define NSW_BT_OFFSET_LY 2978
 #define NSW_BT_OFFSET_RX 2438
@@ -681,12 +682,19 @@ static void padmap_poll(nsw_context_t *ctx, controller_t *slot)
 
 static bool nsw_bt_offset_enabled(void)
 {
-    static int enabled = -1;
-    if (enabled < 0) {
+    // The file is looked at again every two seconds, so the switch in WinDoesNot Settings > Input takes
+    // effect without restarting the daemon.
+    static _Atomic int enabled = -1;
+    static _Atomic long checked_ms = 0;
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    long now = (long)ts.tv_sec * 1000L + ts.tv_nsec / 1000000L;
+    if (atomic_load(&enabled) < 0 || now - atomic_load(&checked_ms) >= 2000) {
         const char *env = getenv("DSTX_NSW_BT_OFFSET");
-        enabled = (env && env[0] == '1') || access("/etc/dstx/nsw-bt-offset", F_OK) == 0;
+        atomic_store(&enabled, (env && env[0] == '1') || access("/etc/dstx/nsw-bt-offset", F_OK) == 0);
+        atomic_store(&checked_ms, now);
     }
-    return enabled;
+    return atomic_load(&enabled) != 0;
 }
 
 /**
