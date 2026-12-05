@@ -714,6 +714,11 @@ void *controller_worker(void *arg) {
         
         // Close HIDRAW fd - we no longer need it
         close(fd);
+
+        // Switch Pro: the kernel driver (hid-nintendo) talks to the pad with rate-limited subcommands. Re-applying the
+        // LED over and over ("external intervention" handling) competes with them: input reports time out, the pad
+        // loses packets (~100 per minute) and sticks stall or run away. Never re-apply on this pad.
+        atomic_store(&slot->led_reapply, false);
         
         // Open event device. The worker reads through a duplicate of nsw_init's own descriptor: an exclusive
         // grab (EVIOCGRAB, hides the physical pad from games) belongs to one open file description and would

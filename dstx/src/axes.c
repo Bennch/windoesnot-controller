@@ -194,8 +194,11 @@ void apply_deadzone(int16_t *x, int16_t *y, uint8_t deadzone_pct) {
     
     if (mag > MAX_MAG) mag = MAX_MAG;
     
-    float new_mag = threshold + (mag - threshold) *
-                    (MAX_MAG - threshold) / (MAX_MAG - threshold);
+    // Rescale so the output starts at 0 right behind the deadzone and still reaches full deflection.
+    // (The old formula cancelled itself out: the output jumped from 0 to the deadzone size, which made
+    // fine steering around the centre jerky.)
+    float new_mag = (mag - threshold) * MAX_MAG / (MAX_MAG - threshold);
+    if (new_mag > MAX_MAG) new_mag = MAX_MAG;
     
     float scale = new_mag / mag;
     
