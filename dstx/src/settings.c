@@ -288,6 +288,11 @@ static bool load_profile_from_disk(profile_manager_t *pm, const char *name) {
             // Profile without keymap: initialize with identity
             keys_get_default_map(TYPE_DS4, cfg->keymap);
         }
+        // Profiles written by older versions can hold an all-zero map (every button unassigned: nothing lights up,
+        // nothing is sent). Nobody unbinds all buttons on purpose, so that map means "never initialised".
+        bool keymap_empty = true;
+        for (int k = 0; k < PHY_BTN_COUNT; k++) if (cfg->keymap[k] != 0) keymap_empty = false;
+        if (keymap_empty) keys_get_default_map(TYPE_DS4, cfg->keymap);
     }
     cJSON_Delete(root);
     return true;
@@ -345,9 +350,13 @@ static bool save_profile_to_disk(profile_manager_t *pm, const char *name) {
         cJSON_AddNumberToObject(slot, "triggers_digital", cfg->treat_triggers_as_digital);
 
         // Save keymap as integer array
+        // A slot that never held a pad has an all-zero keymap in shared memory. Written to the profile it would
+        // switch every button off the next time a pad lands in that slot, so such a map is stored as identity.
+        bool keymap_empty = true;
+        for (int k = 0; k < PHY_BTN_COUNT; k++) if (cfg->keymap[k] != 0) keymap_empty = false;
         cJSON *keymap_arr = cJSON_AddArrayToObject(slot, "keymap");
         for (int k = 0; k < PHY_BTN_COUNT; k++) {
-            cJSON_AddItemToArray(keymap_arr, cJSON_CreateNumber(cfg->keymap[k]));
+            cJSON_AddItemToArray(keymap_arr, cJSON_CreateNumber(keymap_empty ? k + 1 : cfg->keymap[k]));
         }
 
         cJSON_AddItemToArray(slots, slot);

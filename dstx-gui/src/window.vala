@@ -141,7 +141,7 @@ namespace Dstx {
             Adw.StyleManager.get_default().notify["dark"].connect(() => void_update_brand(brand));
             left_sidebar_header.title_widget = brand;
             generic_view = new GenericControllerView();
-            generic_cards = new Gtk.Box(Gtk.Orientation.VERTICAL, 8);
+            generic_cards = new Gtk.Box(Gtk.Orientation.VERTICAL, 14);
             cards_container.append(generic_cards);
             generic_view.retry_service.connect(() => state_manager.restart_check.begin());
             generic_view.show_dstx.connect(() => main_stack.set_visible_child_name("main"));
@@ -926,9 +926,8 @@ namespace Dstx {
                     controller_widget = new NswWidget(view_model);
                     break;
                 case ControllerType.GENERIC:
-                    var generic_widget = new NswWidget(view_model);
-                    generic_widget.use_xbox_labels = true;
-                    controller_widget = generic_widget;
+                    // Xbox drawing, or the PlayStation/Nintendo one when the pad's name says it copies that maker
+                    controller_widget = PadMappingDialog.create_detected_widget(view_model, controller.controller_type, controller.product_name);
                     break;
                 default:
                     warning("Window: Unknown controller type: %d", controller.controller_type);

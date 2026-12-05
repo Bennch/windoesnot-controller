@@ -133,6 +133,30 @@ namespace Dstx.Widgets {
 
         // ==================== LAYOUT (Xbox / PlayStation / Nintendo) ====================
 
+        /* The drawing for a connected pad: its own for DualShock 4, DualSense and Switch Pro; for any other pad the
+         * maker's drawing only when its name says so (PlayStation or Nintendo look-alikes), otherwise the Xbox drawing.
+         * Sets vm.native_labels for the PlayStation and Nintendo drawings. */
+        public static ControllerRenderer create_detected_widget(ControllerViewModel vm, ControllerType type, string name) {
+            switch (type) {
+                case ControllerType.DUALSENSE: return new DualsenseWidget(vm);
+                case ControllerType.DS4: return new Ds4Widget(vm);
+                case ControllerType.NSW_PRO: return new NswWidget(vm);
+                default: break;
+            }
+            switch (guess_layout(name)) {
+                case Layout.PLAYSTATION:
+                    vm.native_labels = true;
+                    return new DualsenseWidget(vm);
+                case Layout.NINTENDO:
+                    vm.native_labels = true;
+                    return new NswWidget(vm);
+                default:
+                    var nsw = new NswWidget(vm);
+                    nsw.use_xbox_labels = true;
+                    return nsw;
+            }
+        }
+
         // A pad's name usually tells which maker's layout it copies; the user can change it at the top.
         private static Layout guess_layout(string name) {
             string n = name.down();
@@ -172,10 +196,15 @@ namespace Dstx.Widgets {
 
             template_controller.emulate_active = (layout == Layout.XBOX);
             template_vm.native_labels = (layout != Layout.XBOX);
-            live_vm.native_labels = (layout != Layout.XBOX);
             template_title.label = _("Template (%s)").printf(layout_name());
             swap_widget(template_slot, make_widget(template_vm));
-            swap_widget(live_slot, make_widget(live_vm));
+            // The pad on the right keeps the look it was detected with, whatever template is chosen on the left
+            if (live_slot.get_first_child() == null) {
+                var live_widget = create_detected_widget(live_vm, controller.controller_type, controller.product_name);
+                live_widget.hexpand = true;
+                live_widget.vexpand = true;
+                swap_widget(live_slot, live_widget);
+            }
             // The overlays draw once when created: tell them the labels changed
             Idle.add(() => { live_vm.force_refresh(); template_vm.force_refresh(); return Source.REMOVE; });
 
@@ -264,8 +293,7 @@ namespace Dstx.Widgets {
             live_slot.vexpand = true;
 
             // Which maker's pad does yours look like? Only labels and drawing change; the positions stay.
-            var layout_row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 0);
-            layout_row.add_css_class("linked");
+            var layout_row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
             layout_row.halign = Gtk.Align.CENTER;
             string[] layout_labels = { _("Xbox"), _("PlayStation"), _("Nintendo") };
             for (int i = 0; i < layout_labels.length; i++) {
@@ -299,8 +327,10 @@ namespace Dstx.Widgets {
             template_column.append(template_title);
             template_column.append(template_slot);
             var live_column = new Gtk.Box(Gtk.Orientation.VERTICAL, 6);
-            var live_title = new Gtk.Label(_("Your controller"));
+            // under the name the pad reports itself with
+            var live_title = new Gtk.Label(controller.product_name != "" ? controller.product_name : _("Your controller"));
             live_title.add_css_class("heading");
+            live_title.ellipsize = Pango.EllipsizeMode.END;
             live_column.append(live_title);
             live_column.append(live_slot);
             columns.append(template_column);
