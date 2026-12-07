@@ -18,6 +18,7 @@ install -Dm644 "$src/packaging/dstx.sysusers" "$root/usr/lib/sysusers.d/windoesn
 install -Dm644 "$src/packaging/dstx-daemon.service" "$root/usr/lib/systemd/system/dstx-daemon.service"
 install -Dm644 "$src/packaging/dstx-dbus.service" "$root/usr/lib/systemd/system/dstx-dbus.service"
 install -Dm644 "$src/packaging/windoesnot-controller.preset" "$root/usr/lib/systemd/system-preset/90-windoesnot-controller.preset"
+install -Dm644 "$src/packaging/windoesnot-controller-enable.hook" "$root/usr/share/libalpm/hooks/windoesnot-controller-enable.hook"
 install -Dm644 "$src/dstx/data/org.dstx.Bridge.conf" "$root/usr/share/dbus-1/system.d/org.dstx.Bridge.conf"
 install -Dm644 "$src/dstx/data/99-dstx.rules" "$root/usr/lib/udev/rules.d/99-dstx.rules"
 install -Dm644 "$src/dstx/data/61-dstx-private.rules" "$root/usr/lib/udev/rules.d/61-dstx-private.rules"

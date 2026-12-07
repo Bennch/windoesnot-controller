@@ -1,0 +1,9 @@
+[Trigger]
+Operation = Install
+Type = Package
+Target = windoesnot-controller
+
+[Action]
+Description = Enabling the controller services (first install only)...
+When = PostTransaction
+Exec = /usr/bin/systemctl preset dstx-daemon.service dstx-dbus.service
